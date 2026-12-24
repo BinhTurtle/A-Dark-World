@@ -27,9 +27,11 @@
 *.blend1
 *.blend1.meta
 
-# MemoryCaptures can get excessive in size.
+# Memory Profiler generated files
+# MemoryCaptures can get excessive in size
 # They also could contain extremely sensitive data
-/[Mm]emoryCaptures/
+/[Mm]emory[Cc]aptures/
+
 
 # Recordings can get excessive in size
 /[Rr]ecordings/
@@ -66,6 +68,7 @@ ExportedObj/
 *.mdb
 *.opendb
 *.VC.db
+.vsconfig
 
 # Unity3D generated meta files
 *.pidb.meta
@@ -76,11 +79,17 @@ ExportedObj/
 sysinfo.txt
 
 # Mono auto generated files
+.dirstamp
 mono_crash.*
+tmpinst-dir.stamp
 
 # Builds
+/*_BackUpThisFolder_ButDontShipItWithYourGame/
+/*_BurstDebugInformation_DoNotShip/
 *.apk
 *.aab
+*.obb
+
 *.unitypackage
 *.unitypackage.meta
 *.app
@@ -90,6 +99,18 @@ crashlytics-build.properties
 
 # TestRunner generated files
 InitTestScene*.unity*
+
+# Blender generated backup files
+/[Aa]ssets/**/*.blend1
+/[Aa]ssets/**/*.blend1.meta
+
+# TouchDesigner generated cache files
+/[Aa]ssets/**/TDImportCache/
+/[Aa]ssets/**/TDImportCache.meta
+
+# Unity Crash Recovery generated files
+/[Aa]ssets/_Recovery/
+/[Aa]ssets/_Recovery.meta
 
 # Addressables default ignores, before user customizations
 /ServerData
@@ -101,11 +122,28 @@ InitTestScene*.unity*
 # /Assets/AddressableAssetsData/OSX/addressables_content_state.bin
 /[Aa]ssets/AddressableAssetsData/*/*.bin*
 
+# EDM4U generated files
+/[Aa]ssets/GeneratedLocalRepo/
+/[Aa]ssets/GeneratedLocalRepo.meta
+
+# Android Gradle generated files
+/[Aa]ssets/Plugins/Android/**/*.gradle.backup*
+/[Aa]ssets/Plugins/Android/**/local.properties
+
+# Test Framework generated files
+/[Aa]ssets/Resources/PerformanceTestRunInfo.json
+/[Aa]ssets/Resources/PerformanceTestRunInfo.json.meta
+/[Aa]ssets/Resources/PerformanceTestRunSettings.json
+/[Aa]ssets/Resources/PerformanceTestRunSettings.json.meta
+
 # Visual Scripting auto-generated files
 /[Aa]ssets/Unity.VisualScripting.Generated/VisualScripting.Flow/UnitOptions.db
 /[Aa]ssets/Unity.VisualScripting.Generated/VisualScripting.Flow/UnitOptions.db.meta
 /[Aa]ssets/Unity.VisualScripting.Generated/VisualScripting.Core/Property Providers
 /[Aa]ssets/Unity.VisualScripting.Generated/VisualScripting.Core/Property Providers.meta
+
+# UI Toolkit auto generated files
+/UIElementsSchema/
 
 # Auto-generated scenes by play mode tests
 /[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
