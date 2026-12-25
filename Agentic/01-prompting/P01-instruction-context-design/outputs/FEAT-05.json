@@ -1,0 +1,158 @@
+{
+  "schema_version": "1.0.0",
+  "feature_id": "FEAT-05",
+  "feature_name": "Lưu Tiến Trình WebGL & Kho Đồ Cơ Bản (WebGL Persistence & Basic Inventory)",
+  "pillar": "inventory_crafting",
+  "summary": "Cung cấp hệ thống kho đồ cơ bản mở bằng phím tắt để quản lý tài nguyên thu thập được, hỗ trợ chế tạo vật phẩm sinh tồn hoặc nâng cấp vũ khí tại bàn chế tạo ở trại, và tự động lưu/khôi phục tiến trình game tương thích trình duyệt WebGL.",
+  "inherited_constraints": [
+    {
+      "constraint_id": "CTX-01",
+      "rule": "Dự án sử dụng Unity 6 (6000.7.1f1), URP 2D, New Input System (com.unity.inputsystem) và uGUI.",
+      "reason": "Đảm bảo mọi Acceptance Criteria về input và render tương thích đúng các package đã cài sẵn trong project Unity, tránh sinh code dùng Legacy Input Manager."
+    },
+    {
+      "constraint_id": "CTX-02",
+      "rule": "Mục tiêu build là WebGL host trên GitHub Pages; logic cốt lõi ưu tiên chạy đơn luồng, không dùng System.IO ghi file trực tiếp ra ổ đĩa hay blocking Thread.Sleep.",
+      "reason": "Trình duyệt WebGL không hỗ trợ đa luồng POSIX đầy đủ và không cho ghi file hệ thống trực tiếp như PC build."
+    },
+    {
+      "constraint_id": "CTX-03",
+      "rule": "Phong cách đồ họa là Pixelated 2D (lấy cảm hứng từ Soul Knight, Enter the Gungeon, Stardew Valley); UI và không khí vẫn giữ chất tối giản, căng thẳng của A Dark Room.",
+      "reason": "Giữ sự thống nhất mỹ thuật giữa các module trại sinh tồn, chiến đấu và thu thập tài nguyên thay vì trộn text-only với pixel art."
+    },
+    {
+      "constraint_id": "CTX-04",
+      "rule": "Asset nghệ thuật (pixel sprite, tilemap, UI) và âm thanh (SFX, BGM) ở giai đoạn Proof of Concept được phép tạo tự động bằng AI Agent làm placeholder, nhưng phải tách khỏi logic qua ScriptableObject hoặc Asset reference cấu hình được.",
+      "reason": "Cho phép kiểm thử gameplay nhanh mà vẫn đảm bảo họa sĩ/người thiết kế âm thanh có thể thay thế asset thật về sau mà không sửa code C#."
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "ac_id": "AC-01",
+      "given": "Người chơi đang ở trong màn chơi và giao diện kho đồ uGUI đang ở trạng thái đóng, sử dụng Unity New Input System.",
+      "when": "Người chơi nhấn phím I hoặc phím Tab.",
+      "then": "Giao diện kho đồ uGUI mở ra và hiển thị danh sách các vật phẩm đang giữ gồm Wood, Stone, Herb, Scrap kèm số lượng hiện tại (ngưỡng slot tối đa và stack mỗi ô chưa chốt).",
+      "verification_method": "unity_playmode_test",
+      "source_quote": "Người chơi mở kho đồ bằng phím `I` hoặc `Tab` để xem danh sách vật phẩm đang giữ (`Wood`, `Stone`, `Herb`, `Scrap`)."
+    },
+    {
+      "ac_id": "AC-02",
+      "given": "Hệ thống dữ liệu kho đồ thuần C# được khởi tạo với các loại tài nguyên Wood, Stone, Herb, Scrap.",
+      "when": "Thêm hoặc tiêu thụ một số lượng xác định của các vật phẩm này vào kho đồ (trong phạm vi sức chứa chưa chốt).",
+      "then": "Số lượng của từng vật phẩm trong cấu trúc dữ liệu kho đồ tăng hoặc giảm đúng bằng giá trị thay đổi và không bị âm.",
+      "verification_method": "unity_editmode_test",
+      "source_quote": "Người chơi mở kho đồ bằng phím `I` hoặc `Tab` để xem danh sách vật phẩm đang giữ (`Wood`, `Stone`, `Herb`, `Scrap`)."
+    },
+    {
+      "ac_id": "AC-03",
+      "given": "Người chơi đang ở bàn chế tạo tại trại và kho đồ có đủ nguyên liệu theo công thức yêu cầu (ví dụ Wood để chế tạo Torch, định lượng chi tiết chưa chốt).",
+      "when": "Người chơi kích hoạt lệnh chế tạo vật phẩm sinh tồn (như Torch) hoặc nâng cấp vũ khí.",
+      "then": "Lượng nguyên liệu tương ứng bị trừ khỏi kho đồ và vật phẩm sau chế tạo (hoặc trạng thái nâng cấp vũ khí) được thêm mới hoặc cập nhật thành công.",
+      "verification_method": "unity_editmode_test",
+      "source_quote": "Tại bàn chế tạo ở trại, người chơi có thể chế tạo vật phẩm sinh tồn từ tài nguyên hiện có (ví dụ chế tạo `Torch` từ `Wood`, hoặc nâng cấp vũ khí)."
+    },
+    {
+      "ac_id": "AC-04",
+      "given": "Người chơi đang ở bàn chế tạo tại trại nhưng số lượng tài nguyên trong kho đồ ít hơn mức yêu cầu của công thức (công thức chi tiết chưa chốt).",
+      "when": "Người chơi kích hoạt lệnh chế tạo vật phẩm sinh tồn hoặc nâng cấp vũ khí.",
+      "then": "Hệ thống không thực hiện chế tạo, số lượng tất cả vật phẩm trong kho đồ giữ nguyên không đổi và không có vật phẩm mới nào được tạo ra.",
+      "verification_method": "unity_editmode_test",
+      "source_quote": "Tại bàn chế tạo ở trại, người chơi có thể chế tạo vật phẩm sinh tồn từ tài nguyên hiện có (ví dụ chế tạo `Torch` từ `Wood`, hoặc nâng cấp vũ khí)."
+    },
+    {
+      "ac_id": "AC-05",
+      "given": "Người chơi đã có tiến trình trại và tài nguyên trong kho đồ được hệ thống tự động lưu trên trình duyệt WebGL (cơ chế lưu và tần suất auto-save cụ thể chưa chốt).",
+      "when": "Người chơi tải lại (reload) tab trình duyệt WebGL và chọn tùy chọn Continue.",
+      "then": "Toàn bộ trạng thái tiến trình trại và số lượng vật phẩm trong kho đồ được khôi phục khớp với bản lưu gần nhất trước khi reload.",
+      "verification_method": "webgl_manual_check",
+      "source_quote": "Tiến trình game được tự động lưu trên trình duyệt WebGL để khi reload tab có thể chọn `Continue`."
+    },
+    {
+      "ac_id": "AC-06",
+      "given": "Một trạng thái tiến trình trại và danh sách vật phẩm trong kho đồ đang tồn tại trong bộ nhớ.",
+      "when": "Hệ thống thực hiện tuần tự hóa (serialize) dữ liệu lưu và giải tuần tự hóa (deserialize) để nạp lại cho luồng Continue.",
+      "then": "Đối tượng tiến trình trại và danh sách số lượng từng vật phẩm sau khi nạp lại trùng khớp 100% với dữ liệu trước khi lưu.",
+      "verification_method": "unity_editmode_test",
+      "source_quote": "Tiến trình game được tự động lưu trên trình duyệt WebGL để khi reload tab có thể chọn `Continue`."
+    },
+    {
+      "ac_id": "AC-07",
+      "given": "Hệ thống lưu trữ tiến trình và kho đồ được build và chạy trên trình duyệt WebGL.",
+      "when": "Game thực hiện lưu tự động và đọc dữ liệu khi khởi động/Continue trên trình duyệt.",
+      "then": "Quá trình lưu và đọc diễn ra hoàn toàn đơn luồng thông qua cơ chế tương thích WebGL, không gọi System.IO.File ghi ra ổ đĩa cục bộ, không dùng Thread.Sleep và không phát sinh ngoại lệ truy cập tệp trên trình duyệt.",
+      "verification_method": "webgl_manual_check",
+      "source_quote": "Yêu cầu đảm bảo tương thích WebGL (không ghi file trực tiếp bằng `System.IO.File` ra ổ đĩa cục bộ)."
+    },
+    {
+      "ac_id": "AC-08",
+      "given": "Scene gameplay chạy trên Unity 6 với gói com.unity.inputsystem được kích hoạt.",
+      "when": "Kiểm tra thành phần xử lý input mở kho đồ (I, Tab) và tương tác bàn chế tạo.",
+      "then": "Toàn bộ thao tác đọc phím sử dụng InputAction của New Input System và không phụ thuộc API UnityEngine.Input của Legacy Input Manager.",
+      "verification_method": "unity_playmode_test",
+      "source_quote": "context:CTX-01"
+    },
+    {
+      "ac_id": "AC-09",
+      "given": "Các định nghĩa vật phẩm (Wood, Stone, Herb, Scrap, Torch), công thức chế tạo và tài nguyên hình ảnh/âm thanh UI.",
+      "when": "Thay đổi Sprite icon, UI pixel hoặc AudioClip placeholder sang asset mới trên ScriptableObject hoặc Asset reference cấu hình được.",
+      "then": "Giao diện kho đồ và bàn chế tạo sử dụng đúng asset mới mà không cần chỉnh sửa bất kỳ dòng code C# nào.",
+      "verification_method": "unity_playmode_test",
+      "source_quote": "context:CTX-04"
+    }
+  ],
+  "replaceable_assets": [
+    {
+      "asset_type": "pixel_sprite",
+      "placeholder_ok": true,
+      "decoupling_requirement": "Tham chiếu sprite icon vật phẩm (Wood, Stone, Herb, Scrap, Torch, vũ khí) và sprite bàn chế tạo thông qua ScriptableObject cấu hình vật phẩm/công thức để thay thế asset pixel art về sau không cần sửa code C#."
+    },
+    {
+      "asset_type": "ui_pixel",
+      "placeholder_ok": true,
+      "decoupling_requirement": "Tách rời sprite khung bảng kho đồ, ô slot, khung bàn chế tạo và nút Continue trong uGUI Prefab/Theme reference riêng biệt theo phong cách tối giản A Dark Room, không hardcode asset trong script."
+    },
+    {
+      "asset_type": "sfx",
+      "placeholder_ok": true,
+      "decoupling_requirement": "Khai báo tham chiếu AudioClip cho âm thanh mở/đóng kho đồ, chế tạo thành công/thất bại và lưu game qua ScriptableObject hoặc Inspector reference để thay thế âm thanh thật không đụng logic C#."
+    }
+  ],
+  "missing_context": [
+    {
+      "field_or_topic": "Giới hạn slot kho đồ và stack mỗi ô",
+      "question_for_human": "Kho đồ cơ bản có tối đa bao nhiêu ô (slot) và giới hạn stack tối đa trên mỗi ô là bao nhiêu cho từng loại vật phẩm (Wood, Stone, Herb, Scrap, Torch)?",
+      "why_needed_for_agent": "Cần hằng số cụ thể để thiết kế cấu trúc dữ liệu slot/stack, logic cộng dồn vật phẩm và viết unit test kiểm tra điều kiện biên."
+    },
+    {
+      "field_or_topic": "Công thức chi tiết và danh sách đầy đủ các món chế tạo",
+      "question_for_human": "Danh sách đầy đủ các vật phẩm sinh tồn có thể chế tạo và các bậc nâng cấp vũ khí là gì, kèm công thức nguyên liệu và số lượng chính xác cho từng món (ví dụ Torch cần bao nhiêu Wood)?",
+      "why_needed_for_agent": "Agent không được tự bịa thông số cân bằng game; cần bảng công thức đầy đủ để tạo ScriptableObject dữ liệu và viết EditMode test."
+    },
+    {
+      "field_or_topic": "Cơ chế lưu cụ thể trên WebGL và tần suất auto-save",
+      "question_for_human": "Trên WebGL sử dụng cơ chế lưu nào (PlayerPrefs, IndexedDB qua JS plugin, hay JSON string export/import) và auto-save kích hoạt theo chu kỳ thời gian bao nhiêu giây hay theo sự kiện nào?",
+      "why_needed_for_agent": "Mỗi cơ chế lưu trên WebGL đòi hỏi API đồng bộ trình duyệt, xử lý giới hạn lưu trữ và kịch bản kiểm thử thủ công trên trình duyệt khác nhau."
+    },
+    {
+      "field_or_topic": "Hành vi khi kho đồ đầy lúc nhặt thêm vật phẩm từ FEAT-03",
+      "question_for_human": "Khi kho đồ đã đạt giới hạn slot/stack và người chơi nhặt thêm vật phẩm từ FEAT-03, vật phẩm mới sẽ bị chặn không cho nhặt (giữ nguyên ngoài map), rơi xuống đất hay hiện thông báo gì?",
+      "why_needed_for_agent": "Cần chốt hành vi giao tiếp giữa FEAT-03 và FEAT-05 để xử lý trường hợp biên và viết PlayMode test chính xác."
+    },
+    {
+      "field_or_topic": "Yêu cầu âm thanh UI và đặc tả icon pixel cho từng món đồ",
+      "question_for_human": "Các sự kiện UI nào cần phát SFX (mở/đóng kho đồ, chọn ô, chế tạo thành công/thất bại) và quy chuẩn kích thước/màu sắc pixel cho icon vật phẩm là gì?",
+      "why_needed_for_agent": "Cần biết để tạo đúng các slot Asset reference trong ScriptableObject và sinh placeholder đúng kích thước UI."
+    },
+    {
+      "field_or_topic": "Hành vi nút Continue khi chưa có dữ liệu lưu và phím đóng UI/tương tác bàn chế tạo",
+      "question_for_human": "Khi chưa có dữ liệu lưu trên trình duyệt hoặc dữ liệu hỏng, nút Continue sẽ ẩn hay vô hiệu hóa? Ngoài I/Tab để mở kho đồ, phím nào dùng để đóng (I/Tab/Esc) và phím nào dùng để tương tác với bàn chế tạo?",
+      "why_needed_for_agent": "Cần chốt InputAction mapping trong New Input System và state machine của menu khởi động để agent lập trình chính xác."
+    }
+  ],
+  "out_of_scope": [
+    "Cơ chế thu thập tài nguyên ngoài bản đồ (thuộc FEAT-03; FEAT-05 chỉ tiếp nhận vật phẩm vào kho đồ).",
+    "Lưu trữ đám mây (Cloud Save), đăng nhập tài khoản hoặc đồng bộ tiến trình qua server bên ngoài.",
+    "Logic chiến đấu roguelike và sử dụng vũ khí trực tiếp trong trận đánh (chỉ hỗ trợ chế tạo hoặc nâng cấp vũ khí tại bàn chế tạo).",
+    "Sản xuất pixel art và âm thanh hoàn chỉnh bởi họa sĩ/sound designer (giai đoạn PoC sử dụng asset placeholder tách rời qua ScriptableObject/Asset reference)."
+  ]
+}

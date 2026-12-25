@@ -1,0 +1,185 @@
+{
+  "schema_version": "1.0.0",
+  "feature_id": "FEAT-01",
+  "feature_name": "Ngọn Lửa & Trại Sinh Tồn (Campfire Survival Core Loop)",
+  "pillar": "campfire_survival",
+  "summary": "Xây dựng vòng lặp sinh tồn cốt lõi quanh đống lửa trại pixel art 2D: tiêu hao và tiếp nhiên liệu bằng Wood có thời gian hồi, thay đổi trạng thái và ánh sáng URP 2D theo mức nhiên liệu, hiển thị Event Log và mở khóa NPC đầu tiên cùng bàn chế tạo.",
+  "inherited_constraints": [
+    {
+      "constraint_id": "CTX-01",
+      "rule": "Dự án sử dụng Unity 6 (6000.7.1f1), URP 2D, New Input System (com.unity.inputsystem) và uGUI.",
+      "reason": "Tính năng sử dụng ánh sáng URP 2D cho đống lửa, phím tương tác E qua New Input System và giao diện uGUI cho nút Stoke Fire cùng bảng Event Log."
+    },
+    {
+      "constraint_id": "CTX-02",
+      "rule": "Mục tiêu build là WebGL host trên GitHub Pages; logic cốt lõi ưu tiên chạy đơn luồng, không dùng System.IO ghi file trực tiếp ra ổ đĩa hay blocking Thread.Sleep.",
+      "reason": "Bộ đếm thời gian tiêu hao nhiên liệu 1.0 giây và thời gian hồi nhóm lửa 2.0 giây phải chạy đơn luồng bằng cơ chế cập nhật thời gian của Unity, không dùng Thread.Sleep."
+    },
+    {
+      "constraint_id": "CTX-03",
+      "rule": "Phong cách đồ họa là Pixelated 2D (lấy cảm hứng từ Soul Knight, Enter the Gungeon, Stardew Valley); UI và không khí vẫn giữ chất tối giản, căng thẳng của A Dark Room.",
+      "reason": "Khu trại tối tăm với vòng sáng quanh lửa và bảng Event Log gọn ở góc màn hình phải tuân thủ đồng bộ phong cách pixel 2D kết hợp UI tối giản."
+    },
+    {
+      "constraint_id": "CTX-04",
+      "rule": "Asset nghệ thuật (pixel sprite, tilemap, UI) và âm thanh (SFX, BGM) ở giai đoạn Proof of Concept được phép tạo tự động bằng AI Agent làm placeholder, nhưng phải tách khỏi logic qua ScriptableObject hoặc Asset reference cấu hình được.",
+      "reason": "Sprite 4 trạng thái đống lửa, âm thanh tiếng lửa cháy và UI/tilemap placeholder phải tách khỏi mã nguồn C# để họa sĩ và designer thay thế về sau."
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "ac_id": "AC-01",
+      "given": "Một lượt chơi mới được khởi tạo trong hệ thống dữ liệu đống lửa.",
+      "when": "Hệ thống thiết lập trạng thái và nhiên liệu ban đầu cho đống lửa.",
+      "then": "Nhiên liệu khởi đầu bằng 10 trên tối đa 100 và trạng thái khởi đầu được ghi nhận là Dying (quan hệ giữa Dying và Flickering cần làm rõ trong missing_context).",
+      "verification_method": "unity_editmode_test",
+      "source_quote": "Khi bắt đầu lượt chơi mới, đống lửa ở trạng thái `Dying` (mức nhiên liệu `10 / 100`)"
+    },
+    {
+      "ac_id": "AC-02",
+      "given": "Scene khu trại 2D được tải khi bắt đầu lượt chơi mới với mức nhiên liệu 10 / 100.",
+      "when": "Hệ thống ánh sáng URP 2D cập nhật ở khung hình đầu tiên.",
+      "then": "Vùng sáng 2D quanh đống lửa bật ở mức thu nhỏ đủ để quan sát nhân vật và đống củi cạnh bên (giá trị bán kính cụ thể cần chốt trong missing_context).",
+      "verification_method": "unity_playmode_test",
+      "source_quote": "bán kính ánh sáng 2D quanh lửa thu nhỏ chỉ đủ nhìn thấy nhân vật và đống củi cạnh bên."
+    },
+    {
+      "ac_id": "AC-03",
+      "given": "Đống lửa đang hết thời gian hồi, kho có ít nhất 1 đơn vị Wood và nhiên liệu hiện tại ở mức 80 / 100.",
+      "when": "Logic nhóm lửa được gọi để bỏ 1 đơn vị Wood vào đống lửa.",
+      "then": "Lượng Wood giảm đi 1 và mức nhiên liệu tăng thêm 25 nhưng được giới hạn tối đa tại 100 (từ 80 lên 100).",
+      "verification_method": "unity_editmode_test",
+      "source_quote": "Mức nhiên liệu tăng thêm `25` (tối đa `100`)."
+    },
+    {
+      "ac_id": "AC-04",
+      "given": "Nhân vật ở gần đống lửa trong scene, sở hữu ít nhất 1 Wood và đống lửa không ở trạng thái hồi.",
+      "when": "Người chơi nhấn phím E (qua New Input System) hoặc click nút Stoke Fire trên uGUI.",
+      "then": "Hành động nhóm lửa được kích hoạt, trừ 1 Wood của người chơi và cộng thêm 25 nhiên liệu cho đống lửa (tối đa 100).",
+      "verification_method": "unity_playmode_test",
+      "source_quote": "Người chơi di chuyển đến gần đống lửa và nhấn phím tương tác (`E` hoặc click nút `Stoke Fire` trên UI) để bỏ `1` đơn vị `Wood` vào lửa:"
+    },
+    {
+      "ac_id": "AC-05",
+      "given": "Đống lửa vừa được nhóm thành công và thời gian trôi qua nhỏ hơn 2.0 giây (ví dụ 1.9 giây), người chơi vẫn còn Wood.",
+      "when": "Người chơi kích hoạt nhóm lửa lần tiếp theo.",
+      "then": "Yêu cầu nhóm lửa bị bỏ qua: nhiên liệu không tăng và Wood không bị trừ cho đến khi đủ 2.0 giây hồi.",
+      "verification_method": "unity_editmode_test",
+      "source_quote": "Đống lửa có thời gian hồi giữa hai lần nhóm là `2.0` giây để tránh spam vô nghĩa."
+    },
+    {
+      "ac_id": "AC-06",
+      "given": "Đống lửa đang có mức nhiên liệu lớn hơn 0 (ví dụ 10) và hệ thống thời gian chạy đơn luồng tích lũy đủ 1.0 giây.",
+      "when": "Logic cập nhật tiêu hao nhiên liệu theo thời gian được thực thi.",
+      "then": "Mức nhiên liệu giảm đúng 1 đơn vị mỗi 1.0 giây (từ 10 xuống 9) và không giảm xuống dưới 0.",
+      "verification_method": "unity_editmode_test",
+      "source_quote": "Mỗi `1.0` giây trôi qua, đống lửa tiêu hao `1` đơn vị nhiên liệu."
+    },
+    {
+      "ac_id": "AC-07",
+      "given": "Đống lửa được kiểm tra tại các giá trị nhiên liệu biên gồm 0, 1, 30, 31, 70, 71 và 100.",
+      "when": "Máy trạng thái đống lửa đánh giá mức nhiên liệu hiện tại.",
+      "then": "Trạng thái tương ứng lần lượt là Dead tại 0, Flickering trong khoảng 1–30, Burning trong khoảng 31–70 và Roaring trong khoảng 71–100.",
+      "verification_method": "unity_editmode_test",
+      "source_quote": "Khi nhiên liệu ở mức:\n   - `0`: trạng thái `Dead` (tối hoàn toàn trừ vùng sáng tối thiểu quanh nhân vật).\n   - `1–30`: trạng thái `Flickering` (ánh sáng nhỏ).\n   - `31–70`: trạng thái `Burning` (ánh sáng trung bình).\n   - `71–100`: trạng thái `Roaring` (ánh sáng lớn, mở rộng tầm nhìn toàn khu trại)."
+    },
+    {
+      "ac_id": "AC-08",
+      "given": "Đống lửa và nhân vật đều có nguồn sáng URP 2D trong scene khu trại.",
+      "when": "Đống lửa chuyển lần lượt qua các trạng thái Dead, Flickering, Burning và Roaring.",
+      "then": "Ánh sáng đống lửa tắt ở trạng thái Dead (chỉ còn vùng sáng tối thiểu quanh nhân vật) và bán kính ánh sáng tăng dần theo thứ tự Flickering (nhỏ) < Burning (trung bình) < Roaring (lớn, bao quát toàn khu trại; thông số số học cần chốt trong missing_context).",
+      "verification_method": "unity_playmode_test",
+      "source_quote": "0: trạng thái `Dead` (tối hoàn toàn trừ vùng sáng tối thiểu quanh nhân vật).\n   - `1–30`: trạng thái `Flickering` (ánh sáng nhỏ).\n   - `31–70`: trạng thái `Burning` (ánh sáng trung bình).\n   - `71–100`: trạng thái `Roaring` (ánh sáng lớn, mở rộng tầm nhìn toàn khu trại)."
+    },
+    {
+      "ac_id": "AC-09",
+      "given": "Đống lửa chưa từng đạt trạng thái Burning hoặc Roaring trong lượt chơi hiện tại và bảng Event Log uGUI đang hiển thị ở góc màn hình.",
+      "when": "Đống lửa lần đầu đạt trạng thái Burning hoặc Roaring (nhiên liệu từ 31 trở lên), sau đó giảm dưới 31 rồi tăng lại mức Burning.",
+      "then": "Đúng 1 dòng nhật ký mới được thêm vào bảng Event Log ở lần đạt đầu tiên và không lặp lại ở lần đạt tiếp theo.",
+      "verification_method": "unity_playmode_test",
+      "source_quote": "Khi lần đầu đống lửa đạt trạng thái `Burning` hoặc `Roaring`, một dòng nhật ký xuất hiện trong Event Log"
+    },
+    {
+      "ac_id": "AC-10",
+      "given": "NPC thợ xây/người lạ đầu tiên chưa xuất hiện và bàn chế tạo đang khóa trong lượt chơi hiện tại.",
+      "when": "Đống lửa lần đầu đạt trạng thái Burning hoặc Roaring.",
+      "then": "Đúng 1 NPC thợ xây/người lạ đầu tiên xuất hiện ở rìa trại và trạng thái mở khóa bàn chế tạo được kích hoạt (chỉ xảy ra 1 lần).",
+      "verification_method": "unity_playmode_test",
+      "source_quote": "một NPC thợ xây/người lạ đầu tiên xuất hiện ở rìa trại để mở khóa bàn chế tạo."
+    },
+    {
+      "ac_id": "AC-11",
+      "given": "Đống lửa được gắn tham chiếu bộ 4 sprite pixel và AudioClip tiếng lửa cháy tách rời logic.",
+      "when": "Đống lửa chuyển trạng thái trong PlayMode.",
+      "then": "SpriteRenderer cập nhật đúng sprite tương ứng từng trạng thái và AudioSource phát tiếng lửa cháy khi đống lửa đang hoạt động (chi tiết âm thanh từng mức cần chốt trong missing_context).",
+      "verification_method": "unity_playmode_test",
+      "source_quote": "Cần sprite pixel cho đống lửa ở 4 trạng thái + hiệu ứng ánh sáng URP 2D + âm thanh tiếng lửa cháy (có thể dùng asset placeholder do Agent tạo)."
+    },
+    {
+      "ac_id": "AC-12",
+      "given": "Bản build WebGL của scene khu trại chạy logic đơn luồng (không dùng Thread.Sleep hay System.IO) được mở trên trình duyệt.",
+      "when": "Người kiểm thử thao tác nhóm lửa bằng phím E và nút Stoke Fire, đồng thời theo dõi trong ít nhất 10 giây.",
+      "then": "Chu kỳ trừ 1 nhiên liệu mỗi 1.0 giây, ánh sáng URP 2D, âm thanh và Event Log uGUI hoạt động trơn tru trên trình duyệt, không đứng khung hình hoặc phát sinh lỗi runtime.",
+      "verification_method": "webgl_manual_check",
+      "source_quote": "context:CTX-02"
+    }
+  ],
+  "replaceable_assets": [
+    {
+      "asset_type": "pixel_sprite",
+      "placeholder_ok": true,
+      "decoupling_requirement": "Tách 4 sprite pixel của đống lửa (cùng sprite nhân vật, đống củi và NPC đầu tiên) vào ScriptableObject hoặc SerializeField asset reference để thay thế mà không sửa code C#."
+    },
+    {
+      "asset_type": "tilemap_art",
+      "placeholder_ok": true,
+      "decoupling_requirement": "Tách nền đất và vật thể môi trường khu trại qua Unity Tilemap/Tile Palette asset độc lập với các script điều khiển vùng sáng và tương tác."
+    },
+    {
+      "asset_type": "sfx",
+      "placeholder_ok": true,
+      "decoupling_requirement": "Tham chiếu AudioClip tiếng lửa cháy thông qua ScriptableObject hoặc trường cấu hình trên component âm thanh để thay thế file SFX thật không cần chỉnh logic."
+    },
+    {
+      "asset_type": "ui_pixel",
+      "placeholder_ok": true,
+      "decoupling_requirement": "Tách sprite nút Stoke Fire, khung Event Log và pixel font vào uGUI Prefab/theme asset riêng biệt khỏi script xử lý danh sách dòng nhật ký và sự kiện nhấn nút."
+    }
+  ],
+  "missing_context": [
+    {
+      "field_or_topic": "Trạng thái Dying và 4 trạng thái đống lửa",
+      "question_for_human": "Mục 1 nêu trạng thái khởi đầu tại mức 10/100 là 'Dying', trong khi Mục 3 chia 4 mức là 'Dead' (0), 'Flickering' (1–30), 'Burning' (31–70), 'Roaring' (71–100) và Mục 5 yêu cầu 4 sprite. 'Dying' là tên gọi khác của 'Flickering' hay là trạng thái thứ 5 riêng?",
+      "why_needed_for_agent": "AI Coding Agent cần chốt chính xác số lượng và tên enum trạng thái để viết state machine, ánh xạ sprite và bài test EditMode không bị sai lệch."
+    },
+    {
+      "field_or_topic": "Thông số bán kính và cường độ Light2D theo từng trạng thái",
+      "question_for_human": "Bán kính ánh sáng URP 2D (tính bằng Unity units) và cường độ đèn tương ứng cho từng mức ('thu nhỏ đủ thấy nhân vật và đống củi', 'nhỏ', 'trung bình', 'lớn toàn khu trại', và 'vùng sáng tối thiểu quanh nhân vật' khi Dead) là bao nhiêu?",
+      "why_needed_for_agent": "Agent không thể tự bịa hằng số cân bằng tầm nhìn; cần con số cụ thể để cấu hình Light2D và kiểm chứng tự động trong PlayMode test."
+    },
+    {
+      "field_or_topic": "Phạm vi khoảng cách tương tác và hành vi nút Stoke Fire khi đứng xa",
+      "question_for_human": "Khoảng cách tối đa (Unity units hoặc kích thước Collider2D trigger) để được coi là 'gần đống lửa' là bao nhiêu? Khi nhân vật đứng ngoài phạm vi này thì nút 'Stoke Fire' trên UI bị vô hiệu hóa hay vẫn bấm được?",
+      "why_needed_for_agent": "Agent cần bán kính tương tác và quy tắc đồng bộ giữa phím E và nút UI để lập trình vùng kích hoạt chính xác."
+    },
+    {
+      "field_or_topic": "Lượng Wood khởi đầu và điều kiện biên khi nhóm lửa",
+      "question_for_human": "Người chơi bắt đầu lượt chơi mới với bao nhiêu đơn vị Wood? Nếu Wood = 0 hoặc nhiên liệu đống lửa đang ở 100/100 thì hành động Stoke Fire bị chặn (không trừ Wood, không kích hoạt cooldown 2.0 giây) hay vẫn thực thi?",
+      "why_needed_for_agent": "Cần chốt điều kiện biên để tránh kẹt gameplay ngay đầu game hoặc trừ Wood vô ích khi lửa đã đạt mức tối đa 100."
+    },
+    {
+      "field_or_topic": "Nội dung Event Log, vị trí spawn NPC và bàn chế tạo",
+      "question_for_human": "Chuỗi văn bản chính xác xuất hiện trong Event Log khi lần đầu đạt Burning/Roaring là gì và bảng nhật ký giữ tối đa bao nhiêu dòng? NPC đầu tiên spawn tại vị trí cụ thể nào ở rìa trại và việc 'mở khóa bàn chế tạo' hiển thị/tương tác thế nào trong FEAT-01?",
+      "why_needed_for_agent": "Agent cần nội dung log, giới hạn hiển thị UI, tọa độ/điểm neo spawn NPC và trạng thái bàn chế tạo để viết code và kiểm chứng."
+    },
+    {
+      "field_or_topic": "Hành vi âm thanh tiếng lửa cháy theo trạng thái",
+      "question_for_human": "Âm thanh tiếng lửa cháy là 1 AudioClip lặp cố định hay thay đổi âm lượng/clip theo 4 trạng thái (và tắt tiếng khi ở trạng thái Dead)? Có cần SFX riêng khi người chơi nhấn nhóm lửa không?",
+      "why_needed_for_agent": "Agent cần biết quy tắc điều khiển AudioSource theo state machine để cấu hình asset reference và kiểm thử âm thanh."
+    }
+  ],
+  "out_of_scope": [
+    "Hệ thống thời tiết (ví dụ mưa làm tắt lửa nhanh hơn) chưa làm ở bản PoC.",
+    "Hệ thống xây nhiều công trình phức tạp ngoài bàn chế tạo đầu tiên."
+  ]
+}

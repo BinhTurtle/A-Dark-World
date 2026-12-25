@@ -1,0 +1,210 @@
+{
+  "schema_version": "1.0.0",
+  "feature_id": "FEAT-04",
+  "feature_name": "Thám Hiểm Thế Giới & Sinh Bản Đồ Phức Hợp (Overworld Exploration & Dungeon Crawler)",
+  "pillar": "exploration_map",
+  "summary": "Hệ thống thám hiểm hai tầng gồm bản đồ thế giới Overworld sinh theo seed có Fog of War, phân loại địa điểm Outpost/một lần, đường mòn nâng cấp được và trình sinh Dungeon Crawler nối phòng tích hợp chiến đấu và thu thập tài nguyên.",
+  "inherited_constraints": [
+    {
+      "constraint_id": "CTX-01",
+      "rule": "Dự án sử dụng Unity 6 (6000.7.1f1), URP 2D, New Input System (com.unity.inputsystem) và uGUI.",
+      "reason": "Đảm bảo mọi Acceptance Criteria về input và render tương thích đúng các package đã cài sẵn trong project Unity, tránh sinh code dùng Legacy Input Manager."
+    },
+    {
+      "constraint_id": "CTX-02",
+      "rule": "Mục tiêu build là WebGL host trên GitHub Pages; logic cốt lõi ưu tiên chạy đơn luồng, không dùng System.IO ghi file trực tiếp ra ổ đĩa hay blocking Thread.Sleep.",
+      "reason": "Trình duyệt WebGL không hỗ trợ đa luồng POSIX đầy đủ và không cho ghi file hệ thống trực tiếp như PC build."
+    },
+    {
+      "constraint_id": "CTX-03",
+      "rule": "Phong cách đồ họa là Pixelated 2D (lấy cảm hứng từ Soul Knight, Enter the Gungeon, Stardew Valley); UI và không khí vẫn giữ chất tối giản, căng thẳng của A Dark Room.",
+      "reason": "Giữ sự thống nhất mỹ thuật giữa các module trại sinh tồn, chiến đấu và thu thập tài nguyên thay vì trộn text-only với pixel art."
+    },
+    {
+      "constraint_id": "CTX-04",
+      "rule": "Asset nghệ thuật (pixel sprite, tilemap, UI) và âm thanh (SFX, BGM) ở giai đoạn Proof of Concept được phép tạo tự động bằng AI Agent làm placeholder, nhưng phải tách khỏi logic qua ScriptableObject hoặc Asset reference cấu hình được.",
+      "reason": "Cho phép kiểm thử gameplay nhanh mà vẫn đảm bảo họa sĩ/người thiết kế âm thanh có thể thay thế asset thật về sau mà không sửa code C#."
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "ac_id": "AC-01",
+      "given": "Một bộ sinh dữ liệu Overworld thuần C# tách biệt khỏi Tilemap/UI và một giá trị seed cố định (kích thước lưới cụ thể chưa chốt).",
+      "when": "Gọi hàm sinh bản đồ Overworld hai lần liên tiếp với cùng giá trị seed.",
+      "then": "Hai bản đồ dữ liệu trả về giống hệt nhau, có vị trí làng/trại chính đặt tại tâm bản đồ và các địa điểm (POI) được rải theo vùng nhất quán.",
+      "verification_method": "unity_editmode_test",
+      "source_quote": "Sinh bản đồ thế giới theo `seed` (tách thuần dữ liệu C# khỏi Tilemap/UI để kiểm thử EditMode được), đặt làng/trại chính làm tâm xuất phát và rải các địa điểm (`POI`) theo vùng."
+    },
+    {
+      "ac_id": "AC-02",
+      "given": "Dữ liệu bản đồ Overworld mới khởi tạo với các ô chưa đi qua đang ở trạng thái Fog of War che tối.",
+      "when": "Nhân vật di chuyển đến một tọa độ mới trên Overworld (bán kính mở Fog of War cụ thể chưa chốt).",
+      "then": "Các ô nằm trong bán kính mở sáng xung quanh tọa độ mới chuyển sang trạng thái đã khám phá và giữ nguyên trạng thái đã lưu khi nhân vật di chuyển rời khỏi ô đó.",
+      "verification_method": "unity_editmode_test",
+      "source_quote": "Áp dụng Fog of War: ô/vùng chưa đi qua bị che tối; khi nhân vật di chuyển qua trên Overworld, vùng xung quanh được mở sáng và lưu trạng thái đã khám phá."
+    },
+    {
+      "ac_id": "AC-03",
+      "given": "Nhân vật đang di chuyển trên các ô Overworld nằm ngoài đường an toàn với bộ sinh số ngẫu nhiên xác định và xác suất cơ bản cấu hình được (con số cụ thể chưa chốt).",
+      "when": "Hệ thống thực hiện kiểm tra sự kiện sau bước di chuyển trên ô ngoài đường an toàn.",
+      "then": "Trạng thái kích hoạt Random Encounter (giao tranh ngắn hoặc sự kiện nguy hiểm) được trả về chính xác khi giá trị kiểm tra rơi vào ngưỡng xác suất đã cấu hình.",
+      "verification_method": "unity_editmode_test",
+      "source_quote": "Khi di chuyển trên Overworld bên ngoài đường an toàn, người chơi có xác suất gặp **Random Encounter** (giao tranh ngắn hoặc sự kiện nguy hiểm)."
+    },
+    {
+      "ac_id": "AC-04",
+      "given": "Một địa điểm trên Overworld thuộc loại chuyển thành Outpost (danh sách cụ thể ở bản PoC chưa chốt) đang ở trạng thái chưa hoàn tất.",
+      "when": "Người chơi hoàn thành việc thám hiểm/dọn xong địa điểm đó.",
+      "then": "Địa điểm chuyển sang trạng thái Outpost và dữ liệu Overworld tự động thiết lập một Đường Mòn (Trail) nối từ Outpost đó về làng/trại chính.",
+      "verification_method": "unity_editmode_test",
+      "source_quote": "**Địa điểm chuyển thành Outpost** (ví dụ `Abandoned Town`, `Ruined City`): sau khi thám hiểm/dọn xong sẽ biến thành **Outpost** và tự động thiết lập một **Đường Mòn (Trail)** nối về làng/trại chính."
+    },
+    {
+      "ac_id": "AC-05",
+      "given": "Một địa điểm trên Overworld thuộc loại địa điểm một lần (One-time Location) đang ở trạng thái chưa hoàn tất.",
+      "when": "Người chơi hoàn thành việc thám hiểm địa điểm đó.",
+      "then": "Địa điểm chuyển sang trạng thái đã hoàn tất, không biến thành Outpost và không sinh Đường Mòn mới về làng/trại chính.",
+      "verification_method": "unity_editmode_test",
+      "source_quote": "**Địa điểm một lần (One-time Location)** (ví dụ các mỏ tài nguyên đặc thù hoặc phế tích nhỏ): thám hiểm xong là hoàn tất, không biến thành Outpost."
+    },
+    {
+      "ac_id": "AC-06",
+      "given": "Nhân vật đang dừng chân tại một địa điểm đã ở trạng thái Outpost với lượng đồ ăn/nước uống hiện tại thấp hơn mức tối đa.",
+      "when": "Người chơi kích hoạt hành động tiếp tế sinh tồn tại Outpost.",
+      "then": "Lượng đồ ăn/nước uống trong trạng thái người chơi được nạp lại theo quy tắc tiếp tế của Outpost (chi tiết giới hạn/chi phí chưa chốt).",
+      "verification_method": "unity_editmode_test",
+      "source_quote": "**Chức năng Outpost:** Cho phép người chơi nạp lại đồ ăn/nước uống (tiếp tế sinh tồn) khi dừng chân tại Outpost."
+    },
+    {
+      "ac_id": "AC-07",
+      "given": "Một Đường Mòn (Trail) vừa được mở khóa ở cấp mặc định nối từ Outpost về làng/trại chính.",
+      "when": "Nhân vật di chuyển trên ô thuộc Đường Mòn cấp mặc định và hệ thống tính xác suất gặp Random Encounter.",
+      "then": "Xác suất gặp Random Encounter trả về nhỏ hơn xác suất cơ bản ngoài đường an toàn nhưng vẫn lớn hơn 0% (mức giảm cụ thể chưa chốt).",
+      "verification_method": "unity_editmode_test",
+      "source_quote": "Mặc định khi vừa mở khóa, đi trên Đường Mòn **chỉ giảm xác suất gặp Random Encounter** (không loại bỏ hoàn toàn)."
+    },
+    {
+      "ac_id": "AC-08",
+      "given": "Một Đường Mòn đang ở cấp mặc định và người chơi thỏa mãn điều kiện nâng cấp Đường Mòn (chi phí/tài nguyên nâng cấp chưa chốt).",
+      "when": "Người chơi nâng cấp Đường Mòn đó lên cấp miễn nhiễm và di chuyển trên tuyến đường này.",
+      "then": "Cấp Đường Mòn được cập nhật thành đã nâng cấp và xác suất gặp Random Encounter trên tuyến đường đó bằng 0%.",
+      "verification_method": "unity_editmode_test",
+      "source_quote": "Người chơi cần **nâng cấp Đường Mòn** thì mới loại bỏ hoàn toàn Random Encounter trên tuyến đường đó."
+    },
+    {
+      "ac_id": "AC-09",
+      "given": "Nhân vật đang đứng tại vị trí một địa điểm (POI) trên Overworld trong Unity Scene.",
+      "when": "Người chơi thực hiện thao tác chọn tiến vào địa điểm qua New Input System hoặc nút uGUI.",
+      "then": "Game chuyển chế độ hiển thị UI từ Overworld sang Dungeon Crawler và khởi tạo màn chơi Dungeon tương ứng với địa điểm đã chọn.",
+      "verification_method": "unity_playmode_test",
+      "source_quote": "Khi người chơi đi tới một địa điểm trên Overworld và chọn tiến vào, game sinh ra một màn chơi dạng **Dungeon Crawler** (các phòng nối nhau và khu vực chiến đấu/thu thập tài nguyên theo lối roguelike 2D pixel)."
+    },
+    {
+      "ac_id": "AC-10",
+      "given": "Bộ sinh cấu trúc Dungeon thuần C# nhận một giá trị seed hợp lệ (số lượng phòng trung bình chưa chốt).",
+      "when": "Chạy thuật toán Dungeon Generator với seed đầu vào.",
+      "then": "Cấu trúc các phòng nối nhau được sinh tái lập theo seed và luôn tồn tại ít nhất một đường đi liên thông hợp lệ từ phòng vào đến phòng mục tiêu/boss/lối thoát.",
+      "verification_method": "unity_editmode_test",
+      "source_quote": "Khi bước vào một địa điểm, thuật toán Dungeon Generator tạo cấu trúc các phòng nối nhau dựa trên `seed`, đảm bảo luôn có đường đi hợp lệ từ phòng vào đến phòng mục tiêu/boss/lối thoát."
+    },
+    {
+      "ac_id": "AC-11",
+      "given": "Một màn chơi Dungeon Crawler đã được sinh và tải thành công trong Unity PlayMode từ một địa điểm trên Overworld.",
+      "when": "Nhân vật di chuyển qua các phòng nối nhau bên trong Dungeon.",
+      "then": "Các phòng có thể kích hoạt cơ chế chiến đấu roguelike (FEAT-02) và hiển thị/cho phép tương tác với node tài nguyên đặc thù (FEAT-03) được bố trí trong Dungeon.",
+      "verification_method": "unity_playmode_test",
+      "source_quote": "Bên trong dungeon áp dụng cơ chế chiến đấu roguelike (`FEAT-02`) và có thể chứa node tài nguyên đặc thù (`FEAT-03`)."
+    },
+    {
+      "ac_id": "AC-12",
+      "given": "Scene Overworld và Dungeon Crawler trong Unity PlayMode sử dụng URP 2D, com.unity.inputsystem và uGUI.",
+      "when": "Người chơi gửi input di chuyển và tương tác qua New Input System ở cả hai chế độ Overworld và Dungeon.",
+      "then": "Nhân vật phản hồi di chuyển đúng chế độ hiện tại, uGUI cập nhật trạng thái phân biệt Overworld/Dungeon và mã nguồn không sử dụng Legacy Input Manager.",
+      "verification_method": "unity_playmode_test",
+      "source_quote": "context:CTX-01"
+    },
+    {
+      "ac_id": "AC-13",
+      "given": "Bản build WebGL của game chạy trên trình duyệt web.",
+      "when": "Người chơi sinh bản đồ Overworld/Dungeon theo seed, mở Fog of War, mở khóa Outpost/Trail và lưu lại trạng thái đã khám phá trên trình duyệt.",
+      "then": "Game chạy ổn định trên đơn luồng không phát sinh ngoại lệ System.IO hoặc Thread.Sleep, và trạng thái đã khám phá được khôi phục chính xác sau khi tải lại trang.",
+      "verification_method": "webgl_manual_check",
+      "source_quote": "context:CTX-02"
+    }
+  ],
+  "replaceable_assets": [
+    {
+      "asset_type": "tilemap_art",
+      "placeholder_ok": true,
+      "decoupling_requirement": "Tilemap pixel cho Overworld (địa hình, vùng tối, sương mù Fog of War, đường mòn) và Tilemap pixel cho Dungeon (sàn, tường, cửa phòng) phải tham chiếu thông qua ScriptableObject TileSet/Palette config tách khỏi dữ liệu lưới logic C#."
+    },
+    {
+      "asset_type": "pixel_sprite",
+      "placeholder_ok": true,
+      "decoupling_requirement": "Icon Outpost/POI trên Overworld và sprite biểu trưng đối tượng phải tách khỏi logic qua ScriptableObject định nghĩa địa điểm hoặc Asset reference cấu hình được."
+    },
+    {
+      "asset_type": "ui_pixel",
+      "placeholder_ok": true,
+      "decoupling_requirement": "Giao diện uGUI tối giản phân biệt chế độ Overworld và Dungeon cùng các bảng trạng thái phải tách khỏi logic qua Prefab/ScriptableObject UI theme để thay thế sprite/font về sau mà không sửa code C#."
+    },
+    {
+      "asset_type": "sfx",
+      "placeholder_ok": true,
+      "decoupling_requirement": "SFX bước chân, mở cổng vào Dungeon và cảnh báo Random Encounter phải được tham chiếu qua AudioConfig ScriptableObject hoặc Asset reference thay vì nạp cứng trong code logic."
+    }
+  ],
+  "missing_context": [
+    {
+      "field_or_topic": "overworld_grid_size_and_poi_zones",
+      "question_for_human": "Kích thước lưới Overworld cố định là bao nhiêu ô (ví dụ 41x41 hay 61x61) và quy tắc phân bố các địa điểm POI theo vùng quanh làng chính (bán kính vòng vùng, mật độ/số lượng POI) là gì?",
+      "why_needed_for_agent": "AI Coding Agent cần giới hạn tọa độ chính xác và tham số rải POI để lập trình thuật toán sinh Overworld và viết unit test EditMode."
+    },
+    {
+      "field_or_topic": "fog_of_war_reveal_radius",
+      "question_for_human": "Bán kính mở sáng Fog of War mỗi bước di chuyển trên Overworld là bao nhiêu ô và dùng chuẩn khoảng cách nào (Manhattan, Chebyshev hay Euclid)?",
+      "why_needed_for_agent": "Cần công thức và hằng số bán kính cố định để tính tập ô mở sáng khi di chuyển và kiểm chứng bằng test tự động."
+    },
+    {
+      "field_or_topic": "random_encounter_rates",
+      "question_for_human": "Xác suất gặp Random Encounter cơ bản mỗi bước ngoài đường an toàn là bao nhiêu %, và mức giảm khi đi trên Đường Mòn cấp 1 là bao nhiêu (tuyệt đối hay phần trăm giảm)?",
+      "why_needed_for_agent": "Agent không được tự bịa hằng số cân bằng game; cần số liệu cụ thể để cài đặt hàm xác suất và kiểm thử sự khác biệt giữa ngoài đường và Đường Mòn cấp 1."
+    },
+    {
+      "field_or_topic": "trail_upgrade_cost",
+      "question_for_human": "Chi phí tài nguyên hoặc điều kiện để nâng cấp một Đường Mòn từ cấp 1 lên cấp miễn nhiễm Random Encounter là gì?",
+      "why_needed_for_agent": "Agent cần biết loại tài nguyên và số lượng yêu cầu để trừ kho và mở khóa trạng thái miễn nhiễm cho tuyến Đường Mòn."
+    },
+    {
+      "field_or_topic": "dungeon_room_count",
+      "question_for_human": "Số lượng phòng trung bình hoặc khoảng tối thiểu-tối đa trong mỗi Dungeon (ví dụ 5-8 phòng) là bao nhiêu và có thay đổi theo loại địa điểm hay không?",
+      "why_needed_for_agent": "Thuật toán Dungeon Generator cần cận trên/cận dưới số phòng để kiểm soát kích thước màn chơi và xác nhận tính hợp lệ trong EditMode test."
+    },
+    {
+      "field_or_topic": "dungeon_defeat_inventory_rule",
+      "question_for_human": "Khi người chơi bị đánh bại bên trong Dungeon, hành trang đang mang sẽ bị mất toàn bộ, giữ lại một phần theo tỷ lệ nào, hay chỉ mất tài nguyên mới nhặt trong Dungeon đó?",
+      "why_needed_for_agent": "Agent cần quy tắc xử lý state hành trang chính xác khi chuyển từ trạng thái thua trận Dungeon trở về Overworld hoặc làng chính."
+    },
+    {
+      "field_or_topic": "poc_poi_classification",
+      "question_for_human": "Trong bản PoC, danh sách cụ thể địa điểm nào (như Abandoned Town, Ruined City, Iron Mine, Coal Mine, Sulfur Mine) thuộc loại chuyển thành Outpost và địa điểm nào là One-time Location?",
+      "why_needed_for_agent": "Agent cần bảng phân loại rõ ràng để cấu hình dữ liệu POI thay vì tự suy đoán địa điểm nào tạo Trail/Outpost."
+    },
+    {
+      "field_or_topic": "outpost_resupply_rule",
+      "question_for_human": "Khi nạp lại đồ ăn/nước uống tại Outpost, người chơi được hồi đầy 100% miễn phí, hồi một lượng cố định mỗi lần ghé, hay phải đổi bằng tài nguyên?",
+      "why_needed_for_agent": "Cần quy tắc định lượng cụ thể để viết logic tiếp tế sinh tồn tại Outpost và unit test tương ứng."
+    },
+    {
+      "field_or_topic": "random_encounter_resolution",
+      "question_for_human": "Khi Random Encounter xảy ra trên Overworld, sự kiện 'giao tranh ngắn' và 'sự kiện nguy hiểm' sẽ chuyển sang cảnh chiến đấu mini hay hiển thị popup lựa chọn trên Overworld?",
+      "why_needed_for_agent": "Agent cần biết luồng chuyển cảnh/state khi kích hoạt Random Encounter để kết nối đúng UI và hệ thống chiến đấu."
+    }
+  ],
+  "out_of_scope": [
+    "Triển khai chi tiết cơ chế chiến đấu roguelike (thuộc FEAT-02)",
+    "Triển khai chi tiết cơ chế thu thập và thông số node tài nguyên đặc thù (thuộc FEAT-03)",
+    "Sản xuất bộ asset đồ họa pixel art, tilemap, UI và âm thanh hoàn chỉnh thay thế placeholder (thực hiện sau giai đoạn PoC)",
+    "Lưu trữ file trực tiếp ra ổ đĩa cục bộ bằng System.IO hoặc xử lý đa luồng không tương thích WebGL"
+  ]
+}

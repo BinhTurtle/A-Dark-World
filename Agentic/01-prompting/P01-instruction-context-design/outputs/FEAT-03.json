@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.0.0",
+  "feature_id": "FEAT-03",
+  "feature_name": "Thu Thập Tài Nguyên Chủ Động (Active Resource Gathering)",
+  "pillar": "active_gathering",
+  "summary": "Thay thế cơ chế thu thập tài nguyên thụ động bằng lối chơi tương tác chủ động: người chơi điều khiển nhân vật tiếp cận node tài nguyên, tiêu hao stamina để vung công cụ khai thác, nhặt vật phẩm rơi qua bán kính nam châm và hồi stamina khi nghỉ gần lửa trại đang cháy.",
+  "inherited_constraints": [
+    {
+      "constraint_id": "CTX-01",
+      "rule": "Dự án sử dụng Unity 6 (6000.7.1f1), URP 2D, New Input System (com.unity.inputsystem) và uGUI.",
+      "reason": "Đảm bảo xử lý input chuột phải/phím F dùng New Input System, hiển thị cảnh báo \"Exhausted\" và thanh stamina bằng uGUI, và render node/vật phẩm rơi tương thích URP 2D."
+    },
+    {
+      "constraint_id": "CTX-02",
+      "rule": "Mục tiêu build là WebGL host trên GitHub Pages; logic cốt lõi ưu tiên chạy đơn luồng, không dùng System.IO ghi file trực tiếp ra ổ đĩa hay blocking Thread.Sleep.",
+      "reason": "Bộ đếm khóa spam 0.4 giây, tốc độ hồi 5 stamina/giây và logic thu thập phải chạy đơn luồng theo vòng lặp Unity, không dùng Thread.Sleep hay ghi file System.IO."
+    },
+    {
+      "constraint_id": "CTX-03",
+      "rule": "Phong cách đồ họa là Pixelated 2D (lấy cảm hứng từ Soul Knight, Enter the Gungeon, Stardew Valley); UI và không khí vẫn giữ chất tối giản, căng thẳng của A Dark Room.",
+      "reason": "Node tài nguyên, vật phẩm pixel rơi trên mặt đất và cảnh báo UI phải giữ thống nhất mỹ thuật Pixelated 2D tối giản."
+    },
+    {
+      "constraint_id": "CTX-04",
+      "rule": "Asset nghệ thuật (pixel sprite, tilemap, UI) và âm thanh (SFX, BGM) ở giai đoạn Proof of Concept được phép tạo tự động bằng AI Agent làm placeholder, nhưng phải tách khỏi logic qua ScriptableObject hoặc Asset reference cấu hình được.",
+      "reason": "Sprite/tile node tài nguyên, icon vật phẩm rơi và SFX chặt/đào, nhặt đồ phải cấu hình qua Resource Node Data (ScriptableObject) để thay asset thật không cần sửa code C#."
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "ac_id": "AC-01",
+      "given": "Một node tài nguyên như Dead Tree hoặc Iron Vein được khởi tạo từ dữ liệu cấu hình.",
+      "when": "Hệ thống thiết lập trạng thái ban đầu cho node tài nguyên.",
+      "then": "Độ bền node_hp bằng 3 và ánh xạ đúng tài nguyên đầu ra (Wood cho Dead Tree, Stone/Ore cho Iron Vein).",
+      "verification_method": "unity_editmode_test",
+      "source_quote": "Mỗi node tài nguyên (ví dụ: `Dead Tree` cho `Wood`, `Iron Vein` cho `Stone/Ore`) có độ bền (`node_hp = 3`)."
+    },
+    {
+      "ac_id": "AC-02",
+      "given": "Nhân vật đứng trong khoảng cách <= 1.5 units tới node tài nguyên, hướng mặt về node (ngưỡng góc hướng mặt chờ chốt), có stamina >= 2 và không đang bị khóa động tác.",
+      "when": "Người chơi nhấn chuột phải hoặc phím F.",
+      "then": "Nhân vật thực hiện động tác vung công cụ và kích hoạt trạng thái khóa spam động tác trong đúng 0.4 giây (mọi input khai thác lặp lại trong 0.4 giây này bị bỏ qua).",
+      "verification_method": "unity_playmode_test",
+      "source_quote": "Khi người chơi đứng trong tầm tương tác (`<= 1.5` units), hướng mặt về node và nhấn chuột phải hoặc phím `F`, nhân vật thực hiện động tác vung công cụ (thời gian `0.4` giây khóa spam động tác)."
+    },
+    {
+      "ac_id": "AC-03",
+      "given": "Nhân vật đứng cách node tài nguyên > 1.5 units hoặc không hướng mặt về node.",
+      "when": "Người chơi nhấn chuột phải hoặc phím F.",
+      "then": "Nhân vật không tác động được vào node tài nguyên và node_hp của node giữ nguyên không đổi.",
+      "verification_method": "unity_playmode_test",
+      "source_quote": "Khi người chơi đứng trong tầm tương tác (`<= 1.5` units), hướng mặt về node và nhấn chuột phải hoặc phím `F`, nhân vật thực hiện động tác vung công cụ"
+    },
+    {
+      "ac_id": "AC-04",
+      "given": "Nhân vật có max_stamina = 50 và giá trị stamina hiện tại >= 2.",
+      "when": "Nhân vật thực hiện một lần dùng công cụ hoặc vung công cụ trúng node tài nguyên.",
+      "then": "Giá trị stamina hiện tại giảm đúng 2 đơn vị (ví dụ từ 50 xuống 48) và luôn nằm trong biên [0, 50].",
+      "verification_method": "unity_editmode_test",
+      "source_quote": "Nhân vật có thanh thể lực (`max_stamina = 50`). Mỗi lần vung công cụ trúng hoặc dùng công cụ tiêu hao `2` stamina."
+    },
+    {
+      "ac_id": "AC-05",
+      "given": "Nhân vật có stamina < 2 và đang đứng trong tầm tương tác (<= 1.5 units) hướng về node tài nguyên.",
+      "when": "Người chơi nhấn chuột phải hoặc phím F để khai thác.",
+      "then": "Hành động khai thác không được thực hiện, node_hp không giảm và UI hiển thị cảnh báo ngắn \"Exhausted\" (thời lượng hiển thị ngắn chờ chốt).",
+      "verification_method": "unity_playmode_test",
+      "source_quote": "Khi `stamina < 2`, nhân vật không thể thực hiện hành động khai thác và UI hiển thị cảnh báo ngắn `\"Exhausted\"`."
+    },
+    {
+      "ac_id": "AC-06",
+      "given": "Nhân vật có stamina < 50, đứng trong vùng gần đống lửa ở trại (bán kính \"gần\" chờ chốt) và lửa trại đang ở trạng thái cháy.",
+      "when": "Thời gian trôi qua liên tục trong t giây (ví dụ t = 2 giây).",
+      "then": "Thể lực nhân vật hồi phục với tốc độ 5 stamina/giây (tăng 10 stamina sau 2 giây) và không vượt quá max_stamina = 50.",
+      "verification_method": "unity_editmode_test",
+      "source_quote": "Nghỉ gần đống lửa ở trại (khi lửa đang cháy) hồi `5` stamina/giây."
+    },
+    {
+      "ac_id": "AC-07",
+      "given": "Một node tài nguyên có node_hp > 0 chuẩn bị nhận đòn khai thác cuối cùng.",
+      "when": "Đòn vung công cụ làm node_hp giảm về 0.",
+      "then": "Node biến mất (hoặc chuyển sang trạng thái gốc cây chờ hồi sinh ở ngày/chu kỳ sau), đồng thời sinh ra từ 2 đến 3 vật phẩm pixel rơi trên mặt đất với lực nảy nhẹ (thông số lực nảy chờ chốt).",
+      "verification_method": "unity_playmode_test",
+      "source_quote": "Khi `node_hp` giảm về `0`, node biến mất (hoặc chuyển sang gốc cây chờ hồi sinh ở ngày/chu kỳ sau), đồng thời sinh ra `2–3` vật phẩm pixel rơi trên mặt đất với lực nảy nhẹ."
+    },
+    {
+      "ac_id": "AC-08",
+      "given": "Vật phẩm pixel đã rơi trên mặt đất và nhân vật đang ở ngoài bán kính 1.2 units.",
+      "when": "Nhân vật di chuyển vào trong bán kính nam châm <= 1.2 units tính từ vật phẩm.",
+      "then": "Vật phẩm tự động bay về phía nhân vật, cộng số lượng tương ứng vào kho đồ và phát SFX nhặt đồ.",
+      "verification_method": "unity_playmode_test",
+      "source_quote": "Khi nhân vật đi vào bán kính nam châm (`1.2` units), vật phẩm tự động bay về nhân vật và cộng vào kho đồ (kèm SFX nhặt đồ)."
+    },
+    {
+      "ac_id": "AC-09",
+      "given": "Mã nguồn điều khiển và giao diện của hệ thống thu thập tài nguyên chủ động.",
+      "when": "Kiểm tra tham chiếu API input và UI trong code C#.",
+      "then": "Toàn bộ đọc input chuột phải/phím F sử dụng New Input System (com.unity.inputsystem), không dùng Legacy Input Manager, và cảnh báo/thanh stamina dùng uGUI.",
+      "verification_method": "unity_editmode_test",
+      "source_quote": "context:CTX-01"
+    },
+    {
+      "ac_id": "AC-10",
+      "given": "Các bộ đếm thời gian khóa spam 0.4 giây và hồi 5 stamina/giây đang hoạt động.",
+      "when": "Thực thi logic cập nhật trạng thái trong runtime hướng WebGL.",
+      "then": "Toàn bộ logic chạy đơn luồng dựa trên deltaTime của Unity, không gọi Thread.Sleep và không sử dụng System.IO ghi file trực tiếp.",
+      "verification_method": "unity_editmode_test",
+      "source_quote": "context:CTX-02"
+    },
+    {
+      "ac_id": "AC-11",
+      "given": "Một asset Resource Node Data (ScriptableObject) được cấu hình trong Unity Inspector.",
+      "when": "Thay đổi sprite/tile node nguyên vẹn, sprite/tile node bị phá, icon vật phẩm rơi hoặc AudioClip SFX trên ScriptableObject.",
+      "then": "Node tài nguyên, vật phẩm rơi và âm thanh phát ra cập nhật theo dữ liệu mới mà không phải chỉnh sửa bất kỳ dòng code C# nào.",
+      "verification_method": "unity_editmode_test",
+      "source_quote": "Tile/sprite node tài nguyên (nguyên vẹn & bị phá), icon vật phẩm rơi, SFX chặt/đào và nhặt đồ dùng placeholder có thể thay thế qua Resource Node Data (`ScriptableObject`)."
+    }
+  ],
+  "replaceable_assets": [
+    {
+      "asset_type": "pixel_sprite",
+      "placeholder_ok": true,
+      "decoupling_requirement": "Sprite node tài nguyên (trạng thái nguyên vẹn và bị phá/gốc cây) và icon vật phẩm rơi phải được gán qua trường Sprite trong ResourceNodeData ScriptableObject."
+    },
+    {
+      "asset_type": "tilemap_art",
+      "placeholder_ok": true,
+      "decoupling_requirement": "Tile node tài nguyên đặt trên Tilemap 2D phải tham chiếu qua TileBase trong ResourceNodeData ScriptableObject để hoán đổi artwork độc lập với logic khai thác."
+    },
+    {
+      "asset_type": "sfx",
+      "placeholder_ok": true,
+      "decoupling_requirement": "Âm thanh chặt/đào và âm thanh nhặt vật phẩm phải cấu hình qua AudioClip trên ResourceNodeData ScriptableObject hoặc AudioConfig tham chiếu ngoài, không hardcode đường dẫn."
+    },
+    {
+      "asset_type": "ui_pixel",
+      "placeholder_ok": true,
+      "decoupling_requirement": "Thanh stamina và nhãn cảnh báo \"Exhausted\" phải tách thành Prefab uGUI riêng biệt, chỉ kết nối với logic qua sự kiện/interface dữ liệu."
+    }
+  ],
+  "missing_context": [
+    {
+      "field_or_topic": "Sát thương mỗi lần vung công cụ và điều kiện loại công cụ",
+      "question_for_human": "Mỗi lần vung công cụ trừ bao nhiêu node_hp (mặc định 1 hay khác)? Có yêu cầu đúng loại công cụ cho từng node (Rìu cho Dead Tree, Cuốc cho Iron Vein) hay dùng chung một thao tác?",
+      "why_needed_for_agent": "Cần để viết công thức trừ node_hp và logic kiểm tra điều kiện công cụ chính xác trong EditMode/PlayMode test."
+    },
+    {
+      "field_or_topic": "Tiêu hao stamina khi vung trượt",
+      "question_for_human": "Spec ghi \"Mỗi lần vung công cụ trúng hoặc dùng công cụ tiêu hao 2 stamina\". Nếu người chơi bấm chuột phải/F ngoài tầm node hoặc đánh trượt thì có mất 2 stamina và bị khóa 0.4 giây không?",
+      "why_needed_for_agent": "Cần chốt hành vi chính xác để không viết sai state machine tiêu hao stamina và cooldown."
+    },
+    {
+      "field_or_topic": "Bán kính hồi stamina quanh lửa trại",
+      "question_for_human": "Khoảng cách thế nào được tính là \"gần đống lửa ở trại\" để hồi 5 stamina/giây (ví dụ bán kính 2.0 hay 3.0 units)?",
+      "why_needed_for_agent": "Không thể tự bịa hằng số khoảng cách cho trigger vùng hồi stamina ở trại."
+    },
+    {
+      "field_or_topic": "Ngưỡng hướng mặt về node (facing angle)",
+      "question_for_human": "Nhân vật cần hướng mặt về node trong góc lệch tối đa bao nhiêu độ (hoặc 4 hướng/8 hướng)? Khi bấm chuột phải, nhân vật có tự xoay hướng về vị trí con trỏ chuột không?",
+      "why_needed_for_agent": "Cần ngưỡng góc hoặc cơ chế xoay rõ ràng để lập trình kiểm tra hướng tương tác và viết PlayMode test."
+    },
+    {
+      "field_or_topic": "Cơ chế biến mất so với gốc cây chờ hồi sinh",
+      "question_for_human": "Loại node nào biến mất hoàn toàn khi node_hp = 0 và loại nào chuyển thành gốc cây? Chu kỳ/ngày hồi sinh được kích hoạt bởi sự kiện nào và sau bao nhiêu ngày/chu kỳ?",
+      "why_needed_for_agent": "Cần để thiết kế state của node sau khi cạn HP và tích hợp đúng với hệ thống thời gian/chu kỳ của game."
+    },
+    {
+      "field_or_topic": "Thông số lực nảy nhẹ, tốc độ bay nam châm và thời lượng cảnh báo Exhausted",
+      "question_for_human": "Lực nảy nhẹ khi sinh 2-3 vật phẩm có vận tốc/độ cao và thời gian nảy là bao nhiêu? Tốc độ vật phẩm bay về nhân vật trong bán kính 1.2 units là bao nhiêu và cảnh báo \"Exhausted\" hiển thị trong mấy giây?",
+      "why_needed_for_agent": "Cần các thông số số học cụ thể cho vật lý 2D rơi đồ và timer tắt UI cảnh báo."
+    },
+    {
+      "field_or_topic": "Danh sách đầy đủ node bụi thảo mộc và xử lý khi kho đồ đầy",
+      "question_for_human": "Bụi thảo mộc trong mục tiêu có tên node, vật phẩm rơi và node_hp cụ thể là gì? Nếu kho đồ đầy khi vật phẩm bay vào bán kính 1.2 units thì xử lý thế nào?",
+      "why_needed_for_agent": "Cần để cấu hình đủ loại ResourceNodeData ScriptableObject và xử lý trường hợp biên khi nhặt vật phẩm."
+    }
+  ],
+  "out_of_scope": [
+    "Cơ chế thu thập tài nguyên thụ động theo thời gian của A Dark Room gốc.",
+    "Hệ thống tự động hóa bằng công nhân/zombie như cuối game Graveyard Keeper.",
+    "Canh tác trồng trọt theo mùa (farming seasons)."
+  ]
+}

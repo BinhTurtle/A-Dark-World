@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0.0",
+  "feature_id": "FEAT-02",
+  "feature_name": "Chiến Đấu Roguelike 2D Pixel (Roguelike Combat)",
+  "pillar": "roguelike_combat",
+  "summary": "Thay thế cơ chế chiến đấu idle bấm nút của A Dark Room bằng hệ thống chiến đấu hành động top-down 2D pixel gồm di chuyển 8 hướng, ngắm bắn theo con trỏ chuột, bắn/nạp đạn có kiểm soát tốc độ, dodge roll có i-frames và hệ thống HP/miễn nhiễm khi trúng đòn.",
+  "inherited_constraints": [
+    {
+      "constraint_id": "CTX-01",
+      "rule": "Dự án sử dụng Unity 6 (6000.7.1f1), URP 2D, New Input System (com.unity.inputsystem) và uGUI.",
+      "reason": "Việc đọc input WASD/mũi tên, chuột trái, vị trí con trỏ, phím Space và hiển thị trạng thái Dodge Roll trên HUD phải dùng New Input System, URP 2D và uGUI."
+    },
+    {
+      "constraint_id": "CTX-02",
+      "rule": "Mục tiêu build là WebGL host trên GitHub Pages; logic cốt lõi ưu tiên chạy đơn luồng, không dùng System.IO ghi file trực tiếp ra ổ đĩa hay blocking Thread.Sleep.",
+      "reason": "Các bộ đếm thời gian bắn, nạp đạn, thời lượng Dodge Roll, i-frames, cooldown và nhấp nháy miễn nhiễm phải chạy bằng deltaTime/coroutine đơn luồng trên WebGL, tuyệt đối không dùng Thread.Sleep."
+    },
+    {
+      "constraint_id": "CTX-03",
+      "rule": "Phong cách đồ họa là Pixelated 2D (lấy cảm hứng từ Soul Knight, Enter the Gungeon, Stardew Valley); UI và không khí vẫn giữ chất tối giản, căng thẳng của A Dark Room.",
+      "reason": "Sprite nhân vật, vũ khí, đạn, kẻ địch và HUD trạng thái Dodge Roll phải đồng bộ theo phong cách 2D pixel top-down và thẩm mỹ tối giản."
+    },
+    {
+      "constraint_id": "CTX-04",
+      "rule": "Asset nghệ thuật (pixel sprite, tilemap, UI) và âm thanh (SFX, BGM) ở giai đoạn Proof of Concept được phép tạo tự động bằng AI Agent làm placeholder, nhưng phải tách khỏi logic qua ScriptableObject hoặc Asset reference cấu hình được.",
+      "reason": "Sprite nhân vật, đạn, kẻ địch, hiệu ứng trúng đòn và SFX bắn/né đòn placeholder cần tách khỏi code C# thông qua ScriptableObject cấu hình vũ khí và tham chiếu asset."
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "ac_id": "AC-01",
+      "given": "Nhân vật đứng yên trên scene 2D với tốc độ di chuyển cơ bản được cấu hình là 5.0 units/giây.",
+      "when": "Người chơi nhấn giữ một phím di chuyển đơn lẻ (W, A, S, D hoặc phím mũi tên) trong 1.0 giây.",
+      "then": "Nhân vật dịch chuyển theo đúng hướng trục tương ứng một quãng đường xấp xỉ 5.0 units (sai số khung hình <= 0.1 units).",
+      "verification_method": "unity_playmode_test",
+      "source_quote": "Nhân vật di chuyển 8 hướng bằng `WASD` hoặc phím mũi tên với tốc độ cơ bản `5.0` units/giây (chuẩn hóa vector chéo để không đi nhanh hơn khi bấm chéo)."
+    },
+    {
+      "ac_id": "AC-02",
+      "given": "Vector input di chuyển nhận đồng thời hai trục vuông góc (ví dụ W và D cùng lúc) với tốc độ cơ bản 5.0 units/giây.",
+      "when": "Hệ thống tính toán vector vận tốc di chuyển 2D từ input chéo.",
+      "then": "Độ lớn (magnitude) của vector vận tốc sau chuẩn hóa bằng đúng 5.0 units/giây (sai số <= 0.001f), không tăng lên 5.0 * sqrt(2).",
+      "verification_method": "unity_editmode_test",
+      "source_quote": "(chuẩn hóa vector chéo để không đi nhanh hơn khi bấm chéo)."
+    },
+    {
+      "ac_id": "AC-03",
+      "given": "Nhân vật đang cầm vũ khí tại một tọa độ xác định trong không gian thế giới 2D và con trỏ chuột ở vị trí khác.",
+      "when": "Người chơi di chuyển con trỏ chuột tới tọa độ mục tiêu trong thế giới 2D.",
+      "then": "Hướng xoay của vũ khí cập nhật khớp với vector từ vị trí gốc vũ khí đến tọa độ thế giới của con trỏ chuột (sai số góc <= 1.0 độ).",
+      "verification_method": "unity_playmode_test",
+      "source_quote": "Vũ khí xoay hướng theo vị trí con trỏ chuột trong không gian thế giới 2D."
+    },
+    {
+      "ac_id": "AC-04",
+      "given": "Nhân vật trang bị Rusty Pistol có fire_rate = 2 phát/giây (chu kỳ 0.5 giây/viên) và băng đạn đầy 6/6 viên.",
+      "when": "Người chơi nhấn hoặc giữ chuột trái liên tục trong 1.2 giây.",
+      "then": "Vũ khí bắn ra đúng 3 viên đạn tại các mốc 0.0s, 0.5s, 1.0s và số đạn còn lại trong băng giảm từ 6 xuống 3.",
+      "verification_method": "unity_playmode_test",
+      "source_quote": "Nhấn hoặc giữ chuột trái để bắn theo tốc độ bắn (`fire_rate`) định sẵn trong cấu hình vũ khí (ví dụ vũ khí khởi đầu `Rusty Pistol`: `2` phát/giây, băng đạn `6` viên, thời gian nạp đạn `1.2` giây)."
+    },
+    {
+      "ac_id": "AC-05",
+      "given": "Vũ khí có fire_rate = 2 phát/giây vừa bắn 1 phát tại t = 0.0 giây và băng đạn vẫn còn đạn.",
+      "when": "Người chơi click chuột trái liên tiếp nhiều lần trong khoảng thời gian từ t = 0.05 giây đến t = 0.45 giây.",
+      "then": "Không có phát bắn nào được thực hiện trước t = 0.5 giây và thời gian hồi chiêu giữa các phát không bị rút ngắn bởi thao tác click liên tục.",
+      "verification_method": "unity_editmode_test",
+      "source_quote": "không rút ngắn thời gian hồi chiêu bằng cách click chuột liên tục."
+    },
+    {
+      "ac_id": "AC-06",
+      "given": "Băng đạn của Rusty Pistol đang bằng 0/6 viên và vũ khí không ở trạng thái đang nạp đạn.",
+      "when": "Người chơi bấm chuột trái để bắn, sau đó hệ thống cập nhật thời gian trôi qua đủ 1.2 giây.",
+      "then": "Hệ thống tự động kích hoạt trạng thái nạp đạn ngay khi bấm bắn (không bắn đạn vô hạn), chặn bắn trong suốt 1.2 giây và nạp lại đủ 6/6 viên khi hoàn tất.",
+      "verification_method": "unity_editmode_test",
+      "source_quote": "Nếu băng đạn bằng `0` và người chơi tiếp tục bấm bắn, tự động kích hoạt nạp đạn thay vì bắn không giới hạn"
+    },
+    {
+      "ac_id": "AC-07",
+      "given": "Nhân vật đang di chuyển theo một hướng khác (0, 0) và Dodge Roll đang sẵn sàng.",
+      "when": "Người chơi nhấn phím Space.",
+      "then": "Nhân vật thực hiện trạng thái lướt nhanh theo đúng vector hướng đang di chuyển trong đúng 0.25 giây.",
+      "verification_method": "unity_playmode_test",
+      "source_quote": "Nhấn `Space` để lướt nhanh theo hướng đang di chuyển (nếu đứng yên thì lướt theo hướng ngắm) trong `0.25` giây."
+    },
+    {
+      "ac_id": "AC-08",
+      "given": "Nhân vật đang đứng yên (vector di chuyển bằng (0, 0)), hướng ngắm đang chỉ về một góc xác định và Dodge Roll đang sẵn sàng.",
+      "when": "Người chơi nhấn phím Space.",
+      "then": "Nhân vật thực hiện lướt nhanh theo đúng vector hướng ngắm hiện tại trong đúng 0.25 giây.",
+      "verification_method": "unity_playmode_test",
+      "source_quote": "(nếu đứng yên thì lướt theo hướng ngắm) trong `0.25` giây."
+    },
+    {
+      "ac_id": "AC-09",
+      "given": "Nhân vật có 5 HP và bắt đầu Dodge Roll tại t = 0.0 giây.",
+      "when": "Đạn hoặc kẻ địch va chạm gây sát thương vào nhân vật tại t = 0.10 giây (trong 0.20 giây đầu) và một va chạm khác xảy ra tại t = 0.22 giây (sau 0.20 giây đầu).",
+      "then": "Va chạm tại t = 0.10 giây bị bỏ qua nhờ i-frames (HP vẫn là 5); va chạm tại t = 0.22 giây gây sát thương bình thường làm HP giảm xuống 4.",
+      "verification_method": "unity_playmode_test",
+      "source_quote": "Trong `0.20` giây đầu của cú lướt, nhân vật có bất tử tạm thời (i-frames), bỏ qua sát thương từ đạn hoặc va chạm kẻ địch."
+    },
+    {
+      "ac_id": "AC-10",
+      "given": "Nhân vật vừa kích hoạt Dodge Roll với cooldown cấu hình là 1.0 giây.",
+      "when": "Người chơi nhấn Space ở t = 0.5 giây và kiểm tra lại ở t = 1.0 giây.",
+      "then": "Ở t = 0.5 giây Dodge Roll không kích hoạt và HUD hiển thị trạng thái chưa sẵn sàng; khi đủ 1.0 giây HUD chuyển sang trạng thái sẵn sàng và cho phép lướt lần tiếp theo.",
+      "verification_method": "unity_playmode_test",
+      "source_quote": "Cú lướt có cooldown `1.0` giây và hiển thị trạng thái sẵn sàng trên HUD."
+    },
+    {
+      "ac_id": "AC-11",
+      "given": "Nhân vật đang có 5 HP và không có i-frames hay miễn nhiễm sát thương.",
+      "when": "Nhân vật trúng 1 đòn từ đạn hoặc kẻ địch tại t = 0.0 giây và trúng thêm 1 đòn khác tại t = 0.3 giây.",
+      "then": "Đòn tại t = 0.0 giây trừ 1 HP (còn 4 HP) và kích hoạt trạng thái nhấp nháy miễn nhiễm sát thương trong 0.5 giây; đòn tại t = 0.3 giây không trừ thêm HP.",
+      "verification_method": "unity_playmode_test",
+      "source_quote": "Nhân vật có `5` điểm máu (HP); mỗi lần trúng đòn khi không có i-frame trừ `1` HP và kích hoạt `0.5` giây nhấp nháy miễn nhiễm sát thương tiếp theo."
+    },
+    {
+      "ac_id": "AC-12",
+      "given": "Nhân vật đang có 1 HP và không có trạng thái i-frames hoặc miễn nhiễm sát thương.",
+      "when": "Nhân vật nhận 1 đòn sát thương từ đạn hoặc va chạm kẻ địch.",
+      "then": "HP giảm về đúng 0 (không giảm xuống số âm) và nhân vật chuyển sang trạng thái Defeated.",
+      "verification_method": "unity_editmode_test",
+      "source_quote": "Khi HP về `0`, chuyển trạng thái `Defeated`."
+    },
+    {
+      "ac_id": "AC-13",
+      "given": "Bản build WebGL của tính năng chiến đấu được mở trên trình duyệt web.",
+      "when": "Người chơi thao tác di chuyển WASD/mũi tên, xoay ngắm theo chuột, bắn, Dodge Roll và quan sát HUD cooldown.",
+      "then": "Mọi bộ đếm thời gian và điều khiển hoạt động mượt trên luồng chính trình duyệt, không bị treo bởi blocking thread và hiển thị HUD đúng bố cục.",
+      "verification_method": "webgl_manual_check",
+      "source_quote": "context:CTX-02"
+    }
+  ],
+  "replaceable_assets": [
+    {
+      "asset_type": "pixel_sprite",
+      "placeholder_ok": true,
+      "decoupling_requirement": "Sprite nhân vật, vũ khí, đạn, kẻ địch (Slime/Shadow Stalker) và hiệu ứng trúng đòn phải được tham chiếu qua ScriptableObject cấu hình (như WeaponConfigSO) hoặc trường SerializeField trên Prefab, không hard-code đường dẫn hay tên asset trong logic C#."
+    },
+    {
+      "asset_type": "sfx",
+      "placeholder_ok": true,
+      "decoupling_requirement": "AudioClip cho SFX bắn, nạp đạn, né đòn và trúng đòn phải tách vào ScriptableObject/Event bus âm thanh để thay thế bằng file SFX thật mà không sửa code state machine chiến đấu."
+    },
+    {
+      "asset_type": "ui_pixel",
+      "placeholder_ok": true,
+      "decoupling_requirement": "Thành phần HUD hiển thị trạng thái sẵn sàng Dodge Roll (và thông số chiến đấu liên quan) trên uGUI phải tách lớp hiển thị khỏi logic cooldown thông qua event hoặc data binding để thay đổi sprite/icon pixel về sau."
+    }
+  ],
+  "missing_context": [
+    {
+      "field_or_topic": "dodge_roll_speed_and_distance",
+      "question_for_human": "Tốc độ lướt hoặc quãng đường dịch chuyển của Dodge Roll trong 0.25 giây là bao nhiêu units (hoặc gấp bao nhiêu lần tốc độ di chuyển 5.0 units/giây)?",
+      "why_needed_for_agent": "AI Coding Agent cần hằng số vận tốc hoặc quãng đường cụ thể để lập trình chuyển động lướt và viết PlayMode test kiểm chứng."
+    },
+    {
+      "field_or_topic": "action_interruption_during_dodge_and_reload",
+      "question_for_human": "Trong 0.25 giây Dodge Roll nhân vật có được phép bắn hoặc xoay vũ khí không? Nếu đang nạp đạn (1.2 giây) mà nhấn Dodge Roll thì quá trình nạp đạn bị hủy, tạm dừng hay vẫn tiếp tục đếm ngầm?",
+      "why_needed_for_agent": "Cần chốt state machine chuyển trạng thái để tránh xung đột giữa trạng thái Dodge, Reload và Fire."
+    },
+    {
+      "field_or_topic": "dodge_cooldown_start_timing",
+      "question_for_human": "Thời gian cooldown 1.0 giây của Dodge Roll bắt đầu tính ngay khi bấm Space (t = 0.0s) hay sau khi kết thúc 0.25 giây lướt (t = 0.25s)?",
+      "why_needed_for_agent": "Ảnh hưởng trực tiếp đến công thức tính hồi chiêu, trạng thái HUD và điều kiện pass của unit test."
+    },
+    {
+      "field_or_topic": "rusty_pistol_projectile_and_damage_stats",
+      "question_for_human": "Rusty Pistol và đạn bắn ra có tốc độ bay (units/giây), tầm bắn/thời gian hủy (lifetime), sát thương mỗi viên, và độ giật/tản đạn (spread) bằng bao nhiêu? Có hỗ trợ phím nạp đạn thủ công (ví dụ phím R) khi băng đạn chưa về 0 không?",
+      "why_needed_for_agent": "ScriptableObject cấu hình vũ khí và prefab đạn cần đầy đủ thông số để tính va chạm và gây sát thương lên kẻ địch."
+    },
+    {
+      "field_or_topic": "enemy_stats_and_ai_behavior",
+      "question_for_human": "Hai kẻ địch cơ bản Slime và Shadow Stalker có lượng HP, tốc độ di chuyển, kiểu tấn công (áp sát va chạm hay bắn đạn, tốc độ/tần suất bắn) và quy tắc xuất hiện như thế nào?",
+      "why_needed_for_agent": "Agent không thể tự bịa chỉ số cân bằng và hành vi AI cho kẻ địch nếu không có thiết kế cụ thể."
+    },
+    {
+      "field_or_topic": "defeated_state_flow_and_hud_scope",
+      "question_for_human": "Khi HP về 0 và chuyển sang trạng thái Defeated thì luồng game xử lý thế nào (hiện bảng Game Over/Retry hay quay về trại sinh tồn)? Ngoài trạng thái Dodge Roll, HUD chiến đấu có cần hiển thị thanh HP (5 điểm) và số đạn/thanh nạp đạn không?",
+      "why_needed_for_agent": "Cần xác định rõ hành vi chuyển scene/UI khi Defeated và phạm vi uGUI HUD cần implement trong FEAT-02."
+    },
+    {
+      "field_or_topic": "dodge_collision_with_walls_and_enemies",
+      "question_for_human": "Trong lúc Dodge Roll (có i-frames), nhân vật có đi xuyên qua collider của kẻ địch và đạn nhưng vẫn bị chặn bởi tường/vật cản môi trường hay không?",
+      "why_needed_for_agent": "Cần cấu hình chính xác Layer Collision Matrix hoặc Physics2D.IgnoreLayerCollision trong Unity."
+    }
+  ],
+  "out_of_scope": [
+    "Hệ thống nhiều tầng vũ khí hiếm (rarity) và buff/perk thụ động phức tạp.",
+    "Chế độ co-op nhiều người chơi.",
+    "Thay thế bộ asset đồ họa pixel art và âm thanh chính thức từ họa sĩ/sound designer (chỉ sử dụng asset placeholder trong giai đoạn Proof of Concept)."
+  ]
+}

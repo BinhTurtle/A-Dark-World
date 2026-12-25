@@ -1,0 +1,26 @@
+# A Dark World — Agentic Engineering Workspace
+
+Workspace thực hành lộ trình **L2c → L3a Roadmap (Knowledge Flow)** bắt đầu từ nền tảng **L1**, gắn trực tiếp vào quá trình phát triển **A Dark World** (Unity `6000.7.1f1` WebGL game).
+
+## Định hướng dự án *A Dark World*
+- **Cảm hứng gameplay:**
+  1. **Trại sinh tồn & Khởi đầu tối giản (*A Dark Room*):** Đốt lửa, quản lý sinh tồn, mở khóa dân làng/công trình và thám hiểm thế giới.
+  2. **Chiến đấu Roguelike (*Soul Knight / Enter the Gungeon*):** Di chuyển 2D top-down, ngắm bắn theo hướng con trỏ, né đòn (dodge roll/i-frame), giới hạn nhịp độ thay vì spam nút.
+  3. **Thu thập tài nguyên chủ động (*Stardew Valley / Graveyard Keeper*):** Tương tác node tài nguyên bằng công cụ, quản lý stamina, nhặt vật phẩm rơi.
+  4. **Thám hiểm & Sinh bản đồ (*A Dark Room* + *Roguelike*):** Khám phá vùng tối bên ngoài trại và các khu vực được sinh theo quy tắc.
+- **Định hướng kỹ thuật & Asset:**
+  - Nền tảng: **Unity 6 (`6000.7.1f1`)**, **URP 2D**, **New Input System**, build **WebGL** host trên GitHub.
+  - Phong cách hình ảnh: **Pixelated 2D**.
+  - Asset (pixel art, SFX, BGM): Cho phép **AI Agent sinh placeholder** ở giai đoạn Proof of Concept (PoC), kiến trúc tách rời dữ liệu/asset để nghệ sĩ có thể thay thế về sau.
+  - Quy trình phát triển: **Pure Agentic Programming** — con người tập trung vào kiểm duyệt (review), làm rõ ý tưởng mơ hồ và kiểm soát chất lượng thông qua spec & verification.
+
+## Theo dõi lộ trình học tập (L1 → L2c → L3a)
+
+| Giai đoạn | Module / Bài | Trạng thái | Thư mục |
+| :--- | :--- | :--- | :--- |
+| **1 · Prompting** | **P01 · Instruction & Context Design** | `In Progress` | [P01-instruction-context-design](./01-prompting/P01-instruction-context-design/README.md) |
+| **1 · Prompting** | P02 · Few-shot Examples | `Planned` | — |
+| **1 · Prompting** | P03 · Prompt Robustness | `Planned` | — |
+| **2 · Skill** | S01–S07 · `SKILL.md` Lifecycle | `Planned` | — |
+| **3 · Tool & MCP** | T01–T03 · Unity MCP & Permissions | `Planned` | — |
+| **4–9 · Runtime & RAG** | Agent, Multi-agent, Orchestrator, Workflow, Harness, RAG | `Planned` | — |
