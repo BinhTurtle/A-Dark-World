@@ -22,7 +22,7 @@
 
 ---
 
-## Báo cáo tự kiểm (Bạn đã làm thế nào)
+## Báo cáo tự kiểm
 
 ### 1. Cách làm
 - Mình cùng mentor thiết kế prompt theo chuẩn P01:

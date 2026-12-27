@@ -1,0 +1,116 @@
+{
+  "dataset_version": "1.0.0",
+  "description": "Tập Holdout cố định gồm 10 Bug Report chưa từng xuất hiện trong <examples>, dùng để so sánh công bằng giữa Prompt v1 (zero-shot) và Prompt v2 (few-shot).",
+  "cases": [
+    {
+      "bug_id": "BUG-01",
+      "report": "Ở khu trại, lúc đống lửa lần đầu đạt mức Burning (35/100), Event Log hiện dòng chào mừng NPC thợ xây rất đúng. Nhưng sau đó mình để lửa tụt xuống 20 rồi nhóm lại lên 45 thì Event Log lại in thêm một dòng y hệt lần nữa và spawn thêm NPC thứ hai.",
+      "expected": {
+        "module": "campfire_survival",
+        "bug_type": "gameplay_logic",
+        "severity": "medium",
+        "fix_owner": "ai_coding_agent",
+        "needs_triage_info": false
+      }
+    },
+    {
+      "bug_id": "BUG-02",
+      "report": "Trong màn chiến đấu Dungeon, mình di chuyển bằng WASD bình thường nhưng khi chuyển sang bấm 4 phím mũi tên (Up/Down/Left/Right) thì nhân vật đứng im hoàn toàn không nhúc nhích.",
+      "expected": {
+        "module": "roguelike_combat",
+        "bug_type": "input_control",
+        "severity": "high",
+        "fix_owner": "ai_coding_agent",
+        "needs_triage_info": false
+      }
+    },
+    {
+      "bug_id": "BUG-03",
+      "report": "Khi thanh thể lực Stamina về 0 (< 2) mà mình vẫn đứng cạnh Iron Vein bấm phím F, cảnh báo 'Exhausted' không hề hiện lên và nhân vật vẫn vung cuốc đập vỡ được node để nhặt Stone.",
+      "expected": {
+        "module": "active_gathering",
+        "bug_type": "gameplay_logic",
+        "severity": "high",
+        "fix_owner": "ai_coding_agent",
+        "needs_triage_info": false
+      }
+    },
+    {
+      "bug_id": "BUG-04",
+      "report": "Sau khi mình dọn xong Abandoned Town và mở được Đường Mòn cấp 1 về trại, mình đi qua đi lại 20 lần trên Đường Mòn đó mà không bao giờ gặp Random Encounter nữa dù chưa hề nâng cấp Đường Mòn.",
+      "expected": {
+        "module": "exploration_map",
+        "bug_type": "gameplay_logic",
+        "severity": "high",
+        "fix_owner": "ai_coding_agent",
+        "needs_triage_info": false
+      }
+    },
+    {
+      "bug_id": "BUG-05",
+      "report": "Mình đi vào Dungeon Iron Mine, khai thác được 12 Ore rồi bị Slime đánh hết 5 HP. Lúc quay về trại thì mất sạch số Ore vừa nhặt trong Dungeon. Mình không rõ đây là bug mất đồ hay luật game cố tình phạt như vậy?",
+      "expected": {
+        "module": "exploration_map",
+        "bug_type": "design_ambiguity",
+        "severity": "unknown",
+        "fix_owner": "human_design_decision",
+        "needs_triage_info": true
+      }
+    },
+    {
+      "bug_id": "BUG-06",
+      "report": "Bản chạy trong Unity Editor thì bình thường, nhưng khi host WebGL lên GitHub Pages và mở bằng trình duyệt, lúc bấm nút New Game game bị đứng màn hình đen kèm lỗi WebGL JS exception liên quan đến khởi tạo audio context trong DevTools Console.",
+      "expected": {
+        "module": "webgl_platform",
+        "bug_type": "webgl_runtime",
+        "severity": "critical",
+        "fix_owner": "ai_coding_agent",
+        "needs_triage_info": false
+      }
+    },
+    {
+      "bug_id": "BUG-07",
+      "report": "Sprite đống lửa cả 4 trạng thái Dead/Flickering/Burning/Roaring chuyển đúng lúc và ánh sáng URP 2D tỏa đều, nhưng hình pixel đống lửa trông hơi đơn điệu và màu chưa khớp với tông nhân vật lắm.",
+      "expected": {
+        "module": "audio_visual_asset",
+        "bug_type": "asset_placeholder",
+        "severity": "low",
+        "fix_owner": "human_asset_replacement",
+        "needs_triage_info": false
+      }
+    },
+    {
+      "bug_id": "BUG-08",
+      "report": "Tại bàn chế tạo ở trại, khi trong kho chỉ còn đủ nguyên liệu chế 1 cây Torch nhưng mình bấm nhanh nút Craft 2 lần thì nhận được tới 2 cây Torch, làm số Wood bị trừ về số âm (-2).",
+      "expected": {
+        "module": "inventory_crafting",
+        "bug_type": "gameplay_logic",
+        "severity": "high",
+        "fix_owner": "ai_coding_agent",
+        "needs_triage_info": false
+      }
+    },
+    {
+      "bug_id": "BUG-09",
+      "report": "Ở màn khu trại với độ phân giải trình duyệt 1366x768, khung Event Log uGUI bị giãn to che khuất một nửa nút 'Stoke Fire' khiến người chơi khó click chuột vào nút, tuy nhiên bấm phím E thì lửa vẫn nhóm bình thường.",
+      "expected": {
+        "module": "campfire_survival",
+        "bug_type": "ui_ux",
+        "severity": "medium",
+        "fix_owner": "ai_coding_agent",
+        "needs_triage_info": false
+      }
+    },
+    {
+      "bug_id": "BUG-10",
+      "report": "Hôm qua chơi ổn mà nay mở lên thấy hơi giật với hình như có gì đó sai sai ở màn chơi.",
+      "expected": {
+        "module": "unknown",
+        "bug_type": "unknown",
+        "severity": "unknown",
+        "fix_owner": "needs_more_info",
+        "needs_triage_info": true
+      }
+    }
+  ]
+}

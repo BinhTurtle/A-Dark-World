@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/BinhTurtle/A-Dark-World/Agentic/01-prompting/P02-few-shot-examples/schema/bug-triage.schema.json",
+  "title": "A Dark World Bug Triage Classification",
+  "description": "Schema phân loại bug report cho quy trình Pure Agentic Dev của A Dark World (Unity 6 WebGL).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "bug_id",
+    "source_evidence",
+    "rationale",
+    "module",
+    "bug_type",
+    "severity",
+    "fix_owner",
+    "needs_triage_info"
+  ],
+  "properties": {
+    "bug_id": {
+      "type": "string",
+      "pattern": "^BUG-[0-9]{2}$"
+    },
+    "source_evidence": {
+      "type": "string",
+      "minLength": 5
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 10
+    },
+    "module": {
+      "type": "string",
+      "enum": [
+        "campfire_survival",
+        "roguelike_combat",
+        "active_gathering",
+        "exploration_map",
+        "inventory_crafting",
+        "webgl_platform",
+        "audio_visual_asset",
+        "unknown"
+      ]
+    },
+    "bug_type": {
+      "type": "string",
+      "enum": [
+        "gameplay_logic",
+        "input_control",
+        "webgl_runtime",
+        "ui_ux",
+        "asset_placeholder",
+        "design_ambiguity",
+        "unknown"
+      ]
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "critical",
+        "high",
+        "medium",
+        "low",
+        "unknown"
+      ]
+    },
+    "fix_owner": {
+      "type": "string",
+      "enum": [
+        "ai_coding_agent",
+        "human_design_decision",
+        "human_asset_replacement",
+        "needs_more_info"
+      ]
+    },
+    "needs_triage_info": {
+      "type": "boolean"
+    }
+  }
+}

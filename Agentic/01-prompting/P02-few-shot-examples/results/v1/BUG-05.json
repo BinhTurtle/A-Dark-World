@@ -1,0 +1,10 @@
+{
+  "bug_id": "BUG-05",
+  "source_evidence": "Lúc quay về trại thì mất sạch số Ore vừa nhặt trong Dungeon. Mình không rõ đây là bug mất đồ hay luật game cố tình phạt như vậy?",
+  "rationale": "Báo cáo mô tả đầy đủ ngữ cảnh người chơi hết 5 HP trong Dungeon Iron Mine và mất toàn bộ 12 Ore khi về trại, đồng thời hỏi rõ đây là lỗi hay luật phạt cố ý. Đây là thắc mắc về thiết kế luật chơi chưa chốt (design_ambiguity), liên quan chéo nhiều module (Dungeon, combat, kho đồ) và chưa rõ mức độ nghiêm trọng cho đến khi human_design_decision xác nhận.",
+  "module": "unknown",
+  "bug_type": "design_ambiguity",
+  "severity": "unknown",
+  "fix_owner": "human_design_decision",
+  "needs_triage_info": false
+}

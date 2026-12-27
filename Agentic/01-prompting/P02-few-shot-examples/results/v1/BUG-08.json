@@ -1,0 +1,10 @@
+{
+  "bug_id": "BUG-08",
+  "source_evidence": "khi trong kho chỉ còn đủ nguyên liệu chế 1 cây Torch nhưng mình bấm nhanh nút Craft 2 lần thì nhận được tới 2 cây Torch, làm số Wood bị trừ về số âm (-2).",
+  "rationale": "Báo cáo mô tả rõ bước tái hiện và lỗi logic tại bàn chế tạo: thiếu kiểm tra hoặc khóa thao tác khi bấm nhanh nút Craft liên tiếp khiến hệ thống tạo 2 Torch dù chỉ đủ nguyên liệu cho 1 cây và trừ Wood xuống số âm (-2).",
+  "module": "inventory_crafting",
+  "bug_type": "gameplay_logic",
+  "severity": "high",
+  "fix_owner": "ai_coding_agent",
+  "needs_triage_info": false
+}

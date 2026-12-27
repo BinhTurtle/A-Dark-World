@@ -1,0 +1,10 @@
+{
+  "bug_id": "BUG-01",
+  "source_evidence": "Nhưng sau đó mình để lửa tụt xuống 20 rồi nhóm lại lên 45 thì Event Log lại in thêm một dòng y hệt lần nữa và spawn thêm NPC thứ hai.",
+  "rationale": "Sự kiện mở khóa và chào mừng NPC thợ xây khi đống lửa đạt ngưỡng Burning (35/100) bị kích hoạt lặp lại khi lửa tụt xuống dưới ngưỡng rồi nhóm lại, cho thấy thiếu cờ đánh dấu đã kích hoạt một lần trong logic code.",
+  "module": "campfire_survival",
+  "bug_type": "gameplay_logic",
+  "severity": "high",
+  "fix_owner": "ai_coding_agent",
+  "needs_triage_info": false
+}

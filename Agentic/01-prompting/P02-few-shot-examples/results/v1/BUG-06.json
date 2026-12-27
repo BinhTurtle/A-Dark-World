@@ -1,0 +1,10 @@
+{
+  "bug_id": "BUG-06",
+  "source_evidence": "khi host WebGL lên GitHub Pages và mở bằng trình duyệt, lúc bấm nút New Game game bị đứng màn hình đen kèm lỗi WebGL JS exception liên quan đến khởi tạo audio context trong DevTools Console.",
+  "rationale": "Bản Unity Editor chạy bình thường nhưng trên WebGL host tại GitHub Pages khi bấm New Game bị treo màn hình đen kèm WebGL JS exception về khởi tạo AudioContext. Đây là lỗi runtime tương thích Audio trên WebGL làm chặn hoàn toàn khả năng bắt đầu game, đủ thông tin tái hiện để AI Coding Agent xử lý.",
+  "module": "webgl_platform",
+  "bug_type": "webgl_runtime",
+  "severity": "critical",
+  "fix_owner": "ai_coding_agent",
+  "needs_triage_info": false
+}

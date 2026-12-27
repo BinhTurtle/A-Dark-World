@@ -18,8 +18,8 @@ Workspace thực hành lộ trình **L2c → L3a Roadmap (Knowledge Flow)** bắ
 
 | Giai đoạn | Module / Bài | Trạng thái | Thư mục |
 | :--- | :--- | :--- | :--- |
-| **1 · Prompting** | **P01 · Instruction & Context Design** | `In Progress` | [P01-instruction-context-design](./01-prompting/P01-instruction-context-design/README.md) |
-| **1 · Prompting** | P02 · Few-shot Examples | `Planned` | — |
+| **1 · Prompting** | **P01 · Instruction & Context Design** | `Done` | [P01-instruction-context-design](./01-prompting/P01-instruction-context-design/README.md) |
+| **1 · Prompting** | **P02 · Few-shot Examples** | `Done` | [P02-few-shot-examples](./01-prompting/P02-few-shot-examples/README.md) |
 | **1 · Prompting** | P03 · Prompt Robustness | `Planned` | — |
 | **2 · Skill** | S01–S07 · `SKILL.md` Lifecycle | `Planned` | — |
 | **3 · Tool & MCP** | T01–T03 · Unity MCP & Permissions | `Planned` | — |

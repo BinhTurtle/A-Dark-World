@@ -1,0 +1,10 @@
+{
+  "bug_id": "BUG-03",
+  "source_evidence": "Khi thanh thể lực Stamina về 0 (< 2) mà mình vẫn đứng cạnh Iron Vein bấm phím F, cảnh báo 'Exhausted' không hề hiện lên và nhân vật vẫn vung cuốc đập vỡ được node để nhặt Stone.",
+  "rationale": "Báo cáo mô tả rõ lỗi logic kiểm tra điều kiện Stamina (< 2) trong hệ thống khai thác tài nguyên (Iron Vein, nhặt Stone): khi hết thể lực nhân vật vẫn khai thác được và không hiện cảnh báo 'Exhausted'. Thông tin tái hiện đầy đủ, thuộc lỗi code/logic để AI Coding Agent sửa.",
+  "module": "active_gathering",
+  "bug_type": "gameplay_logic",
+  "severity": "high",
+  "fix_owner": "ai_coding_agent",
+  "needs_triage_info": false
+}
