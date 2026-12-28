@@ -21,6 +21,6 @@ Workspace thực hành lộ trình **L2c → L3a Roadmap (Knowledge Flow)** bắ
 | **1 · Prompting** | **P01 · Instruction & Context Design** | `Done` | [P01-instruction-context-design](./01-prompting/P01-instruction-context-design/README.md) |
 | **1 · Prompting** | **P02 · Few-shot Examples** | `Done` | [P02-few-shot-examples](./01-prompting/P02-few-shot-examples/README.md) |
 | **1 · Prompting** | **P03 · Prompt Robustness** | `Done` | [P03-prompt-robustness](./01-prompting/P03-prompt-robustness/README.md) |
-| **2 · Skill** | S01–S07 · `SKILL.md` Lifecycle | `Next` | — |
+| **2 · Skill** | **S01 · Agent Skill Anatomy** | `Done` | [S01-agent-skill-anatomy](./02-skill/S01-agent-skill-anatomy/README.md) · [SKILL.md](../.agents/skills/unity-webgl-code-review/SKILL.md) |
 | **3 · Tool & MCP** | T01–T03 · Unity MCP & Permissions | `Planned` | — |
 | **4–9 · Runtime & RAG** | Agent, Multi-agent, Orchestrator, Workflow, Harness, RAG | `Planned` | — |
