@@ -1,0 +1,8 @@
+# Code Ownership for A Dark World Agentic Skills & Practice Artifacts
+# Any PR modifying skills or scripts requires review from the skill maintainer.
+
+/.agents/skills/ @BinhTurtle
+/.agents/skills/unity-webgl-code-review/ @BinhTurtle
+/.agents/skills/adarkworld-spec-interview/ @BinhTurtle
+/.agents/skills/adarkworld-unity-test-gen/ @BinhTurtle
+/Agentic/ @BinhTurtle

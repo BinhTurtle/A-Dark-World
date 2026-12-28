@@ -13,6 +13,8 @@ import re
 import sys
 from pathlib import Path
 
+from topic_mapper import ac_needs_ignore_guard, extract_resolved_topics
+
 STATIC_BAN_PATTERNS: list[tuple[str, re.Pattern[str], str]] = [
     ("WEBGL-01", re.compile(r"\busing\s+System\.IO\s*;|\bFile\.(Read|Write|Append)"), "System.IO file access is banned on WebGL"),
     ("WEBGL-02", re.compile(r"\bThread\.Sleep\s*\("), "Thread.Sleep hangs single-threaded WebGL runtime"),
@@ -79,7 +81,8 @@ def validate_artifacts(
     editmode_text: str,
     playmode_text: str,
     checklist_text: str,
-    decisions_resolved: bool,
+    resolved_topics: set[str],
+    legacy_coarse_unlock: bool = False,
 ) -> list[str]:
     errors: list[str] = []
 
@@ -94,14 +97,19 @@ def validate_artifacts(
 
     edit_blocks = extract_ac_blocks(editmode_text)
     play_blocks = extract_ac_blocks(playmode_text)
+    missing_items = spec_data.get("missing_context", [])
 
     for ac in spec_data.get("acceptance_criteria", []):
         if not isinstance(ac, dict):
             continue
         ac_id = str(ac.get("ac_id", ""))
         method = str(ac.get("verification_method", ""))
-        then_text = str(ac.get("then", ""))
-        needs_ignore = ("missing_context" in then_text.lower()) and not decisions_resolved
+        needs_ignore, unresolved_topics = ac_needs_ignore_guard(
+            ac,
+            missing_items,
+            resolved_topics,
+            legacy_coarse_unlock=legacy_coarse_unlock,
+        )
 
         if method == "unity_editmode_test":
             if ac_id not in edit_blocks:
@@ -112,7 +120,7 @@ def validate_artifacts(
                 errors.append(f"[METHOD-ATTRIBUTE] {ac_id} (EditMode): must use [Test] returning void (not [UnityTest]/IEnumerator).")
             if needs_ignore and "[Ignore(" not in blk and "Assert.Inconclusive(" not in blk:
                 errors.append(
-                    f"[UNRESOLVED-CONTEXT-GUARD] {ac_id} (EditMode): references missing_context without S05 decision; add [Ignore(...)] or Assert.Inconclusive(...)."
+                    f"[UNRESOLVED-CONTEXT-GUARD] {ac_id} (EditMode): pending S05 topic(s) {unresolved_topics}; add [Ignore(...)] or Assert.Inconclusive(...)."
                 )
 
         elif method == "unity_playmode_test":
@@ -126,7 +134,7 @@ def validate_artifacts(
                 )
             if needs_ignore and "[Ignore(" not in blk and "Assert.Inconclusive(" not in blk:
                 errors.append(
-                    f"[UNRESOLVED-CONTEXT-GUARD] {ac_id} (PlayMode): references missing_context without S05 decision; add [Ignore(...)] or Assert.Inconclusive(...)."
+                    f"[UNRESOLVED-CONTEXT-GUARD] {ac_id} (PlayMode): pending S05 topic(s) {unresolved_topics}; add [Ignore(...)] or Assert.Inconclusive(...)."
                 )
 
         elif method == "webgl_manual_check":
@@ -146,7 +154,19 @@ def main() -> int:
     parser.add_argument("--max-attempts", type=int, default=3, help="Hard cap on retry attempts (default: 3)")
     parser.add_argument("--decisions", type=Path, default=None, help="Optional S05 decisions JSON")
     parser.add_argument("--repo-root", type=Path, default=None, help="Repository root security boundary")
+    parser.add_argument(
+        "--legacy-coarse-unlock",
+        action="store_true",
+        help="[DEPRECATED, sunset 2027-02-01] Unlock all ACs if any decision exists.",
+    )
     args = parser.parse_args()
+
+    if args.legacy_coarse_unlock:
+        print(
+            "[DEPRECATION WARNING] --legacy-coarse-unlock is deprecated in v1.1.0 "
+            "and scheduled for removal on 2027-02-01.",
+            file=sys.stderr,
+        )
 
     for p, lbl in [
         (args.spec, "Spec path"),
@@ -187,16 +207,23 @@ def main() -> int:
         print(f"[ERROR] Invalid spec JSON: {exc}", file=sys.stderr)
         return 2
 
-    decisions_resolved = False
+    decisions_data = None
     if args.decisions is not None and args.decisions.exists():
-        dec_data = json.loads(args.decisions.read_text(encoding="utf-8"))
-        decisions_resolved = len(dec_data.get("decisions", [])) > 0
+        decisions_data = json.loads(args.decisions.read_text(encoding="utf-8"))
+    resolved_topics = extract_resolved_topics(decisions_data)
 
     edit_text = args.editmode.read_text(encoding="utf-8")
     play_text = args.playmode.read_text(encoding="utf-8")
     check_text = args.checklist.read_text(encoding="utf-8")
 
-    errors = validate_artifacts(spec_data, edit_text, play_text, check_text, decisions_resolved)
+    errors = validate_artifacts(
+        spec_data,
+        edit_text,
+        play_text,
+        check_text,
+        resolved_topics,
+        legacy_coarse_unlock=args.legacy_coarse_unlock,
+    )
     feature_id = spec_data.get("feature_id", args.spec.stem)
     total_ac = len(spec_data.get("acceptance_criteria", []))
 

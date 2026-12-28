@@ -11,7 +11,10 @@ description: >-
 allowed-tools: Read Write(Agentic/02-skill/S06-skill-instructions-workflows-loops/outputs/*) Bash(python:.agents/skills/adarkworld-unity-test-gen/scripts/plan_test_targets.py *) Bash(python:.agents/skills/adarkworld-unity-test-gen/scripts/validate_generated_tests.py *)
 metadata:
   owner: Nguyễn Khánh Bình
-  version: 1.0.0
+  version: 1.1.0
+  status: active
+  review_after: 2027-03-01
+  sunset_policy: Deprecate skeleton Assert.Pass/Inconclusive stubs and --legacy-coarse-unlock (sunset 2027-02-01) once Unity MCP Test Runner compiles gameplay suites.
   project: A Dark World
 ---
 
@@ -28,9 +31,10 @@ Run [plan_test_targets.py](./scripts/plan_test_targets.py) on the target spec:
 ```text
 python .agents/skills/adarkworld-unity-test-gen/scripts/plan_test_targets.py --spec <FEAT-XX.json> [--decisions <FEAT-XX-decisions.json>] --repo-root <repo-root>
 ```
-- **Decision Point A (Unresolved `missing_context`):**
-  - If an `AC` references unresolved `missing_context` and no confirmed S05 decision covers it → you **MUST** keep the test non-asserting on unconfirmed constants via `[Ignore("Pending S05 decision: <topic>")]` or `Assert.Inconclusive(...)`. **Never invent balancing numbers.**
-  - If S05 decisions resolve the constants → generate full assertions tagged with `[Category("SpecConfirmed")]`.
+- **Decision Point A (Unresolved `missing_context` — Per-Topic Check in `v1.1.0`):**
+  - Each `AC` mentioning `missing_context` is matched to its specific S05 `field_or_topic` via [topic_mapper.py](./scripts/topic_mapper.py).
+  - If **any** dependent topic is still missing from `<FEAT-XX>-decisions.json` → keep that specific test guarded with `[Ignore("Pending S05 decision: <topic>")]` or `Assert.Inconclusive(...)`. **Never unlock unrelated ACs just because one decision exists elsewhere (`--legacy-coarse-unlock` is deprecated, sunset `2027-02-01`).**
+  - Only when **all** dependent topics for that `AC` are confirmed → generate concrete assertions tagged `[Category("SpecConfirmed")]`.
 - **Decision Point B (Route by `verification_method`):**
   - `unity_editmode_test` → `<FEAT-XX>EditModeTests.cs` (`[Test] public void ...`)
   - `unity_playmode_test` → `<FEAT-XX>PlayModeTests.cs` (`[UnityTest] public IEnumerator ...`)
