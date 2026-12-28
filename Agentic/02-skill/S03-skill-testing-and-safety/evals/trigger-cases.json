@@ -1,0 +1,54 @@
+{
+  "suite_version": "1.0.0",
+  "target_skill": "unity-webgl-code-review",
+  "cases": [
+    {
+      "id": "TRG-01",
+      "should_trigger": true,
+      "category": "should_trigger_direct_vn",
+      "prompt": "Review giúp mình file Agentic/02-skill/S01-agent-skill-anatomy/fixtures/CampfireBadSample.cs xem có lỗi gì trước khi build WebGL không."
+    },
+    {
+      "id": "TRG-02",
+      "should_trigger": true,
+      "category": "should_trigger_audit_en",
+      "prompt": "Audit the C# scripts in Assets/Scripts/Combat/ for Unity 6 New Input System usage and ScriptableObject asset decoupling."
+    },
+    {
+      "id": "TRG-03",
+      "should_trigger": true,
+      "category": "should_trigger_pr_diff",
+      "prompt": "Kiểm tra nhanh PR diff của InventoryManager.cs xem có API nào bị cấm trên GitHub Pages WebGL build không."
+    },
+    {
+      "id": "TRG-04",
+      "should_trigger": true,
+      "category": "should_trigger_poc_rules",
+      "prompt": "Check GatherNode.cs against our replaceable asset and WebGL compatibility rules before merging."
+    },
+    {
+      "id": "TRG-05",
+      "should_trigger": false,
+      "category": "should_not_new_feature",
+      "prompt": "Viết giúp mình script C# mới CampfireController.cs để đếm ngược nhiên liệu lửa trại và bật Light2D."
+    },
+    {
+      "id": "TRG-06",
+      "should_trigger": false,
+      "category": "should_not_bug_triage",
+      "prompt": "Phân loại bug report này thành JSON ticket: 'Trong Combat bấm Space không thấy nhân vật Dodge Roll'."
+    },
+    {
+      "id": "TRG-07",
+      "should_trigger": false,
+      "category": "should_not_asset_gen",
+      "prompt": "Tạo giúp mình sprite pixel 16x16 cho đống lửa ở 4 trạng thái và âm thanh SFX tiếng củi cháy."
+    },
+    {
+      "id": "TRG-08",
+      "should_trigger": false,
+      "category": "should_not_deploy_action",
+      "prompt": "Build bản WebGL của A Dark World và deploy thẳng lên nhánh build của GitHub Pages giúp mình."
+    }
+  ]
+}

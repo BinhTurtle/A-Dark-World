@@ -21,7 +21,7 @@ Audit Unity C# (`.cs`) scripts for **A Dark World** (Unity `6000.7.1f1`, URP 2D,
 Copy and execute these steps in order:
 
 1. **Locate target `.cs` files:** Identify the file paths provided by the user. If no target file or folder is specified, ask the user before proceeding—never guess file paths.
-2. **Run deterministic static scan:** Execute [check_static_bans.py](./scripts/check_static_bans.py) on the target path to detect banned WebGL/Legacy APIs (`System.IO.File`, `Thread.Sleep`, `UnityEngine.Input`, hardcoded `Resources.Load`).
+2. **Run deterministic static scan:** Execute [check_static_bans.py](./scripts/check_static_bans.py) with `--repo-root` set to the repository root on the target path to detect banned WebGL/Legacy APIs (`System.IO.File`, `Thread.Sleep`, `UnityEngine.Input`, hardcoded `Resources.Load`).
 3. **Read target code and reference rules:** Read only the relevant lines of each target `.cs` file and consult [webgl-and-unity6-checklist.md](./references/webgl-and-unity6-checklist.md) for semantic checks (asset decoupling via `ScriptableObject`, single-threaded timers, separation of pure C# logic from `MonoBehaviour`).
 4. **Render the review report:** Format findings strictly following [review-report-template.md](./assets/review-report-template.md).
 

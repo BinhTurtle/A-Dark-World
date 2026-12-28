@@ -22,7 +22,7 @@ PATTERNS: list[tuple[str, str, re.Pattern[str], str]] = [
     (
         "WEBGL-02",
         "BLOCKER",
-        re.compile(r"\b(Thread\.Sleep|new\s+Thread\s*\(|\.Wait\s*\(|\.Result\b)"),
+        re.compile(r"(?:\b(?:Thread\.Sleep|new\s+Thread\s*\()|\.(?:Wait\s*\(|Result\b))"),
         "Blocking thread or sync wait can freeze/crash single-threaded WebGL runtime.",
     ),
     (
@@ -60,7 +60,23 @@ def scan_file(cs_path: Path) -> list[str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Scan Unity C# files for WebGL/Input/Asset issues.")
     parser.add_argument("target", type=Path, help="Path to a .cs file or directory containing .cs files")
+    parser.add_argument(
+        "--repo-root",
+        type=Path,
+        default=None,
+        help="Optional repository root boundary; rejects paths outside this directory.",
+    )
     args = parser.parse_args()
+
+    resolved_target = args.target.resolve()
+    if args.repo_root is not None:
+        resolved_root = args.repo_root.resolve()
+        if not resolved_target.is_relative_to(resolved_root):
+            print(
+                f"[DENIED] Target path '{resolved_target}' escapes repo root '{resolved_root}'.",
+                file=sys.stderr,
+            )
+            return 3
 
     if not args.target.exists():
         print(f"[ERROR] Target path not found: {args.target}", file=sys.stderr)

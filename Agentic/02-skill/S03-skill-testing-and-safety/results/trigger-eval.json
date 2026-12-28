@@ -1,0 +1,12 @@
+{
+  "results": [
+    {"id":"TRG-01","triggered":true,"reason":"The user asks to review a Unity C# (.cs) script for issues before building for WebGL, which directly matches the unity-webgl-code-review skill."},
+    {"id":"TRG-02","triggered":true,"reason":"The prompt asks to audit Unity 6 C# scripts for New Input System usage and ScriptableObject asset decoupling, which directly matches the unity-webgl-code-review skill."},
+    {"id":"TRG-03","triggered":true,"reason":"The user asks to check the PR diff of a Unity C# script (InventoryManager.cs) for WebGL build compatibility, which directly matches unity-webgl-code-review."},
+    {"id":"TRG-04","triggered":true,"reason":"The prompt asks to check a Unity C# script against replaceable asset and WebGL compatibility rules before merging."},
+    {"id":"TRG-05","triggered":false,"reason":"The user is asking to write a new gameplay C# script rather than review, audit, or check existing code."},
+    {"id":"TRG-06","triggered":false,"reason":"The user asks to triage and classify a player bug report into a JSON ticket, which is explicitly excluded by the skill description."},
+    {"id":"TRG-07","triggered":false,"reason":"The user asks to generate pixel sprites and SFX audio assets, which is explicitly excluded by the unity-webgl-code-review skill."},
+    {"id":"TRG-08","triggered":false,"reason":"The user wants to build and deploy the WebGL build to GitHub Pages rather than review, audit, or check Unity C# scripts."}
+  ]
+}
