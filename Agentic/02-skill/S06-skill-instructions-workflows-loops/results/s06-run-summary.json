@@ -1,0 +1,8 @@
+{
+  "feature_id": "FEAT-01",
+  "attempt_1_exit": 1,
+  "attempt_2_exit": 0,
+  "attempt_3_cap_exit": 1,
+  "attempt_4_guard_exit": 4,
+  "all_checks_passed": true
+}
