@@ -1,0 +1,61 @@
+{
+  "passed": 11,
+  "total": 11,
+  "checks": [
+    {
+      "name": "governance:codeowners",
+      "passed": true,
+      "detail": "exists=True"
+    },
+    {
+      "name": "governance:pr-template",
+      "passed": true,
+      "detail": "exists=True"
+    },
+    {
+      "name": "lifecycle:unity-webgl-code-review",
+      "passed": true,
+      "detail": "owner=True, version=1.1.0, status_active=True, sunset_policy=True, changelog_matches=True"
+    },
+    {
+      "name": "lifecycle:adarkworld-spec-interview",
+      "passed": true,
+      "detail": "owner=True, version=1.1.0, status_active=True, sunset_policy=True, changelog_matches=True"
+    },
+    {
+      "name": "lifecycle:adarkworld-unity-test-gen",
+      "passed": true,
+      "detail": "owner=True, version=1.1.0, status_active=True, sunset_policy=True, changelog_matches=True"
+    },
+    {
+      "name": "v1.1.0:per-topic-plan",
+      "passed": true,
+      "detail": "[PLAN] FEAT-01 (12 ACs): EditMode=5, PlayMode=6, WebGLChecklist=1, NeedsIgnoreGuard=['AC-02', 'AC-08', 'AC-11']"
+    },
+    {
+      "name": "v1.0.0-deprecated:coarse-flag-warning",
+      "passed": true,
+      "detail": "stdout=[PLAN] FEAT-01 (12 ACs): EditMode=5, PlayMode=6, WebGLChecklist=1, NeedsIgnoreGuard=[] | stderr=[DEPRECATION WARNING] --legacy-coarse-unlock is deprecated in v1.1.0 and will be removed on 2027-02-01. Use per-topic S05 decision mapping."
+    },
+    {
+      "name": "v1.1.0:validator-blocks-partial-unlock",
+      "passed": true,
+      "detail": "exit=1, first_line=[FAIL] Attempt 1/3 — FEAT-01: 3 violation(s) found:"
+    },
+    {
+      "name": "v1.0.0-deprecated:would-leak-pass",
+      "passed": true,
+      "detail": "legacy_exit=0 (unsafe pass on partial S05 decisions)"
+    },
+    {
+      "name": "regression:S05-runtime-suite",
+      "passed": true,
+      "detail": "exit=0"
+    },
+    {
+      "name": "regression:S06-feedback-loop",
+      "passed": true,
+      "detail": "exit=0"
+    }
+  ]
+}

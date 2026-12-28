@@ -12,6 +12,9 @@ allowed-tools: Read Bash(python:.agents/skills/adarkworld-spec-interview/scripts
 metadata:
   owner: Nguyễn Khánh Bình
   version: 1.1.0
+  status: active
+  review_after: 2027-03-01
+  sunset_policy: Retire after all P01 FEAT-*.json missing_context topics are resolved and migrated into ScriptableObject design docs.
   project: A Dark World
 ---
 

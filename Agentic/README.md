@@ -26,6 +26,6 @@ Workspace thực hành lộ trình **L2c → L3a Roadmap (Knowledge Flow)** bắ
 | **2 · Skill** | **S04 · Description & Trigger Engineering** | `Done` | [S04-description-and-trigger-engineering](./02-skill/S04-description-and-trigger-engineering/README.md) · [SKILL.md](../.agents/skills/adarkworld-spec-interview/SKILL.md) |
 | **2 · Skill** | **S05 · Skill Runtime: Tools, Scripts & Permissions** | `Done` | [S05-skill-runtime-tools-permissions](./02-skill/S05-skill-runtime-tools-permissions/README.md) |
 | **2 · Skill** | **S06 · Skill Instructions: Workflows & Feedback Loops** | `Done` | [S06-skill-instructions-workflows-loops](./02-skill/S06-skill-instructions-workflows-loops/README.md) · [SKILL.md](../.agents/skills/adarkworld-unity-test-gen/SKILL.md) |
-| **2 · Skill** | S07 · Skill Lifecycle & Governance | `Next` | — |
+| **2 · Skill** | **S07 · Skill Distribution & Lifecycle** | `Done` | [S07-skill-distribution-and-lifecycle](./02-skill/S07-skill-distribution-and-lifecycle/README.md) · [CODEOWNERS](../.github/CODEOWNERS) |
 | **3 · Tool & MCP** | T01–T03 · Unity MCP & Permissions | `Planned` | — |
 | **4–9 · Runtime & RAG** | Agent, Multi-agent, Orchestrator, Workflow, Harness, RAG | `Planned` | — |

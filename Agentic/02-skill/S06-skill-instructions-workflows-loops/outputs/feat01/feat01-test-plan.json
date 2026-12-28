@@ -3,6 +3,7 @@
   "feature_name": "Ngọn Lửa & Trại Sinh Tồn (Campfire Survival Core Loop)",
   "total_ac": 12,
   "resolved_decisions_count": 0,
+  "resolved_topics": [],
   "unknown_methods": [],
   "routed": {
     "unity_editmode_test": [
@@ -10,6 +11,9 @@
         "ac_id": "AC-01",
         "verification_method": "unity_editmode_test",
         "needs_ignore_guard": true,
+        "unresolved_topics": [
+          "Trạng thái Dying và 4 trạng thái đống lửa"
+        ],
         "source_quote": "Khi bắt đầu lượt chơi mới, đống lửa ở trạng thái `Dying` (mức nhiên liệu `10 / 100`)",
         "given": "Một lượt chơi mới được khởi tạo trong hệ thống dữ liệu đống lửa.",
         "when": "Hệ thống thiết lập trạng thái và nhiên liệu ban đầu cho đống lửa.",
@@ -19,6 +23,7 @@
         "ac_id": "AC-03",
         "verification_method": "unity_editmode_test",
         "needs_ignore_guard": false,
+        "unresolved_topics": [],
         "source_quote": "Mức nhiên liệu tăng thêm `25` (tối đa `100`).",
         "given": "Đống lửa đang hết thời gian hồi, kho có ít nhất 1 đơn vị Wood và nhiên liệu hiện tại ở mức 80 / 100.",
         "when": "Logic nhóm lửa được gọi để bỏ 1 đơn vị Wood vào đống lửa.",
@@ -28,6 +33,7 @@
         "ac_id": "AC-05",
         "verification_method": "unity_editmode_test",
         "needs_ignore_guard": false,
+        "unresolved_topics": [],
         "source_quote": "Đống lửa có thời gian hồi giữa hai lần nhóm là `2.0` giây để tránh spam vô nghĩa.",
         "given": "Đống lửa vừa được nhóm thành công và thời gian trôi qua nhỏ hơn 2.0 giây (ví dụ 1.9 giây), người chơi vẫn còn Wood.",
         "when": "Người chơi kích hoạt nhóm lửa lần tiếp theo.",
@@ -37,6 +43,7 @@
         "ac_id": "AC-06",
         "verification_method": "unity_editmode_test",
         "needs_ignore_guard": false,
+        "unresolved_topics": [],
         "source_quote": "Mỗi `1.0` giây trôi qua, đống lửa tiêu hao `1` đơn vị nhiên liệu.",
         "given": "Đống lửa đang có mức nhiên liệu lớn hơn 0 (ví dụ 10) và hệ thống thời gian chạy đơn luồng tích lũy đủ 1.0 giây.",
         "when": "Logic cập nhật tiêu hao nhiên liệu theo thời gian được thực thi.",
@@ -46,6 +53,7 @@
         "ac_id": "AC-07",
         "verification_method": "unity_editmode_test",
         "needs_ignore_guard": false,
+        "unresolved_topics": [],
         "source_quote": "Khi nhiên liệu ở mức:\n   - `0`: trạng thái `Dead` (tối hoàn toàn trừ vùng sáng tối thiểu quanh nhân vật).\n   - `1–30`: trạng thái `Flickering` (ánh sáng nhỏ).\n   - `31–70`: trạng thái `Burning` (ánh sáng trung bình).\n   - `71–100`: trạng thái `Roaring` (ánh sáng lớn, mở rộng tầm nhìn toàn khu trại).",
         "given": "Đống lửa được kiểm tra tại các giá trị nhiên liệu biên gồm 0, 1, 30, 31, 70, 71 và 100.",
         "when": "Máy trạng thái đống lửa đánh giá mức nhiên liệu hiện tại.",
@@ -57,6 +65,9 @@
         "ac_id": "AC-02",
         "verification_method": "unity_playmode_test",
         "needs_ignore_guard": true,
+        "unresolved_topics": [
+          "Thông số bán kính và cường độ Light2D theo từng trạng thái"
+        ],
         "source_quote": "bán kính ánh sáng 2D quanh lửa thu nhỏ chỉ đủ nhìn thấy nhân vật và đống củi cạnh bên.",
         "given": "Scene khu trại 2D được tải khi bắt đầu lượt chơi mới với mức nhiên liệu 10 / 100.",
         "when": "Hệ thống ánh sáng URP 2D cập nhật ở khung hình đầu tiên.",
@@ -66,6 +77,7 @@
         "ac_id": "AC-04",
         "verification_method": "unity_playmode_test",
         "needs_ignore_guard": false,
+        "unresolved_topics": [],
         "source_quote": "Người chơi di chuyển đến gần đống lửa và nhấn phím tương tác (`E` hoặc click nút `Stoke Fire` trên UI) để bỏ `1` đơn vị `Wood` vào lửa:",
         "given": "Nhân vật ở gần đống lửa trong scene, sở hữu ít nhất 1 Wood và đống lửa không ở trạng thái hồi.",
         "when": "Người chơi nhấn phím E (qua New Input System) hoặc click nút Stoke Fire trên uGUI.",
@@ -75,6 +87,9 @@
         "ac_id": "AC-08",
         "verification_method": "unity_playmode_test",
         "needs_ignore_guard": true,
+        "unresolved_topics": [
+          "Thông số bán kính và cường độ Light2D theo từng trạng thái"
+        ],
         "source_quote": "0: trạng thái `Dead` (tối hoàn toàn trừ vùng sáng tối thiểu quanh nhân vật).\n   - `1–30`: trạng thái `Flickering` (ánh sáng nhỏ).\n   - `31–70`: trạng thái `Burning` (ánh sáng trung bình).\n   - `71–100`: trạng thái `Roaring` (ánh sáng lớn, mở rộng tầm nhìn toàn khu trại).",
         "given": "Đống lửa và nhân vật đều có nguồn sáng URP 2D trong scene khu trại.",
         "when": "Đống lửa chuyển lần lượt qua các trạng thái Dead, Flickering, Burning và Roaring.",
@@ -84,6 +99,7 @@
         "ac_id": "AC-09",
         "verification_method": "unity_playmode_test",
         "needs_ignore_guard": false,
+        "unresolved_topics": [],
         "source_quote": "Khi lần đầu đống lửa đạt trạng thái `Burning` hoặc `Roaring`, một dòng nhật ký xuất hiện trong Event Log",
         "given": "Đống lửa chưa từng đạt trạng thái Burning hoặc Roaring trong lượt chơi hiện tại và bảng Event Log uGUI đang hiển thị ở góc màn hình.",
         "when": "Đống lửa lần đầu đạt trạng thái Burning hoặc Roaring (nhiên liệu từ 31 trở lên), sau đó giảm dưới 31 rồi tăng lại mức Burning.",
@@ -93,6 +109,7 @@
         "ac_id": "AC-10",
         "verification_method": "unity_playmode_test",
         "needs_ignore_guard": false,
+        "unresolved_topics": [],
         "source_quote": "một NPC thợ xây/người lạ đầu tiên xuất hiện ở rìa trại để mở khóa bàn chế tạo.",
         "given": "NPC thợ xây/người lạ đầu tiên chưa xuất hiện và bàn chế tạo đang khóa trong lượt chơi hiện tại.",
         "when": "Đống lửa lần đầu đạt trạng thái Burning hoặc Roaring.",
@@ -102,6 +119,9 @@
         "ac_id": "AC-11",
         "verification_method": "unity_playmode_test",
         "needs_ignore_guard": true,
+        "unresolved_topics": [
+          "Hành vi âm thanh tiếng lửa cháy theo trạng thái"
+        ],
         "source_quote": "Cần sprite pixel cho đống lửa ở 4 trạng thái + hiệu ứng ánh sáng URP 2D + âm thanh tiếng lửa cháy (có thể dùng asset placeholder do Agent tạo).",
         "given": "Đống lửa được gắn tham chiếu bộ 4 sprite pixel và AudioClip tiếng lửa cháy tách rời logic.",
         "when": "Đống lửa chuyển trạng thái trong PlayMode.",
@@ -113,6 +133,7 @@
         "ac_id": "AC-12",
         "verification_method": "webgl_manual_check",
         "needs_ignore_guard": false,
+        "unresolved_topics": [],
         "source_quote": "context:CTX-02",
         "given": "Bản build WebGL của scene khu trại chạy logic đơn luồng (không dùng Thread.Sleep hay System.IO) được mở trên trình duyệt.",
         "when": "Người kiểm thử thao tác nhóm lửa bằng phím E và nút Stoke Fire, đồng thời theo dõi trong ít nhất 10 giây.",

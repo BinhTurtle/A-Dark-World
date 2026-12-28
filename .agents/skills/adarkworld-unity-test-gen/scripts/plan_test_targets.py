@@ -12,6 +12,8 @@ import json
 import sys
 from pathlib import Path
 
+from topic_mapper import ac_needs_ignore_guard, extract_resolved_topics
+
 
 def check_boundary(path: Path, repo_root: Path | None, label: str) -> int:
     if repo_root is None:
@@ -24,16 +26,13 @@ def check_boundary(path: Path, repo_root: Path | None, label: str) -> int:
     return 0
 
 
-def build_plan(spec_data: dict, decisions_data: dict | None) -> dict:
-    resolved_topics: set[str] = set()
-    if decisions_data:
-        for item in decisions_data.get("decisions", []):
-            if isinstance(item, dict) and item.get("approved_decision"):
-                topic = item.get("field_or_topic")
-                if topic:
-                    resolved_topics.add(str(topic))
-
-    has_any_decision = len(resolved_topics) > 0
+def build_plan(
+    spec_data: dict,
+    decisions_data: dict | None,
+    legacy_coarse_unlock: bool = False,
+) -> dict:
+    resolved_topics = extract_resolved_topics(decisions_data)
+    missing_items = spec_data.get("missing_context", [])
     routed: dict[str, list[dict]] = {
         "unity_editmode_test": [],
         "unity_playmode_test": [],
@@ -46,13 +45,18 @@ def build_plan(spec_data: dict, decisions_data: dict | None) -> dict:
             continue
         method = str(ac.get("verification_method", "")).strip()
         then_text = str(ac.get("then", ""))
-        mentions_missing = "missing_context" in then_text.lower()
-        needs_ignore_guard = mentions_missing and not has_any_decision
+        needs_ignore_guard, unresolved_topics = ac_needs_ignore_guard(
+            ac,
+            missing_items,
+            resolved_topics,
+            legacy_coarse_unlock=legacy_coarse_unlock,
+        )
 
         entry = {
             "ac_id": ac.get("ac_id", ""),
             "verification_method": method,
             "needs_ignore_guard": needs_ignore_guard,
+            "unresolved_topics": unresolved_topics,
             "source_quote": ac.get("source_quote", ""),
             "given": ac.get("given", ""),
             "when": ac.get("when", ""),
@@ -68,6 +72,7 @@ def build_plan(spec_data: dict, decisions_data: dict | None) -> dict:
         "feature_name": spec_data.get("feature_name", ""),
         "total_ac": sum(len(v) for v in routed.values()),
         "resolved_decisions_count": len(resolved_topics),
+        "resolved_topics": sorted(resolved_topics),
         "unknown_methods": unknown_methods,
         "routed": routed,
     }
@@ -79,7 +84,19 @@ def main() -> int:
     parser.add_argument("--decisions", type=Path, default=None, help="Optional S05 <FEAT-XX>-decisions.json file")
     parser.add_argument("--repo-root", type=Path, default=None, help="Repository root security boundary")
     parser.add_argument("--json-out", type=Path, default=None, help="Optional path to save structured plan JSON")
+    parser.add_argument(
+        "--legacy-coarse-unlock",
+        action="store_true",
+        help="[DEPRECATED, sunset 2027-02-01] Unlock all ACs if any decision exists.",
+    )
     args = parser.parse_args()
+
+    if args.legacy_coarse_unlock:
+        print(
+            "[DEPRECATION WARNING] --legacy-coarse-unlock is deprecated in v1.1.0 "
+            "and will be removed on 2027-02-01. Use per-topic S05 decision mapping.",
+            file=sys.stderr,
+        )
 
     for path, lbl in [
         (args.spec, "Spec path"),
@@ -109,7 +126,7 @@ def main() -> int:
             print(f"[ERROR] Invalid decisions JSON: {exc}", file=sys.stderr)
             return 2
 
-    plan = build_plan(spec_data, decisions_data)
+    plan = build_plan(spec_data, decisions_data, legacy_coarse_unlock=args.legacy_coarse_unlock)
     if plan["unknown_methods"]:
         print(f"[ERROR] Unknown verification_method values: {plan['unknown_methods']}", file=sys.stderr)
         return 2

@@ -10,6 +10,9 @@ allowed-tools: Read Grep Glob Bash(python:.agents/skills/unity-webgl-code-review
 metadata:
   owner: Nguyễn Khánh Bình
   version: 1.1.0
+  status: active
+  review_after: 2027-03-01
+  sunset_policy: Replace PoC regex ban rules with Roslyn analyzers / CI WebGL build gates once production pipeline is active.
   project: A Dark World
 ---
 
