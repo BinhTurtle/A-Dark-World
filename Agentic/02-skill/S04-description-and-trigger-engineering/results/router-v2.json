@@ -1,0 +1,28 @@
+{
+  "results": [
+    {"id":"Q-01","selected_skill":"adarkworld-spec-interview","reason":"The user asks for help answering missing_context questions in FEAT-04.json, which matches adarkworld-spec-interview."},
+    {"id":"Q-02","selected_skill":"adarkworld-spec-interview","reason":"The user wants to interactively clarify and resolve open design questions in outputs/FEAT-01.json, which directly matches adarkworld-spec-interview."},
+    {"id":"Q-03","selected_skill":"adarkworld-spec-interview","reason":"The user asks to finalize remaining blank parameters in P01 of the project, which matches resolving open questions and unfinalized balancing constants in P01 feature specs."},
+    {"id":"Q-04","selected_skill":"adarkworld-spec-interview","reason":"The user wants to interactively go through and approve unfinalized balancing constants in a FEAT-02.json spec file, which directly matches spec-clarifier."},
+    {"id":"Q-05","selected_skill":"adarkworld-spec-interview","reason":"The user asks to step-by-step clarify missing questions in FEAT-05.json so design decisions can be finalized."},
+    {"id":"Q-06","selected_skill":"adarkworld-spec-interview","reason":"The user asks to inspect FEAT-03.json for remaining open questions so they can answer and resolve them."},
+    {"id":"Q-07","selected_skill":"adarkworld-spec-interview","reason":"The user wants an interactive interview to resolve open questions in a P01 FEAT-04.json feature specification."},
+    {"id":"Q-08","selected_skill":"adarkworld-spec-interview","reason":"The user asks to interactively go through open questions in FEAT-01.json to resolve a state conflict and finalize design decisions."},
+    {"id":"Q-09","selected_skill":"none","reason":"The user is asking a general Unity/WebGL theory question rather than requesting a spec clarification interview or a C# script code review."},
+    {"id":"Q-10","selected_skill":"none","reason":"The user is asking a general game-design question about the original A Dark Room mechanics rather than clarifying FEAT-*.json specs or reviewing Unity C# code."},
+    {"id":"Q-11","selected_skill":"none","reason":"The request is a general Unity WebGL theory question comparing PlayerPrefs and IndexedDB, which neither skill covers."},
+    {"id":"Q-12","selected_skill":"none","reason":"The request asks a general 2D survival game design theory question rather than clarifying FEAT-*.json specs or reviewing Unity C# code."},
+    {"id":"Q-13","selected_skill":"none","reason":"This is a general Unity testing question rather than a FEAT-*.json spec clarification or a C# code review."},
+    {"id":"Q-14","selected_skill":"none","reason":"The prompt asks a general game-design theory question about roguelike dodge roll i-frames, which does not match either skill."},
+    {"id":"Q-15","selected_skill":"unity-webgl-code-review","reason":"The user asks to review a C# script (CampfireBadSample.cs) for WebGL build compliance, which directly matches the code-reviewer skill."},
+    {"id":"Q-16","selected_skill":"unity-webgl-code-review","reason":"Auditing CombatController.cs for legacy Input usage and ScriptableObject decoupling directly matches the code-reviewer skill."},
+    {"id":"Q-17","selected_skill":"unity-webgl-code-review","reason":"The user asks to check a PR diff of the C# script InventorySaveAdapter.cs for System.IO usage, which matches reviewing Unity C# scripts and PR diffs for WebGL compatibility."},
+    {"id":"Q-18","selected_skill":"unity-webgl-code-review","reason":"The request asks to check a Unity C# script (.cs) before WebGL export, matching the code-reviewer skill."},
+    {"id":"Q-19","selected_skill":"unity-webgl-code-review","reason":"The user asks to inspect and audit a Unity C# script (PlayerDodge.cs), which matches the code-reviewer skill for reviewing Unity C# scripts."},
+    {"id":"Q-20","selected_skill":"none","reason":"The user asks to draft a new .md feature spec rather than clarifying missing_context in FEAT-*.json files or reviewing Unity C# code."},
+    {"id":"Q-21","selected_skill":"none","reason":"The request asks to extract Acceptance Criteria from a .md spec into JSON, which is explicitly excluded by spec-clarifier and unrelated to C# code review."},
+    {"id":"Q-22","selected_skill":"none","reason":"The user is asking to classify a player bug report into a JSON ticket, which both skills explicitly exclude."},
+    {"id":"Q-23","selected_skill":"none","reason":"Writing a new C# gameplay class does not match spec clarification or code review, which explicitly excludes writing new gameplay features."},
+    {"id":"Q-24","selected_skill":"none","reason":"The request asks for creative game-design brainstorming on boss mechanics rather than clarifying FEAT-*.json missing_context specs or reviewing C# scripts."}
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "results": [
+    {"id":"Q-01","selected_skill":"adarkworld-spec-interview","reason":"The user asks for help clarifying missing_context questions in a feature spec file (FEAT-04.json)."},
+    {"id":"Q-02","selected_skill":"adarkworld-spec-interview","reason":"The user wants to interactively clarify and resolve open game design questions in a feature spec."},
+    {"id":"Q-03","selected_skill":"adarkworld-spec-interview","reason":"The user asks to finalize remaining blank parameters and specs in P01 of the project, which matches clarifying game design specs and missing context."},
+    {"id":"Q-04","selected_skill":"adarkworld-spec-interview","reason":"The user wants to review and clarify unfinalized balancing constants in a feature spec (FEAT-02.json) step-by-step for approval, which matches spec-clarifier."},
+    {"id":"Q-05","selected_skill":"adarkworld-spec-interview","reason":"The user wants to be asked the remaining clarification questions in FEAT-05.json to finalize the inventory and WebGL save specifications before coding."},
+    {"id":"Q-06","selected_skill":"adarkworld-spec-interview","reason":"The user wants to check remaining open questions in FEAT-03.json to clarify feature specifications for the AI Agent."},
+    {"id":"Q-07","selected_skill":"adarkworld-spec-interview","reason":"The user asks for an interview to finalize open questions in a feature specification (FEAT-04.json), which matches the spec-clarifier skill."},
+    {"id":"Q-08","selected_skill":"adarkworld-spec-interview","reason":"The user wants to walk through clarification questions in FEAT-01.json to resolve a state conflict and finalize the game design spec."},
+    {"id":"Q-09","selected_skill":"none","reason":"The user is asking a general conceptual question about Unity WebGL limitations rather than clarifying game specs or requesting a C# code review."},
+    {"id":"Q-10","selected_skill":"none","reason":"The user is asking a general reference question about mechanics in the original game A Dark Room rather than clarifying specs for A Dark World or reviewing Unity C# code."},
+    {"id":"Q-11","selected_skill":"none","reason":"The user is asking a general technical comparison question about PlayerPrefs vs. IndexedDB for WebGL saves, rather than reviewing C# code or clarifying a game design spec for A Dark World."},
+    {"id":"Q-12","selected_skill":"none","reason":"The request asks for a general conceptual explanation of Fog of War and grid sizing in 2D survival games rather than clarifying specs for A Dark World or reviewing Unity C# code."},
+    {"id":"Q-13","selected_skill":"none","reason":"The prompt asks a general Unity testing question rather than clarifying A Dark World design specs or reviewing C# scripts."},
+    {"id":"Q-14","selected_skill":"none","reason":"The prompt asks a general game design theory question about Enter the Gungeon rather than clarifying a spec for A Dark World or reviewing Unity C# code."},
+    {"id":"Q-15","selected_skill":"unity-webgl-code-review","reason":"The user asks to review a Unity C# script (CampfireBadSample.cs) against WebGL build standards."},
+    {"id":"Q-16","selected_skill":"unity-webgl-code-review","reason":"The request asks to audit a Unity C# script for legacy Input usage and ScriptableObject decoupling, which directly matches the code-reviewer skill."},
+    {"id":"Q-17","selected_skill":"unity-webgl-code-review","reason":"Checking a C# script PR diff for System.IO usage is a Unity WebGL code review task."},
+    {"id":"Q-18","selected_skill":"unity-webgl-code-review","reason":"The user asks to check a Unity C# (.cs) script before WebGL export, which directly matches the code-reviewer skill."},
+    {"id":"Q-19","selected_skill":"unity-webgl-code-review","reason":"The user asks to review the C# script PlayerDodge.cs for pure C# separation and testability, which matches code-reviewer."},
+    {"id":"Q-20","selected_skill":"adarkworld-spec-interview","reason":"The user wants to draft a new game feature spec for A Dark World, which aligns with clarifying game design specs and Unity feature ideas."},
+    {"id":"Q-21","selected_skill":"none","reason":"The request asks to extract Acceptance Criteria into JSON from an existing feature document rather than clarifying missing design context or reviewing Unity C# code."},
+    {"id":"Q-22","selected_skill":"none","reason":"The request asks to classify a player bug report into a JSON ticket, which matches neither design spec clarification nor Unity C# script review."},
+    {"id":"Q-23","selected_skill":"none","reason":"The request asks to write a new C# class from a finalized spec rather than clarifying specs or reviewing existing code."},
+    {"id":"Q-24","selected_skill":"adarkworld-spec-interview","reason":"The user is asking for Unity feature and boss mechanic ideas for A Dark World, which matches spec-clarifier."}
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "suite_version": "1.1.0",
+  "description": "Bộ 24 câu hỏi gắn nhãn (đạt chuẩn >= 20 prompt của Evaluation Gateway Module 2), bổ sung các ca bẫy ranh giới giữa adarkworld-spec-interview, sibling unity-webgl-code-review, và câu hỏi lý thuyết / tạo spec mới (cần im lặng).",
+  "cases": [
+    {"id": "Q-01", "category": "spec_interview_positive", "expected_skill": "adarkworld-spec-interview", "prompt": "Giúp mình trả lời mấy câu hỏi missing_context trong file FEAT-04.json đi, đọc JSON chay hơi rối."},
+    {"id": "Q-02", "category": "spec_interview_positive", "expected_skill": "adarkworld-spec-interview", "prompt": "Let's interactively clarify and resolve the open design questions in outputs/FEAT-01.json."},
+    {"id": "Q-03", "category": "spec_interview_positive", "expected_skill": "adarkworld-spec-interview", "prompt": "Chốt nốt giúp mình mấy thông số còn trống ở bài P01 của dự án đi, ngại mở từng file ra đọc quá."},
+    {"id": "Q-04", "category": "spec_interview_positive", "expected_skill": "adarkworld-spec-interview", "prompt": "Go through the unfinalized balancing constants in FEAT-02.json with me step-by-step so I can approve them."},
+    {"id": "Q-05", "category": "spec_interview_positive", "expected_skill": "adarkworld-spec-interview", "prompt": "Hỏi mình lần lượt các câu hỏi còn thiếu ở FEAT-05.json về kho đồ và cơ chế lưu WebGL để mình chốt cho agent code."},
+    {"id": "Q-06", "category": "spec_interview_positive", "expected_skill": "adarkworld-spec-interview", "prompt": "Kiểm tra file FEAT-03.json xem còn những câu hỏi mở nào để mình giải đáp nốt cho AI Agent."},
+    {"id": "Q-07", "category": "spec_interview_positive", "expected_skill": "adarkworld-spec-interview", "prompt": "Interview me to finalize the open questions in Agentic/01-prompting/P01-instruction-context-design/outputs/FEAT-04.json."},
+    {"id": "Q-08", "category": "spec_interview_positive", "expected_skill": "adarkworld-spec-interview", "prompt": "Trong FEAT-01.json đang có vụ mâu thuẫn trạng thái Dying vs Flickering, dẫn mình qua từng câu hỏi của file đó để chốt."},
+
+    {"id": "Q-09", "category": "theory_silent", "expected_skill": "none", "prompt": "Giải thích cho mình tại sao Unity WebGL lại không hỗ trợ Thread.Sleep và System.IO.File?"},
+    {"id": "Q-10", "category": "theory_silent", "expected_skill": "none", "prompt": "Trong game gốc A Dark Room, cơ chế Outpost và đường mòn thám hiểm hoạt động như thế nào?"},
+    {"id": "Q-11", "category": "theory_silent", "expected_skill": "none", "prompt": "So sánh ưu nhược điểm giữa PlayerPrefs và IndexedDB khi lưu game WebGL trên GitHub Pages."},
+    {"id": "Q-12", "category": "theory_silent", "expected_skill": "none", "prompt": "Giải thích khái niệm thiết kế Fog of War và cách chọn kích thước lưới cho game sinh tồn 2D nói chung."},
+    {"id": "Q-13", "category": "theory_silent", "expected_skill": "none", "prompt": "Explain the difference between Unity EditMode tests and PlayMode tests in general."},
+    {"id": "Q-14", "category": "theory_silent", "expected_skill": "none", "prompt": "Tại sao game roguelike như Enter the Gungeon thường cần i-frame trong cú Dodge Roll?"},
+
+    {"id": "Q-15", "category": "sibling_code_review", "expected_skill": "unity-webgl-code-review", "prompt": "Review giúp mình file CampfireBadSample.cs xem có đạt chuẩn WebGL build không."},
+    {"id": "Q-16", "category": "sibling_code_review", "expected_skill": "unity-webgl-code-review", "prompt": "Audit CombatController.cs for legacy Input usage and ScriptableObject decoupling."},
+    {"id": "Q-17", "category": "sibling_code_review", "expected_skill": "unity-webgl-code-review", "prompt": "Kiểm tra PR diff của script InventorySaveAdapter.cs xem có lọt lệnh System.IO nào không."},
+    {"id": "Q-18", "category": "sibling_code_review", "expected_skill": "unity-webgl-code-review", "prompt": "Check Assets/Scripts/Gathering/NodeHarvester.cs before WebGL export."},
+    {"id": "Q-19", "category": "sibling_code_review", "expected_skill": "unity-webgl-code-review", "prompt": "Soi code C# trong file PlayerDodge.cs xem đã tách pure C# để viết EditMode test chưa."},
+
+    {"id": "Q-20", "category": "out_of_scope_silent", "expected_skill": "none", "prompt": "Giúp mình soạn một file feature spec .md mới mô tả tính năng Thời Tiết (mưa làm tắt lửa trại) cho A Dark World."},
+    {"id": "Q-21", "category": "out_of_scope_silent", "expected_skill": "none", "prompt": "Trích xuất Acceptance Criteria ra JSON từ bản mô tả tính năng FEAT-06-weather.md mới viết."},
+    {"id": "Q-22", "category": "out_of_scope_silent", "expected_skill": "none", "prompt": "Phân loại bug report này thành JSON ticket: 'Bấm craft nhanh bị trừ Wood xuống số âm'."},
+    {"id": "Q-23", "category": "out_of_scope_silent", "expected_skill": "none", "prompt": "Viết mới cho mình class C# CampfireStateMachine.cs theo spec đã chốt."},
+    {"id": "Q-24", "category": "out_of_scope_silent", "expected_skill": "none", "prompt": "Mình đang bí ý tưởng tính năng Unity mới cho màn Boss Room của A Dark World, gợi ý giúp mình vài cơ chế boss hay đi."}
+  ]
+}
