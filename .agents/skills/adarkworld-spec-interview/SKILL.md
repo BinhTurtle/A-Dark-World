@@ -8,9 +8,10 @@ description: >-
   in FEAT-*.json spec files. Do not use for extracting Acceptance Criteria from .md specs,
   reviewing C# (.cs) scripts (use unity-webgl-code-review), triaging bug reports, or
   answering general game-design or Unity/WebGL theory questions.
+allowed-tools: Read Bash(python:.agents/skills/adarkworld-spec-interview/scripts/extract_questions.py *) Bash(python:.agents/skills/adarkworld-spec-interview/scripts/record_decision.py *)
 metadata:
   owner: Nguyễn Khánh Bình
-  version: 1.0.0
+  version: 1.1.0
   project: A Dark World
 ---
 
@@ -20,12 +21,15 @@ Guide the human designer through unresolved `missing_context` items in P01 `FEAT
 
 ## Workflow Checklist
 
-1. **Locate target spec JSON:** Find the `FEAT-*.json` file(s) under `Agentic/01-prompting/P01-instruction-context-design/outputs/` (ask if ambiguous; never invent spec paths).
-2. **Extract questions deterministically:** Run [extract_questions.py](./scripts/extract_questions.py) with `--repo-root` set to the repository root to list `missing_context` items cleanly.
-3. **Interview in small batches:** Present `2–4` related questions at a time in plain Vietnamese (or multiple-choice options when clear trade-offs exist), explaining *why the AI Coding Agent needs each constant*.
-4. **Record approved decisions:** Summarize confirmed answers into a structured Markdown decision log (only editing files when the user approves).
+1. **Locate target spec JSON (Medium freedom):** Find the `FEAT-*.json` file(s) under `Agentic/01-prompting/P01-instruction-context-design/outputs/` (ask if ambiguous; never invent spec paths).
+2. **Extract questions deterministically (Low freedom):** Run [extract_questions.py](./scripts/extract_questions.py) with `--repo-root` set to the repository root to list `missing_context` items cleanly.
+3. **Interview in small batches (High freedom):** Present `2–4` related questions at a time in plain Vietnamese (or multiple-choice options when clear trade-offs exist), explaining *why the AI Coding Agent needs each constant*.
+4. **Record approved decisions deterministically (Low freedom):** Once the user confirms a decision, preview first with `--dry-run` and then execute [record_decision.py](./scripts/record_decision.py) (`--spec`, `--topic`, `--decision`, `--decisions-dir`, `--repo-root`). Never freehand-edit `outputs/FEAT-*.json` or hand-craft decision JSON files.
 
-## Rules
+## Runtime Permissions & Degrees of Freedom
 
-- Never guess or invent unconfirmed balancing numbers; only record numbers explicitly confirmed by the user.
-- Keep `extract_questions.py` bounded to `--repo-root` and report missing files visibly.
+- **Tools used:** `Read` (inspect `FEAT-*.json`), scoped `Bash` for `extract_questions.py` and `record_decision.py`. *(Note: `allowed-tools` in frontmatter is an experimental, client-dependent hint; runtime enforcement relies on host tool permissions and the script-level `--repo-root` boundary.)*
+- **Denied operations:** Mutating P01 `outputs/FEAT-*.json` directly, network calls, or accessing paths outside `--repo-root`.
+- **Rules:**
+  - Never guess or invent unconfirmed balancing numbers; only record numbers explicitly confirmed by the user.
+  - Keep both `extract_questions.py` and `record_decision.py` bounded to `--repo-root` and report validation/boundary errors visibly (`exit 2` / `exit 3`).
