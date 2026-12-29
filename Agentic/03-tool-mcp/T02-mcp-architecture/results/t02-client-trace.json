@@ -1,0 +1,164 @@
+{
+  "stdio": {
+    "initialize": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "protocolVersion": "2025-03-26",
+        "serverInfo": {
+          "name": "adarkworld-project-mcp",
+          "version": "1.0.0"
+        },
+        "capabilities": {
+          "tools": {
+            "listChanged": false
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": false
+          },
+          "prompts": {
+            "listChanged": false
+          }
+        }
+      }
+    },
+    "tools_list_names": [
+      "get_feature_spec_status",
+      "check_ac_test_readiness",
+      "search_project_specs"
+    ],
+    "search_project_specs_URP_2D": {
+      "query": "URP 2D",
+      "scope": "all",
+      "total_matches": 6,
+      "matches": [
+        {
+          "feature_id": "FEAT-01",
+          "kind": "acceptance_criterion",
+          "item_id": "AC-02",
+          "verification_method": "unity_playmode_test",
+          "excerpt": "Vùng sáng 2D quanh đống lửa bật ở mức thu nhỏ đủ để quan sát nhân vật và đống củi cạnh bên (giá trị bán kính cụ thể cần chốt trong missing_context)."
+        },
+        {
+          "feature_id": "FEAT-01",
+          "kind": "acceptance_criterion",
+          "item_id": "AC-08",
+          "verification_method": "unity_playmode_test",
+          "excerpt": "Ánh sáng đống lửa tắt ở trạng thái Dead (chỉ còn vùng sáng tối thiểu quanh nhân vật) và bán kính ánh sáng tăng dần theo thứ tự Flickering (nhỏ) < Burning (trung"
+        },
+        {
+          "feature_id": "FEAT-01",
+          "kind": "acceptance_criterion",
+          "item_id": "AC-11",
+          "verification_method": "unity_playmode_test",
+          "excerpt": "SpriteRenderer cập nhật đúng sprite tương ứng từng trạng thái và AudioSource phát tiếng lửa cháy khi đống lửa đang hoạt động (chi tiết âm thanh từng mức cần chố"
+        },
+        {
+          "feature_id": "FEAT-01",
+          "kind": "acceptance_criterion",
+          "item_id": "AC-12",
+          "verification_method": "webgl_manual_check",
+          "excerpt": "Chu kỳ trừ 1 nhiên liệu mỗi 1.0 giây, ánh sáng URP 2D, âm thanh và Event Log uGUI hoạt động trơn tru trên trình duyệt, không đứng khung hình hoặc phát sinh lỗi "
+        },
+        {
+          "feature_id": "FEAT-01",
+          "kind": "missing_context",
+          "item_id": "Thông số bán kính và cường độ Light2D theo từng trạng thái",
+          "excerpt": "Bán kính ánh sáng URP 2D (tính bằng Unity units) và cường độ đèn tương ứng cho từng mức ('thu nhỏ đủ thấy nhân vật và đống củi', 'nhỏ', 'trung bình', 'lớn toàn "
+        },
+        {
+          "feature_id": "FEAT-04",
+          "kind": "acceptance_criterion",
+          "item_id": "AC-12",
+          "verification_method": "unity_playmode_test",
+          "excerpt": "Nhân vật phản hồi di chuyển đúng chế độ hiện tại, uGUI cập nhật trạng thái phân biệt Overworld/Dungeon và mã nguồn không sử dụng Legacy Input Manager."
+        }
+      ]
+    },
+    "resources_list_uris": [
+      "adarkworld://project/constraints",
+      "adarkworld://specs/FEAT-01",
+      "adarkworld://specs/FEAT-02",
+      "adarkworld://specs/FEAT-03",
+      "adarkworld://specs/FEAT-04",
+      "adarkworld://specs/FEAT-05"
+    ],
+    "resources_read_constraints": {
+      "project": "A Dark World",
+      "unity_version": "6000.7.1f1",
+      "constraints": [
+        {
+          "constraint_id": "CTX-01",
+          "rule": "Dự án sử dụng Unity 6 (6000.7.1f1), URP 2D, New Input System (com.unity.inputsystem) và uGUI.",
+          "reason": "Tính năng sử dụng ánh sáng URP 2D cho đống lửa, phím tương tác E qua New Input System và giao diện uGUI cho nút Stoke Fire cùng bảng Event Log."
+        },
+        {
+          "constraint_id": "CTX-02",
+          "rule": "Mục tiêu build là WebGL host trên GitHub Pages; logic cốt lõi ưu tiên chạy đơn luồng, không dùng System.IO ghi file trực tiếp ra ổ đĩa hay blocking Thread.Sleep.",
+          "reason": "Bộ đếm thời gian tiêu hao nhiên liệu 1.0 giây và thời gian hồi nhóm lửa 2.0 giây phải chạy đơn luồng bằng cơ chế cập nhật thời gian của Unity, không dùng Thread.Sleep."
+        },
+        {
+          "constraint_id": "CTX-03",
+          "rule": "Phong cách đồ họa là Pixelated 2D (lấy cảm hứng từ Soul Knight, Enter the Gungeon, Stardew Valley); UI và không khí vẫn giữ chất tối giản, căng thẳng của A Dark Room.",
+          "reason": "Khu trại tối tăm với vòng sáng quanh lửa và bảng Event Log gọn ở góc màn hình phải tuân thủ đồng bộ phong cách pixel 2D kết hợp UI tối giản."
+        },
+        {
+          "constraint_id": "CTX-04",
+          "rule": "Asset nghệ thuật (pixel sprite, tilemap, UI) và âm thanh (SFX, BGM) ở giai đoạn Proof of Concept được phép tạo tự động bằng AI Agent làm placeholder, nhưng phải tách khỏi logic qua ScriptableObject hoặc Asset reference cấu hình được.",
+          "reason": "Sprite 4 trạng thái đống lửa, âm thanh tiếng lửa cháy và UI/tilemap placeholder phải tách khỏi mã nguồn C# để họa sĩ và designer thay thế về sau."
+        }
+      ]
+    },
+    "prompts_list_names": [
+      "webgl-feature-review",
+      "unity-test-plan"
+    ],
+    "prompts_get_webgl_review": {
+      "description": "WebGL readiness review prompt for FEAT-01",
+      "messages": [
+        {
+          "role": "user",
+          "content": {
+            "type": "text",
+            "text": "Review toàn bộ script C# cho FEAT-01 (Ngọn Lửa & Trại Sinh Tồn (Campfire Survival Core Loop)) của A Dark World (Unity 6000.7.1f1 URP 2D WebGL): cấm System.IO, Thread.Sleep, Legacy Input, Resources.Load; tách asset placeholder qua ScriptableObject và kiểm tra 12 Acceptance Criteria."
+          }
+        }
+      ]
+    }
+  },
+  "streamable_http": {
+    "endpoint": "http://127.0.0.1:64532/mcp",
+    "initialize": {
+      "protocolVersion": "2025-03-26",
+      "serverInfo": {
+        "name": "adarkworld-project-mcp",
+        "version": "1.0.0"
+      },
+      "capabilities": {
+        "tools": {
+          "listChanged": false
+        },
+        "resources": {
+          "subscribe": false,
+          "listChanged": false
+        },
+        "prompts": {
+          "listChanged": false
+        }
+      }
+    },
+    "feat04_summary": {
+      "feature_id": "FEAT-04",
+      "feature_name": "Thám Hiểm Thế Giới & Sinh Bản Đồ Phức Hợp (Overworld Exploration & Dungeon Crawler)",
+      "pillar": "exploration_map",
+      "section_returned": "summary",
+      "summary": "Hệ thống thám hiểm hai tầng gồm bản đồ thế giới Overworld sinh theo seed có Fog of War, phân loại địa điểm Outpost/một lần, đường mòn nâng cấp được và trình sinh Dungeon Crawler nối phòng tích hợp chiến đấu và thu thập tài nguyên.",
+      "counts": {
+        "acceptance_criteria": 13,
+        "filtered_acceptance_criteria": 13,
+        "open_missing_context": 9
+      }
+    }
+  }
+}

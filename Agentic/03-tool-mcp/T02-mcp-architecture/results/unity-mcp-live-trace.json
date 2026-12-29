@@ -1,0 +1,33 @@
+{
+  "server": "unityMCP (CoplayDev/unity-mcp)",
+  "transport": "Streamable HTTP (http://127.0.0.1:8080/mcp)",
+  "host_client": "Antigravity IDE",
+  "resources_listed_count": 19,
+  "live_resource_reads": {
+    "mcpforunity://project/info": {
+      "projectRoot": "D:/Agentic Practice - A Dark World/A Dark World",
+      "projectName": "A Dark World",
+      "unityVersion": "6000.7.1f1",
+      "platform": "StandaloneWindows64"
+    },
+    "mcpforunity://editor/state": {
+      "instance_id": "A Dark World@85ee46e2fb1dfb94",
+      "active_scene": "Assets/Scenes/SampleScene.unity",
+      "ready_for_tools": true
+    },
+    "mcpforunity://tool-groups": {
+      "total_groups": 10,
+      "default_enabled": ["core"]
+    }
+  },
+  "live_tool_calls": {
+    "read_console": {
+      "arguments": {"action": "get", "count": "5", "format": "plain"},
+      "response": {"success": true, "message": "Retrieved 5 log entries."}
+    },
+    "find_gameobjects": {
+      "arguments": {"search_method": "by_name", "search_term": "Main Camera"},
+      "response": {"success": true, "message": "Found GameObjects", "data": {"instanceIDs": [32695], "totalCount": 1}}
+    }
+  }
+}
