@@ -128,7 +128,7 @@
     }
   },
   "streamable_http": {
-    "endpoint": "http://127.0.0.1:64532/mcp",
+    "endpoint": "http://127.0.0.1:65392/mcp",
     "initialize": {
       "protocolVersion": "2025-03-26",
       "serverInfo": {

@@ -1,0 +1,12 @@
+=== T03 Permissions & Denial Verification Log ===
+[PASS] policy:allow-ask-deny-config: servers=['adarkworld-project-mcp', 'unityMCP'], default=deny
+[PASS] allow:adarkworld-search: decision=allow, matches=8
+[PASS] allow:unityMCP-read_console: decision=allow
+[PASS] ask:unityMCP-create_script-gate: unapproved=host_human_approval_required, approved=True
+[PASS] deny:host-blocks-delete_feature_spec: blocked_by=host_policy
+[PASS] deny:host-blocks-unityMCP-destructive: delete_script=deny, execute_code=deny
+[PASS] deny:server-readonly-blocks-delete: blocked_by=server_readonly_guard, error_code=SERVER_PERMISSION_DENIED
+[PASS] security:zero-token-leak-in-trace: leaked_tokens=0, redaction_mask_present=True
+[PASS] safety:feat01-spec-immutable: sha256_match=True
+
+Summary: 9/9 T03 permission & redaction checks passed.

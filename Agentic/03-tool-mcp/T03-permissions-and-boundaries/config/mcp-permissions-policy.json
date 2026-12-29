@@ -1,0 +1,74 @@
+{
+  "policy_version": "1.0.0",
+  "project": "A Dark World",
+  "principle": "least_privilege_enforced_by_host_and_server",
+  "default_decision": "deny",
+  "secret_redaction": {
+    "mask": "***REDACTED***",
+    "sensitive_keys": ["token", "api_key", "secret", "password", "authorization", "gh_token"],
+    "sensitive_prefixes": ["gho_", "ghp_", "github_pat_", "sk-", "adw_tok_", "Bearer "]
+  },
+  "servers": {
+    "adarkworld-project-mcp": {
+      "connector_mode": "readonly",
+      "transport": "stdio",
+      "rules": {
+        "allow": [
+          "search_project_specs",
+          "get_feature_spec_status",
+          "check_ac_test_readiness",
+          "resources/list",
+          "resources/read",
+          "prompts/list",
+          "prompts/get"
+        ],
+        "ask": [],
+        "deny": [
+          "delete_feature_spec",
+          "overwrite_feature_spec",
+          "*"
+        ]
+      }
+    },
+    "unityMCP": {
+      "connector_mode": "guarded_dev",
+      "transport": "http",
+      "endpoint": "http://127.0.0.1:8080/mcp",
+      "tool_groups_policy": {
+        "always_enabled": ["core_readonly_subset"],
+        "require_ask_approval": ["testing", "ui", "animation"],
+        "denied_by_default": ["asset_gen", "scripting_ext", "probuilder"]
+      },
+      "rules": {
+        "allow": [
+          "read_console",
+          "find_gameobjects",
+          "find_in_file",
+          "get_sha",
+          "get_test_job",
+          "validate_script",
+          "resources/list",
+          "resources/read"
+        ],
+        "ask": [
+          "create_script",
+          "apply_text_edits",
+          "script_apply_edits",
+          "manage_gameobject",
+          "manage_scene",
+          "manage_prefabs",
+          "manage_asset",
+          "run_tests",
+          "manage_build"
+        ],
+        "deny": [
+          "delete_script",
+          "execute_code",
+          "execute_menu_item",
+          "manage_packages",
+          "*"
+        ]
+      }
+    }
+  }
+}

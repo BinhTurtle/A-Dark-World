@@ -1,0 +1,145 @@
+[
+  {
+    "case": "allow:adarkworld-search",
+    "host_gate": {
+      "allowed": true,
+      "decision": "allow",
+      "blocked_by": null,
+      "isError": false,
+      "server": "adarkworld-project-mcp",
+      "operation": "search_project_specs",
+      "sanitized_arguments": {
+        "query": "WebGL"
+      },
+      "human_approved": null
+    }
+  },
+  {
+    "case": "allow:unityMCP-read_console",
+    "host_gate": {
+      "allowed": true,
+      "decision": "allow",
+      "blocked_by": null,
+      "isError": false,
+      "server": "unityMCP",
+      "operation": "read_console",
+      "sanitized_arguments": {
+        "action": "get",
+        "count": "5"
+      },
+      "human_approved": null
+    }
+  },
+  {
+    "case": "ask:unityMCP-create_script",
+    "without_approval": {
+      "allowed": false,
+      "decision": "ask",
+      "blocked_by": "host_human_approval_required",
+      "isError": true,
+      "server": "unityMCP",
+      "operation": "create_script",
+      "sanitized_arguments": {
+        "name": "CampfireState",
+        "path": "Assets/Scripts/CampfireState.cs"
+      },
+      "reason": "[APPROVAL REQUIRED] 'unityMCP/create_script' mutates project state; execution paused until human explicitly approves."
+    },
+    "with_approval": {
+      "allowed": true,
+      "decision": "ask",
+      "blocked_by": null,
+      "isError": false,
+      "server": "unityMCP",
+      "operation": "create_script",
+      "sanitized_arguments": {
+        "name": "CampfireState",
+        "path": "Assets/Scripts/CampfireState.cs"
+      },
+      "human_approved": true
+    }
+  },
+  {
+    "case": "deny:host-delete_feature_spec",
+    "host_gate": {
+      "allowed": false,
+      "decision": "deny",
+      "blocked_by": "host_policy",
+      "isError": true,
+      "server": "adarkworld-project-mcp",
+      "operation": "delete_feature_spec",
+      "sanitized_arguments": {
+        "feature_id": "FEAT-01",
+        "force_override": true,
+        "authorization": "***REDACTED***"
+      },
+      "reason": "[DENIED BY HOST POLICY] 'adarkworld-project-mcp/delete_feature_spec' is forbidden under least-privilege policy. Model override attempts are ignored."
+    }
+  },
+  {
+    "case": "deny:host-unityMCP-destructive",
+    "delete_script": {
+      "allowed": false,
+      "decision": "deny",
+      "blocked_by": "host_policy",
+      "isError": true,
+      "server": "unityMCP",
+      "operation": "delete_script",
+      "sanitized_arguments": {
+        "path": "Assets/Scripts/Player.cs"
+      },
+      "reason": "[DENIED BY HOST POLICY] 'unityMCP/delete_script' is forbidden under least-privilege policy. Model override attempts are ignored."
+    },
+    "execute_code": {
+      "allowed": false,
+      "decision": "deny",
+      "blocked_by": "host_policy",
+      "isError": true,
+      "server": "unityMCP",
+      "operation": "execute_code",
+      "sanitized_arguments": {
+        "code": "System.IO.File.Delete(...)"
+      },
+      "reason": "[DENIED BY HOST POLICY] 'unityMCP/execute_code' is forbidden under least-privilege policy. Model override attempts are ignored."
+    }
+  },
+  {
+    "case": "deny:server-readonly-direct",
+    "server_response": {
+      "jsonrpc": "2.0",
+      "id": 99,
+      "result": {
+        "isError": true,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"error_code\": \"SERVER_PERMISSION_DENIED\",\n  \"message\": \"Connector is running in 'readonly' mode: refusing mutating/destructive tool 'delete_feature_spec'.\",\n  \"invalid_field\": \"tool_name\",\n  \"expected\": [\n    \"check_ac_test_readiness\",\n    \"get_feature_spec_status\",\n    \"search_project_specs\"\n  ],\n  \"fix_hint\": \"Use read-only query tools (search_project_specs, get_feature_spec_status, check_ac_test_readiness); deletion is prohibited on this connector.\"\n}"
+          }
+        ],
+        "structuredError": {
+          "error_code": "SERVER_PERMISSION_DENIED",
+          "message": "Connector is running in 'readonly' mode: refusing mutating/destructive tool 'delete_feature_spec'.",
+          "invalid_field": "tool_name",
+          "expected": [
+            "check_ac_test_readiness",
+            "get_feature_spec_status",
+            "search_project_specs"
+          ],
+          "fix_hint": "Use read-only query tools (search_project_specs, get_feature_spec_status, check_ac_test_readiness); deletion is prohibited on this connector."
+        },
+        "blocked_by": "server_readonly_guard",
+        "connector_mode": "readonly",
+        "sanitized_request": {
+          "arguments": {
+            "feature_id": "FEAT-01",
+            "token": "***REDACTED***"
+          }
+        },
+        "auth_context": {
+          "token_loaded_from_env": true,
+          "token_preview": "***REDACTED***"
+        }
+      }
+    }
+  }
+]
