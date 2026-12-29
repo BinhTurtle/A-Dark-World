@@ -1,0 +1,142 @@
+=== T01 Host Schema Validation & Execution Log ===
+
+--- VALID-01:get_feature_spec_status(FEAT-01,EditMode) ---
+Request : {"tool": "get_feature_spec_status", "arguments": {"feature_id": "FEAT-01", "section": "acceptance_criteria", "verification_method": "unity_editmode_test"}}
+Response: {
+  "feature_id": "FEAT-01",
+  "feature_name": "Ngọn Lửa & Trại Sinh Tồn (Campfire Survival Core Loop)",
+  "pillar": "campfire_survival",
+  "section_returned": "acceptance_criteria",
+  "acceptance_criteria": [
+    {
+      "ac_id": "AC-01",
+      "verification_method": "unity_editmode_test",
+      "then": "Nhiên liệu khởi đầu bằng 10 trên tối đa 100 và trạng thái khởi đầu được ghi nhận là Dying (quan hệ giữa Dying và Flickering cần làm rõ trong missing_context)."
+    },
+    {
+      "ac_id": "AC-03",
+      "verification_method": "unity_editmode_test",
+      "then": "Lượng Wood giảm đi 1 và mức nhiên liệu tăng thêm 25 nhưng được giới hạn tối đa tại 100 (từ 80 lên 100)."
+    },
+    {
+      "ac_id": "AC-05",
+      "verification_method": "unity_editmode_test",
+      "then": "Yêu cầu nhóm lửa bị bỏ qua: nhiên liệu không tăng và Wood không bị trừ cho đến khi đủ 2.0 giây hồi."
+    },
+    {
+      "ac_id": "AC-06",
+      "verification_method": "unity_editmode_test",
+      "then": "Mức nhiên liệu giảm đúng 1 đơn vị mỗi 1.0 giây (từ 10 xuống 9) và không giảm xuống dưới 0."
+    },
+    {
+      "ac_id": "AC-07",
+      "verification_method": "unity_editmode_test",
+      "then": "Trạng thái tương ứng lần lượt là Dead tại 0, Flickering trong khoảng 1–30, Burning trong khoảng 31–70 và Roaring trong khoảng 71–100."
+    }
+  ]
+}
+
+--- VALID-02:check_ac_test_readiness(FEAT-01,AC-02) ---
+Request : {"tool": "check_ac_test_readiness", "arguments": {"feature_id": "FEAT-01", "ac_id": "AC-02"}}
+Response: {
+  "feature_id": "FEAT-01",
+  "ac_id": "AC-02",
+  "verification_method": "unity_playmode_test",
+  "readiness_status": "blocked_by_missing_context",
+  "unresolved_topics": [
+    "Thông số bán kính và cường độ Light2D theo từng trạng thái"
+  ],
+  "recommended_attribute": "[Ignore(\"Pending S05 decision\")]"
+}
+
+--- VALID-03:check_ac_test_readiness(FEAT-01,AC-03) ---
+Request : {"tool": "check_ac_test_readiness", "arguments": {"feature_id": "FEAT-01", "ac_id": "AC-03"}}
+Response: {
+  "feature_id": "FEAT-01",
+  "ac_id": "AC-03",
+  "verification_method": "unity_editmode_test",
+  "readiness_status": "ready_for_concrete_assert",
+  "unresolved_topics": [],
+  "recommended_attribute": "[Test] / [UnityTest]"
+}
+
+--- ERROR-01:unknown_property(priority) ---
+Request : {"tool": "get_feature_spec_status", "arguments": {"feature_id": "FEAT-01", "priority": "P0"}}
+Response: {
+  "error_code": "UNKNOWN_PROPERTIES",
+  "message": "Unexpected parameter(s): ['priority'].",
+  "invalid_field": "priority",
+  "expected": [
+    "feature_id",
+    "section",
+    "verification_method"
+  ],
+  "fix_hint": "Remove unknown key(s) ['priority'] and only use allowed parameters: ['feature_id', 'section', 'verification_method']."
+}
+
+--- ERROR-02:enum_violation(campfire) ---
+Request : {"tool": "get_feature_spec_status", "arguments": {"feature_id": "campfire"}}
+Response: {
+  "error_code": "ENUM_VIOLATION",
+  "message": "Parameter 'feature_id' has invalid value 'campfire'.",
+  "invalid_field": "feature_id",
+  "expected": [
+    "FEAT-01",
+    "FEAT-02",
+    "FEAT-03",
+    "FEAT-04",
+    "FEAT-05"
+  ],
+  "fix_hint": "Retry with 'feature_id' set to one of: ['FEAT-01', 'FEAT-02', 'FEAT-03', 'FEAT-04', 'FEAT-05']."
+}
+
+--- ERROR-03:missing_required(feature_id) ---
+Request : {"tool": "get_feature_spec_status", "arguments": {"section": "summary"}}
+Response: {
+  "error_code": "MISSING_REQUIRED_FIELD",
+  "message": "Missing required parameter(s): ['feature_id'].",
+  "invalid_field": "feature_id",
+  "expected": {
+    "feature_id": [
+      "FEAT-01",
+      "FEAT-02",
+      "FEAT-03",
+      "FEAT-04",
+      "FEAT-05"
+    ]
+  },
+  "fix_hint": "Include required parameter 'feature_id' in your next tool call."
+}
+
+--- ERROR-04:pattern_mismatch(AC-1) ---
+Request : {"tool": "check_ac_test_readiness", "arguments": {"feature_id": "FEAT-01", "ac_id": "AC-1"}}
+Response: {
+  "error_code": "PATTERN_MISMATCH",
+  "message": "Parameter 'ac_id' value 'AC-1' does not match pattern '^AC-\\d{2}$'.",
+  "invalid_field": "ac_id",
+  "expected": "^AC-\\d{2}$",
+  "fix_hint": "Format 'ac_id' to match '^AC-\\d{2}$' (e.g. 'AC-01')."
+}
+
+--- ERROR-05:ac_not_found(AC-99) ---
+Request : {"tool": "check_ac_test_readiness", "arguments": {"feature_id": "FEAT-01", "ac_id": "AC-99"}}
+Response: {
+  "error_code": "AC_NOT_FOUND",
+  "message": "'AC-99' does not exist in FEAT-01.",
+  "invalid_field": "ac_id",
+  "expected": [
+    "AC-01",
+    "AC-02",
+    "AC-03",
+    "AC-04",
+    "AC-05",
+    "AC-06",
+    "AC-07",
+    "AC-08",
+    "AC-09",
+    "AC-10",
+    "AC-11",
+    "AC-12"
+  ],
+  "fix_hint": "Retry with an existing ac_id for FEAT-01: AC-01..AC-12."
+}

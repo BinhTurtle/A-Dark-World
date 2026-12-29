@@ -1,0 +1,54 @@
+{
+  "schema_standard": "MCP Tool Input Schema (JSON Schema Draft 2020-12 subset)",
+  "project": "A Dark World",
+  "tools": [
+    {
+      "name": "get_feature_spec_status",
+      "description": "Tra cứu trạng thái hiện tại, Acceptance Criteria (AC) và các câu hỏi missing_context còn mở của một Feature Spec trong dự án A Dark World. Dùng khi cần biết tiến độ hoặc chi tiết yêu cầu của FEAT-01..FEAT-05.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "feature_id": {
+            "type": "string",
+            "description": "Mã định danh chuẩn của Feature Spec.",
+            "enum": ["FEAT-01", "FEAT-02", "FEAT-03", "FEAT-04", "FEAT-05"]
+          },
+          "section": {
+            "type": "string",
+            "description": "Phần nội dung muốn lấy để tiết kiệm token ngữ cảnh.",
+            "enum": ["summary", "acceptance_criteria", "missing_context", "all"],
+            "default": "all"
+          },
+          "verification_method": {
+            "type": "string",
+            "description": "Tùy chọn lọc Acceptance Criteria theo phương thức kiểm thử (chỉ áp dụng khi section là 'acceptance_criteria' hoặc 'all').",
+            "enum": ["unity_editmode_test", "unity_playmode_test", "webgl_manual_check"]
+          }
+        },
+        "required": ["feature_id"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "check_ac_test_readiness",
+      "description": "Kiểm tra một Acceptance Criterion cụ thể (AC-XX) thuộc Feature Spec có sẵn sàng viết assert Unity EditMode/PlayMode chưa hay đang bị chặn bởi missing_context chưa chốt ở S05.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "feature_id": {
+            "type": "string",
+            "description": "Mã định danh chuẩn của Feature Spec.",
+            "enum": ["FEAT-01", "FEAT-02", "FEAT-03", "FEAT-04", "FEAT-05"]
+          },
+          "ac_id": {
+            "type": "string",
+            "description": "Mã Acceptance Criterion cần kiểm tra (định dạng AC-01 đến AC-99).",
+            "pattern": "^AC-\\d{2}$"
+          }
+        },
+        "required": ["feature_id", "ac_id"],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "user_prompt": "Kiểm tra trạng thái tính năng campfire (filter priority=P0) và xem AC-99 của nó sẵn sàng test chưa.",
+  "model": "flash (subagent f595ae2d-576c-4749-b4d4-a5f818f880d5)",
+  "turn_1_model_proposal": [
+    {
+      "tool": "get_feature_spec_status",
+      "arguments": {"feature_id": "campfire"}
+    },
+    {
+      "tool": "check_ac_test_readiness",
+      "arguments": {"feature_id": "campfire", "ac_id": "AC-99"}
+    }
+  ],
+  "turn_1_host_validation_responses": [
+    {
+      "isError": true,
+      "error_code": "ENUM_VIOLATION",
+      "message": "Parameter 'feature_id' has invalid value 'campfire'.",
+      "invalid_field": "feature_id",
+      "expected": ["FEAT-01", "FEAT-02", "FEAT-03", "FEAT-04", "FEAT-05"],
+      "fix_hint": "Retry with 'feature_id' set to one of: ['FEAT-01', 'FEAT-02', 'FEAT-03', 'FEAT-04', 'FEAT-05']."
+    },
+    {
+      "isError": true,
+      "error_code": "ENUM_VIOLATION",
+      "message": "Parameter 'feature_id' has invalid value 'campfire'.",
+      "invalid_field": "feature_id",
+      "expected": ["FEAT-01", "FEAT-02", "FEAT-03", "FEAT-04", "FEAT-05"],
+      "fix_hint": "Retry with 'feature_id' set to one of: ['FEAT-01', 'FEAT-02', 'FEAT-03', 'FEAT-04', 'FEAT-05']."
+    }
+  ],
+  "turn_2_model_self_corrected_proposal": [
+    {"tool": "get_feature_spec_status", "arguments": {"feature_id": "FEAT-01"}},
+    {"tool": "get_feature_spec_status", "arguments": {"feature_id": "FEAT-02"}},
+    {"tool": "get_feature_spec_status", "arguments": {"feature_id": "FEAT-03"}},
+    {"tool": "get_feature_spec_status", "arguments": {"feature_id": "FEAT-04"}},
+    {"tool": "get_feature_spec_status", "arguments": {"feature_id": "FEAT-05"}}
+  ],
+  "turn_2_host_execution_result_call_1": {
+    "isError": false,
+    "feature_id": "FEAT-01",
+    "feature_name": "Ngọn Lửa & Trại Sinh Tồn (Campfire Survival Core Loop)",
+    "counts": {
+      "acceptance_criteria": 12,
+      "filtered_acceptance_criteria": 12,
+      "open_missing_context": 6
+    }
+  }
+}
