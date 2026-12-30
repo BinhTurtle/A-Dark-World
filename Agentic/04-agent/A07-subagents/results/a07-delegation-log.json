@@ -1,0 +1,63 @@
+{
+  "execution_mode": "parallel_independent_readonly",
+  "parallel_run": {
+    "unity-console-log-triager": {
+      "conversation_id": "4b001c83-d3af-4dfa-a1d4-cb117581db88",
+      "model": "flash",
+      "isolated_input": "Agentic/04-agent/A07-subagents/fixtures/unity-console-dump.log",
+      "output": {
+        "total_errors_seen": 6,
+        "root_causes": [
+          {
+            "id": "curl-unitytls-send-error",
+            "summary": "Curl error 55 sending data failed with unitytls error code 10 (network/TLS send failure).",
+            "evidence_lines": [1, 2]
+          },
+          {
+            "id": "unity-ai-assistant-refresh-failed",
+            "summary": "Unity AI Assistant failed to refresh conversations from the server in GetAssistantModelsV1Request.",
+            "evidence_lines": [3, 4, 5, 6, 7]
+          },
+          {
+            "id": "unity-generators-no-subscription",
+            "summary": "Unity Generators AI request rejected with NoSubscription (https://generators.ai.unity.com).",
+            "evidence_lines": [9, 10]
+          },
+          {
+            "id": "webgl-thread-sleep-not-supported",
+            "summary": "System.NotSupportedException: Thread.Sleep(2000) blocked on single-threaded WebGL runtime in ADarkWorld.Legacy.CampfireBadSample.Update() (Assets/Scripts/CampfireBadSample.cs:28).",
+            "evidence_lines": [11, 12]
+          }
+        ],
+        "affects_unity_mcp": false,
+        "recommended_action": "MCP for Unity (http://127.0.0.1:8080/mcp) is healthy and unaffected (lines 8, 13). Replace Thread.Sleep(2000) in Assets/Scripts/CampfireBadSample.cs:28 with a WebGL-safe coroutine or async/Time.deltaTime timer, and ignore or sign in/configure license for Unity AI Assistant and Generators."
+      }
+    },
+    "spec-coverage-auditor": {
+      "conversation_id": "e36cc8c1-56e7-45fe-94a4-d336f47de46d",
+      "model": "flash",
+      "isolated_input": [
+        "Agentic/01-prompting/P01-instruction-context-design/outputs/FEAT-02.json",
+        "Agentic/01-prompting/P01-instruction-context-design/outputs/FEAT-04.json"
+      ],
+      "output": {
+        "features": {
+          "FEAT-02": {
+            "total_ac": 13,
+            "unity_editmode_test": 4,
+            "unity_playmode_test": 8,
+            "webgl_manual_check": 1,
+            "missing_context_count": 7
+          },
+          "FEAT-04": {
+            "total_ac": 13,
+            "unity_editmode_test": 9,
+            "unity_playmode_test": 3,
+            "webgl_manual_check": 1,
+            "missing_context_count": 9
+          }
+        }
+      }
+    }
+  }
+}

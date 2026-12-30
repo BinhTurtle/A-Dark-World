@@ -1,0 +1,46 @@
+{
+  "catalog_version": "1.0.0",
+  "project": "A Dark World",
+  "parallelism_policy": {
+    "parallel_allowed_only_for": "Independent read-only analysis or disjoint file targets with zero shared-write dependency.",
+    "must_run_sequential": [
+      "spec-coverage-auditor -> pixel-asset-designer (depends on confirmed spec requirements)",
+      "pixel-asset-designer -> validate_pixel_asset (verification depends on generated file)"
+    ]
+  },
+  "subagents": [
+    {
+      "name": "unity-console-log-triager",
+      "role": "Unity Console Log Triager",
+      "scope": "Read raw Unity Editor console logs in an isolated context and return concise root-cause JSON so stacktraces never bloat the parent coordinator context.",
+      "tools": ["read_file (read-only)"],
+      "write_access": false,
+      "mcp_access": false,
+      "output_schema": {
+        "required_keys": ["total_errors_seen", "root_causes", "affects_unity_mcp", "recommended_action"]
+      }
+    },
+    {
+      "name": "spec-coverage-auditor",
+      "role": "Feature Spec Coverage Auditor",
+      "scope": "Inspect specified P01 FEAT-*.json files and count verification methods + open missing_context items without reading unrelated repo files.",
+      "tools": ["read_file (read-only)"],
+      "write_access": false,
+      "mcp_access": false,
+      "output_schema": {
+        "required_keys": ["features"]
+      }
+    },
+    {
+      "name": "pixel-asset-designer",
+      "role": "Soul Knight Pixel Asset Designer",
+      "scope": "Generate early-era Soul Knight placeholder sprites (16/24/32px, 2-4 stepped keyframes on 24fps timeline) and validate PNG output.",
+      "tools": ["image-generator", "validate_pixel_asset (Assets/Art/Placeholders/* only)"],
+      "write_access": true,
+      "mcp_access": false,
+      "output_schema": {
+        "required_keys": ["asset_path", "cell_size", "frame_count", "validation_passed"]
+      }
+    }
+  ]
+}

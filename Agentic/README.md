@@ -36,5 +36,6 @@ Workspace thực hành lộ trình **L2c → L3a Roadmap (Knowledge Flow)** bắ
 | **4 · Agent** | **A04 · Agent Runtime & Tool Belt** | `Done` | [A04-runtime-and-tool-belt](./04-agent/A04-runtime-and-tool-belt/README.md) · [runtime-config.json](./04-agent/A04-runtime-and-tool-belt/config/runtime-config.json) |
 | **4 · Agent** | **A05 · Context Engineering & Memory** | `Done` | [A05-context-and-memory](./04-agent/A05-context-and-memory/README.md) · [a05-token-comparison.json](./04-agent/A05-context-and-memory/results/a05-token-comparison.json) |
 | **4 · Agent** | **A06 · Guardrails: Hooks, Permissions & HITL** | `Done` | [A06-guardrails-hooks-hitl](./04-agent/A06-guardrails-hooks-hitl/README.md) · [hooks.json](./04-agent/A06-guardrails-hooks-hitl/config/hooks.json) |
-| **4 · Agent** | A07–A08 · Subagents & Observability | `Next` | — |
+| **4 · Agent** | **A07 · Subagents** | `Done` | [A07-subagents](./04-agent/A07-subagents/README.md) · [subagents-catalog.json](./04-agent/A07-subagents/specs/subagents-catalog.json) |
+| **4 · Agent** | A08 · Observability & Failure Modes | `Next` | — |
 | **5–9 · Multi-agent & RAG** | Multi-agent, Orchestrator, Workflow, Harness, RAG | `Planned` | — |
