@@ -1,0 +1,10 @@
+=== A01 Agent Loop & Pixel Asset Verification Log ===
+[PASS] pixel-validator:grid+alpha+boundary: good=PASS, bad_rejected=True, escape_denied=True
+[PASS] a01:completed-with-self-correction: stop=completed, turns=4, tokens=720
+[PASS] a01:stop-max-turns: stop=max_turns_reached, detail=Exhausted max_turns=3 without task completion.
+[PASS] a01:stop-max-tokens: stop=max_tokens_exceeded, tokens=650/500
+[PASS] a01:stop-timeout: stop=timeout_exceeded, detail=Timed out at 1.200s before executing 'get_feature_spec_status'.
+[PASS] a01:stop-repeated-loop: stop=repeated_tool_loop, turns=2
+[PASS] a01:stop-fatal-error-visible: stop=tool_fatal_error, detail=Unhandled tool exception in 'crash_tool': RuntimeError: Simulated unhandled Unity bridge crash
+
+Summary: 7/7 A01 checks passed.

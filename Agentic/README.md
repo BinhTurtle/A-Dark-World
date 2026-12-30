@@ -30,4 +30,6 @@ Workspace thực hành lộ trình **L2c → L3a Roadmap (Knowledge Flow)** bắ
 | **3 · Tool & MCP** | **T01 · Tool Schemas** | `Done` | [T01-tool-schemas](./03-tool-mcp/T01-tool-schemas/README.md) · [tools-schema.json](./03-tool-mcp/T01-tool-schemas/schemas/tools-schema.json) |
 | **3 · Tool & MCP** | **T02 · MCP Architecture** | `Done` | [T02-mcp-architecture](./03-tool-mcp/T02-mcp-architecture/README.md) · [adarkworld_mcp_server.py](./03-tool-mcp/T02-mcp-architecture/server/adarkworld_mcp_server.py) |
 | **3 · Tool & MCP** | **T03 · MCP Permissions & Boundaries** | `Done` | [T03-permissions-and-boundaries](./03-tool-mcp/T03-permissions-and-boundaries/README.md) · [mcp-permissions-policy.json](./03-tool-mcp/T03-permissions-and-boundaries/config/mcp-permissions-policy.json) |
-| **4–9 · Runtime & RAG** | Agent, Multi-agent, Orchestrator, Workflow, Harness, RAG | `Next` | — |
+| **4 · Agent** | **A01 · Agent Loop** *(+ Pixel Asset Skill)* | `Done` | [A01-agent-loop](./04-agent/A01-agent-loop/README.md) · [adarkworld-pixel-asset-gen](../.agents/skills/adarkworld-pixel-asset-gen/SKILL.md) |
+| **4 · Agent** | A02–A08 · Planning, Eval, Runtime & Patterns | `Next` | — |
+| **5–9 · Multi-agent & RAG** | Multi-agent, Orchestrator, Workflow, Harness, RAG | `Planned` | — |
