@@ -5,7 +5,7 @@
     "success": true,
     "turns_used": 4,
     "tokens_used": 720,
-    "elapsed_seconds": 0.109,
+    "elapsed_seconds": 0.172,
     "final_answer": "FEAT-01 has 12 ACs and campfire_sheet_64x16.png passed 16px grid + alpha validation.",
     "error_detail": null,
     "trace": [
@@ -113,7 +113,7 @@
     "success": false,
     "turns_used": 3,
     "tokens_used": 330,
-    "elapsed_seconds": 0.016,
+    "elapsed_seconds": 0.0,
     "final_answer": "",
     "error_detail": "Exhausted max_turns=3 without task completion.",
     "trace": [
@@ -222,7 +222,7 @@
     "success": false,
     "turns_used": 2,
     "tokens_used": 650,
-    "elapsed_seconds": 0.0,
+    "elapsed_seconds": 0.015,
     "final_answer": "",
     "error_detail": "Tokens 650 exceeded max_tokens=500 on turn 2.",
     "trace": [
@@ -288,7 +288,7 @@
     "success": false,
     "turns_used": 2,
     "tokens_used": 210,
-    "elapsed_seconds": 0.234,
+    "elapsed_seconds": 0.328,
     "final_answer": "",
     "error_detail": "Tool 'validate_pixel_asset' failed 2 consecutive times with identical arguments; halting loop.",
     "trace": [

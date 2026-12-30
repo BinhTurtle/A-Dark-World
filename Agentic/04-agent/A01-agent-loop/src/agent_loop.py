@@ -85,6 +85,7 @@ def run_agent_loop(
     budgets: LoopBudgets,
     *,
     clock: Callable[[], float] = time.monotonic,
+    arg_sanitizer: Callable[[dict[str, Any]], dict[str, Any]] | None = None,
 ) -> AgentRunResult:
     start_t = clock()
     history: list[dict[str, Any]] = []
@@ -229,6 +230,8 @@ def run_agent_loop(
                 trace=history,
             )
 
+        recorded_args = arg_sanitizer(decision.arguments) if arg_sanitizer is not None else decision.arguments
+
         # Execute tool with strict exception capturing
         try:
             tool_res = execute_tool(decision.tool_name, decision.arguments)
@@ -239,7 +242,7 @@ def run_agent_loop(
                     "turn": turns_used,
                     "action": "call_tool",
                     "tool": decision.tool_name,
-                    "arguments": decision.arguments,
+                    "arguments": recorded_args,
                     "turn_tokens": turn_tokens,
                     "cumulative_tokens": tokens_used,
                     "fatal_exception": err_msg,
@@ -264,7 +267,7 @@ def run_agent_loop(
                     "turn": turns_used,
                     "action": "call_tool",
                     "tool": decision.tool_name,
-                    "arguments": decision.arguments,
+                    "arguments": recorded_args,
                     "tool_result": tool_res,
                     "turn_tokens": turn_tokens,
                     "cumulative_tokens": tokens_used,
@@ -301,7 +304,7 @@ def run_agent_loop(
                 "action": "call_tool",
                 "thought": decision.thought,
                 "tool": decision.tool_name,
-                "arguments": decision.arguments,
+                "arguments": recorded_args,
                 "isError": is_err,
                 "tool_result": tool_res,
                 "turn_tokens": turn_tokens,
