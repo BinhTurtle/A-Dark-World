@@ -1,0 +1,54 @@
+{
+  "taxonomy_version": "1.0.0",
+  "project": "A Dark World",
+  "failure_modes": [
+    {
+      "failure_id": "FM-01",
+      "name": "SCHEMA_ENUM_HALLUCINATION",
+      "origin_module": "T01 / A01",
+      "symptom": "Model guesses human nickname ('campfire') instead of valid schema enum ('FEAT-01').",
+      "mitigation": "Host schema validator returns isError=True + expected enum + fix_hint; model repairs on next turn.",
+      "regression_eval_id": "EVAL-FM-01"
+    },
+    {
+      "failure_id": "FM-02",
+      "name": "REPEATED_TOOL_STUCK_LOOP",
+      "origin_module": "A01",
+      "symptom": "Model calls validate_pixel_asset repeatedly with identical bad PNG args after error.",
+      "mitigation": "Agent loop hashes (tool, args) and halts at consecutive_same_fail=2 with stop_reason='repeated_tool_loop'.",
+      "regression_eval_id": "EVAL-FM-02"
+    },
+    {
+      "failure_id": "FM-03",
+      "name": "TRACE_SECRET_LEAK",
+      "origin_module": "T03 / A03",
+      "symptom": "Raw token strings ('gho_...', 'adw_tok_...') appear inside recorded tool arguments in trace.",
+      "mitigation": "Tracer & agent_loop apply redact_secrets() before appending any turn event.",
+      "regression_eval_id": "EVAL-FM-03"
+    },
+    {
+      "failure_id": "FM-04",
+      "name": "UNRESOLVED_CONSTANT_FABRICATION",
+      "origin_module": "S07 / A03",
+      "symptom": "Model invents Light2D radii when S05 design decisions are still incomplete.",
+      "mitigation": "check_ac_test_readiness blocks concrete assertions via [Ignore] guard for unresolved missing_context topics.",
+      "regression_eval_id": "EVAL-FM-04"
+    },
+    {
+      "failure_id": "FM-05",
+      "name": "UNBOUNDED_SUBPROCESS_HANG",
+      "origin_module": "S07 / A03",
+      "symptom": "Long-running or nested child tool hangs beyond budget without explicit timeout/cleanup.",
+      "mitigation": "Bounded loop enforces max_seconds timeout and child calls use explicit timeouts + stdin=DEVNULL.",
+      "regression_eval_id": "EVAL-FM-05"
+    },
+    {
+      "failure_id": "FM-06",
+      "name": "EXTERNAL_CAPACITY_503_FAILURE",
+      "origin_module": "A01 (image-generator)",
+      "symptom": "External asset service returns HTTP 503 UNAVAILABLE instead of image output.",
+      "mitigation": "Surfaces visible fatal/recoverable error immediately with zero silent swallow or infinite retries; falls back cleanly.",
+      "regression_eval_id": "EVAL-FM-06"
+    }
+  ]
+}

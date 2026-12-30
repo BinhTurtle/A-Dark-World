@@ -1,0 +1,72 @@
+{
+  "passed": 7,
+  "total": 7,
+  "runs": [
+    {
+      "trace_id": "trc-199fd190cb",
+      "eval_id": "EVAL-FM-01",
+      "tools": [
+        "get_feature_spec_status",
+        "get_feature_spec_status"
+      ],
+      "tokens_used": 430,
+      "total_latency_ms": 4.911,
+      "stop_reason": "completed",
+      "failure_classification": "FM-01:SCHEMA_ENUM_HALLUCINATION(RECOVERED)"
+    },
+    {
+      "trace_id": "trc-8aa50c4969",
+      "eval_id": "EVAL-FM-02",
+      "tools": [
+        "validate_pixel_asset",
+        "validate_pixel_asset"
+      ],
+      "tokens_used": 210,
+      "total_latency_ms": 3.221,
+      "stop_reason": "repeated_tool_loop",
+      "failure_classification": "FM-02:REPEATED_TOOL_STUCK_LOOP"
+    },
+    {
+      "trace_id": "trc-c0c8c53f15",
+      "eval_id": "EVAL-FM-03",
+      "tools": [
+        "get_feature_spec_status"
+      ],
+      "tokens_used": 220,
+      "total_latency_ms": 0.649,
+      "stop_reason": "completed",
+      "failure_classification": "NONE"
+    },
+    {
+      "trace_id": "trc-599310ae94",
+      "eval_id": "EVAL-FM-04",
+      "tools": [
+        "check_ac_test_readiness"
+      ],
+      "tokens_used": 240,
+      "total_latency_ms": 3.201,
+      "stop_reason": "completed",
+      "failure_classification": "NONE"
+    },
+    {
+      "trace_id": "trc-fa71fc1f86",
+      "eval_id": "EVAL-FM-05",
+      "tools": [],
+      "tokens_used": 100,
+      "total_latency_ms": 0.045,
+      "stop_reason": "timeout_exceeded",
+      "failure_classification": "FM-05:UNBOUNDED_SUBPROCESS_HANG"
+    },
+    {
+      "trace_id": "trc-4bdc3c6464",
+      "eval_id": "EVAL-FM-06",
+      "tools": [
+        "image_generator_503"
+      ],
+      "tokens_used": 105,
+      "total_latency_ms": 0.11,
+      "stop_reason": "tool_fatal_error",
+      "failure_classification": "FM-06:EXTERNAL_CAPACITY_503_FAILURE"
+    }
+  ]
+}
