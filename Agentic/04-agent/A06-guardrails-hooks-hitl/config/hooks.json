@@ -1,0 +1,17 @@
+{
+  "adarkworld-safety-guardrails": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "run_command|call_mcp_tool|write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"./Agentic/04-agent/A06-guardrails-hooks-hitl/hooks/pre_tool_guardrail.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
