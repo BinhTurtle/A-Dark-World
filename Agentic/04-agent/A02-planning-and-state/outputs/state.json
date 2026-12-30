@@ -1,0 +1,68 @@
+{
+  "plan_id": "A02-REFACTOR-CAMPFIRE-01",
+  "status": "completed",
+  "current_step_index": 4,
+  "completed_steps": [
+    "step-01-scan-legacy",
+    "step-02-generate-so-and-pure-state",
+    "step-03-refactor-controller",
+    "step-04-verify-static-bans"
+  ],
+  "artifact_hashes": {
+    "CampfireConfigSO.cs": "ba0a11308e5a6d5e4f321ff9200c2bc4f5f1c74d16cde86821b2c60a5103db39",
+    "CampfireFuelState.cs": "2d4483ab8832fa9f2b4a3fab12e04eca7d5770f70b0170a094f26362720e5f05",
+    "CampfireController.cs": "f99a1aa65f3ff5bb414d687f4200a05a9e6c9feadb53924c7a698fa2375b360e"
+  },
+  "step_results": {
+    "step-01-scan-legacy": {
+      "initial_fuel": 10,
+      "max_fuel": 100,
+      "hardcoded_sprite_path": "Sprites/Campfire_Burning",
+      "has_legacy_input": true
+    },
+    "step-02-generate-so-and-pure-state": {
+      "files_created": [
+        "CampfireConfigSO.cs",
+        "CampfireFuelState.cs"
+      ]
+    },
+    "step-03-refactor-controller": {
+      "files_created": [
+        "CampfireController.cs"
+      ]
+    },
+    "step-04-verify-static-bans": {
+      "exit_code": 0,
+      "stdout": "[CLEAN] Scanned 3 file(s): 0 static ban violations found.",
+      "clean": true
+    }
+  },
+  "run_history": [
+    {
+      "label": "session-1-interrupted",
+      "outcome": "interrupted_checkpoint",
+      "skipped_from_checkpoint": [],
+      "executed_this_run": [
+        "step-01-scan-legacy",
+        "step-02-generate-so-and-pure-state"
+      ],
+      "next_pending_step": "step-03-refactor-controller",
+      "timestamp_utc": "2026-12-30T05:21:22Z"
+    },
+    {
+      "label": "session-2-resumed",
+      "outcome": "completed",
+      "skipped_from_checkpoint": [
+        "step-01-scan-legacy",
+        "step-02-generate-so-and-pure-state"
+      ],
+      "executed_this_run": [
+        "step-03-refactor-controller",
+        "step-04-verify-static-bans"
+      ],
+      "next_pending_step": null,
+      "timestamp_utc": "2026-12-30T05:21:22Z"
+    }
+  ],
+  "last_checkpoint_utc": "2026-12-30T05:21:22Z"
+}

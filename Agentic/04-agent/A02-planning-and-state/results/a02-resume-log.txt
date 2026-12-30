@@ -1,0 +1,35 @@
+=== A02 Planning & State: Interrupt & Resume Execution Log ===
+
+[SESSION 1] Start multi-file refactor with stop_after_steps=2
+{
+  "status": "interrupted_checkpoint",
+  "next_pending_step": "step-03-refactor-controller",
+  "skipped_from_checkpoint": [],
+  "executed_this_run": [
+    "step-01-scan-legacy",
+    "step-02-generate-so-and-pure-state"
+  ]
+}
+Checkpoint saved -> status=interrupted_checkpoint, current_step_index=2
+
+[SESSION 2] Resume fresh PlannedAgentRunner from disk checkpoint (plan.json + state.json)
+{
+  "status": "completed",
+  "next_pending_step": null,
+  "skipped_from_checkpoint": [
+    "step-01-scan-legacy",
+    "step-02-generate-so-and-pure-state"
+  ],
+  "executed_this_run": [
+    "step-03-refactor-controller",
+    "step-04-verify-static-bans"
+  ]
+}
+Final state -> status=completed, completed_steps=4/4
+
+--- Verification Assertions ---
+[PASS] session1:interrupted-at-checkpoint: executed=['step-01-scan-legacy', 'step-02-generate-so-and-pure-state'], next=step-03-refactor-controller
+[PASS] session2:resumed-without-rework: skipped=['step-01-scan-legacy', 'step-02-generate-so-and-pure-state'], executed=['step-03-refactor-controller', 'step-04-verify-static-bans']
+[PASS] final:static-ban-clean: [CLEAN] Scanned 3 file(s): 0 static ban violations found.
+
+Summary: 3/3 A02 checkpoint & resume checks passed.

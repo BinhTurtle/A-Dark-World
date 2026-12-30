@@ -1,0 +1,25 @@
+{
+  "passed": 3,
+  "total": 3,
+  "session1": {
+    "status": "interrupted_checkpoint",
+    "next_pending_step": "step-03-refactor-controller",
+    "skipped_from_checkpoint": [],
+    "executed_this_run": [
+      "step-01-scan-legacy",
+      "step-02-generate-so-and-pure-state"
+    ]
+  },
+  "session2": {
+    "status": "completed",
+    "next_pending_step": null,
+    "skipped_from_checkpoint": [
+      "step-01-scan-legacy",
+      "step-02-generate-so-and-pure-state"
+    ],
+    "executed_this_run": [
+      "step-03-refactor-controller",
+      "step-04-verify-static-bans"
+    ]
+  }
+}
