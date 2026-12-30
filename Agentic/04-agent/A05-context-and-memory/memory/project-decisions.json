@@ -1,0 +1,25 @@
+{
+  "project": "A Dark World",
+  "decisions": [
+    {
+      "key": "DyingVsFlickering",
+      "rule": "Gộp Dying là đầu mức Flickering (1-30); 4 mức: Dead/Flickering/Burning/Roaring",
+      "source": "FEAT-01"
+    },
+    {
+      "key": "SoulKnightPixelRule",
+      "rule": "16x16/24x24px, 1px outline #141013, 2-4 stepped keyframes on 24fps timeline",
+      "source": "adarkworld-pixel-asset-gen"
+    },
+    {
+      "key": "RoadEncounterRule",
+      "rule": "Đường mòn giảm tỷ lệ Random Encounter; chỉ bỏ hoàn toàn sau khi nâng cấp",
+      "source": "FEAT-04"
+    },
+    {
+      "key": "WebGLStorageRule",
+      "rule": "Cấm System.IO & Thread.Sleep; dùng PlayerPrefs/IndexedDB + Time.deltaTime",
+      "source": "CTX-02"
+    }
+  ]
+}

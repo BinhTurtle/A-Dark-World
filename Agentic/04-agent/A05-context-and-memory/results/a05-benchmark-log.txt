@@ -1,0 +1,16 @@
+=== A05 Context Engineering & Memory: Token Comparison Log ===
+
+| Turn | Step | Before (Naive Tokens) | After (Engineered Tokens) | Saved (%) |
+| :--- | :--- | ---: | ---: | ---: |
+| 1 | Turn 1: Inspect FEAT-01 AC-01..03 | 19652 | 240 | 98.78% |
+| 2 | Turn 2: Inspect Unity Console (read_console) | 21057 | 158 | 99.25% |
+| 3 | Turn 3: Check FEAT-02 Roguelike Combat | 24411 | 209 | 99.14% |
+| 4 | Turn 4: Check FEAT-04 Overworld + Dungeon | 28240 | 384 | 98.64% |
+| 5 | Turn 5: Inspect 19 unityMCP resources list | 29107 | 349 | 98.8% |
+| 6 | Turn 6: Active focus on FEAT-05 Save & Crafting AC-01 | 31982 | 638 | 98.01% |
+
+[PASS] context:token-reduction-over-75pct: turn6 before=31982 vs after=638 (98.01% saved)
+[PASS] context:old-tool-outputs-pruned: pruned_old=5/5, latest_active_kept=True
+[PASS] memory:decisions-survive-session-reset: naive_chat_decisions=0/4 lost, engineered_file_decisions=4/4 recovered
+
+Summary: 3/3 A05 checks passed.

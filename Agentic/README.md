@@ -34,5 +34,6 @@ Workspace thực hành lộ trình **L2c → L3a Roadmap (Knowledge Flow)** bắ
 | **4 · Agent** | **A02 · Planning & State** | `Done` | [A02-planning-and-state](./04-agent/A02-planning-and-state/README.md) · [plan.json](./04-agent/A02-planning-and-state/outputs/plan.json) · [state.json](./04-agent/A02-planning-and-state/outputs/state.json) |
 | **4 · Agent** | **A03 · Agent Evaluation** | `Done` | [A03-agent-evaluation](./04-agent/A03-agent-evaluation/README.md) · [evaluator.py](./04-agent/A03-agent-evaluation/src/evaluator.py) |
 | **4 · Agent** | **A04 · Agent Runtime & Tool Belt** | `Done` | [A04-runtime-and-tool-belt](./04-agent/A04-runtime-and-tool-belt/README.md) · [runtime-config.json](./04-agent/A04-runtime-and-tool-belt/config/runtime-config.json) |
-| **4 · Agent** | A05–A08 · Context, Memory & Recovery Patterns | `Next` | — |
+| **4 · Agent** | **A05 · Context Engineering & Memory** | `Done` | [A05-context-and-memory](./04-agent/A05-context-and-memory/README.md) · [a05-token-comparison.json](./04-agent/A05-context-and-memory/results/a05-token-comparison.json) |
+| **4 · Agent** | A06–A08 · Guardrails, Subagents & Observability | `Next` | — |
 | **5–9 · Multi-agent & RAG** | Multi-agent, Orchestrator, Workflow, Harness, RAG | `Planned` | — |

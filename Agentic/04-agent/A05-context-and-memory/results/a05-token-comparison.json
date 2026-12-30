@@ -1,0 +1,60 @@
+{
+  "note": "Token counts estimated via ceil(len(json) / 3.8)",
+  "per_turn": [
+    {
+      "turn": 1,
+      "label": "Turn 1: Inspect FEAT-01 AC-01..03",
+      "tokens_before_naive": 19652,
+      "tokens_after_engineered": 240,
+      "tokens_saved": 19412,
+      "reduction_pct": 98.78
+    },
+    {
+      "turn": 2,
+      "label": "Turn 2: Inspect Unity Console (read_console)",
+      "tokens_before_naive": 21057,
+      "tokens_after_engineered": 158,
+      "tokens_saved": 20899,
+      "reduction_pct": 99.25
+    },
+    {
+      "turn": 3,
+      "label": "Turn 3: Check FEAT-02 Roguelike Combat",
+      "tokens_before_naive": 24411,
+      "tokens_after_engineered": 209,
+      "tokens_saved": 24202,
+      "reduction_pct": 99.14
+    },
+    {
+      "turn": 4,
+      "label": "Turn 4: Check FEAT-04 Overworld + Dungeon",
+      "tokens_before_naive": 28240,
+      "tokens_after_engineered": 384,
+      "tokens_saved": 27856,
+      "reduction_pct": 98.64
+    },
+    {
+      "turn": 5,
+      "label": "Turn 5: Inspect 19 unityMCP resources list",
+      "tokens_before_naive": 29107,
+      "tokens_after_engineered": 349,
+      "tokens_saved": 28758,
+      "reduction_pct": 98.8
+    },
+    {
+      "turn": 6,
+      "label": "Turn 6: Active focus on FEAT-05 Save & Crafting AC-01",
+      "tokens_before_naive": 31982,
+      "tokens_after_engineered": 638,
+      "tokens_saved": 31344,
+      "reduction_pct": 98.01
+    }
+  ],
+  "post_compaction_survival": {
+    "naive_chat_decisions_left": 0,
+    "engineered_file_decisions_recovered": 4,
+    "memory_file": "Agentic/04-agent/A05-context-and-memory/memory/project-decisions.json"
+  },
+  "passed": 3,
+  "total": 3
+}
