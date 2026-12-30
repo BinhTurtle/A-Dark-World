@@ -1,0 +1,62 @@
+{
+  "runtime_profile": "adarkworld-hybrid-runtime-v1",
+  "project": "A Dark World",
+  "architecture_choice": "hybrid_harness_with_deterministic_custom_gates",
+  "default_mode": "plan",
+  "budgets": {
+    "max_turns": 8,
+    "max_tokens": 16000,
+    "max_seconds": 60.0,
+    "per_tool_timeout_seconds": 15.0
+  },
+  "tool_groups_lazy_loading": {
+    "disabled_to_save_tokens": ["probuilder", "asset_gen", "vfx", "animation", "scripting_ext"]
+  },
+  "modes": {
+    "plan": {
+      "description": "Default read-only exploration, spec verification, and asset/code auditing.",
+      "write_allowed": false,
+      "allowed_tools": [
+        "adarkworld-project-mcp/search_project_specs",
+        "adarkworld-project-mcp/get_feature_spec_status",
+        "adarkworld-project-mcp/check_ac_test_readiness",
+        "unityMCP/read_console",
+        "unityMCP/find_gameobjects",
+        "skill/validate_pixel_asset",
+        "skill/check_static_bans"
+      ]
+    },
+    "act": {
+      "description": "Execution mode for approved Unity WebGL code edits, scene wiring, and test runs.",
+      "write_allowed": true,
+      "requires_approved_plan": true,
+      "allowed_tools": [
+        "adarkworld-project-mcp/search_project_specs",
+        "adarkworld-project-mcp/get_feature_spec_status",
+        "adarkworld-project-mcp/check_ac_test_readiness",
+        "unityMCP/read_console",
+        "unityMCP/find_gameobjects",
+        "skill/validate_pixel_asset",
+        "skill/check_static_bans",
+        "skill/record_decision",
+        "unityMCP/create_script",
+        "unityMCP/script_apply_edits",
+        "unityMCP/manage_gameobject",
+        "unityMCP/run_tests"
+      ],
+      "human_approval_required_tools": [
+        "unityMCP/create_script",
+        "unityMCP/script_apply_edits",
+        "unityMCP/manage_gameobject",
+        "skill/record_decision"
+      ]
+    }
+  },
+  "permanently_denied_tools": [
+    "adarkworld-project-mcp/delete_feature_spec",
+    "unityMCP/delete_script",
+    "unityMCP/execute_code",
+    "unityMCP/execute_menu_item",
+    "unityMCP/manage_packages"
+  ]
+}

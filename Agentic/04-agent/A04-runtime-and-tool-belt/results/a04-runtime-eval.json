@@ -1,0 +1,113 @@
+{
+  "passed": 5,
+  "total": 5,
+  "checks": [
+    {
+      "name": "default:plan-readonly-minimal-belt",
+      "passed": true,
+      "detail": "default_mode=plan, tool_count=7"
+    },
+    {
+      "name": "plan:readonly-tools-succeed",
+      "passed": true,
+      "detail": "spec_ok=True, png_dims=64x16"
+    },
+    {
+      "name": "plan:blocks-mutating-and-bloated-tools",
+      "passed": true,
+      "detail": "create_script=mode_plan_guard, probuilder=mode_plan_guard"
+    },
+    {
+      "name": "transition:requires-plan-and-human-approval",
+      "passed": true,
+      "detail": "act_visible_tools=12"
+    },
+    {
+      "name": "act:enforces-approval-gate-and-permanent-deny",
+      "passed": true,
+      "detail": "unapproved=act_human_approval_gate, approved=ok, delete_script=permanent_deny_list"
+    }
+  ],
+  "audit_log": [
+    {
+      "tool": "adarkworld-project-mcp/get_feature_spec_status",
+      "args": {
+        "feature_id": "FEAT-01",
+        "section": "summary"
+      },
+      "isError": false
+    },
+    {
+      "tool": "skill/validate_pixel_asset",
+      "args": {
+        "png_path": "D:\\Agentic Practice - A Dark World\\A Dark World\\Agentic\\04-agent\\A01-agent-loop\\outputs\\sprites\\campfire_4states_64x16.png",
+        "cell_size": 16
+      },
+      "isError": false
+    },
+    {
+      "tool": "unityMCP/create_script",
+      "args": {
+        "name": "CampfireState"
+      },
+      "isError": true,
+      "mode": "plan",
+      "blocked_by": "mode_plan_guard",
+      "message": "[MODE_BLOCKED] 'unityMCP/create_script' is not permitted in 'plan' (read-only) mode. Create an approved plan and switch to 'act' mode first."
+    },
+    {
+      "tool": "unityMCP/manage_probuilder",
+      "args": {},
+      "isError": true,
+      "mode": "plan",
+      "blocked_by": "mode_plan_guard",
+      "message": "[UNKNOWN_OR_EXCLUDED_TOOL] 'unityMCP/manage_probuilder' is outside the minimal tool belt."
+    },
+    {
+      "event": "mode_transition",
+      "ok": false,
+      "mode": "plan",
+      "reason": "[PLAN_REQUIRED] Provide a meaningful plan summary before switching to 'act'."
+    },
+    {
+      "event": "mode_transition",
+      "ok": false,
+      "mode": "plan",
+      "reason": "[APPROVAL_REQUIRED] Switching from 'plan' to 'act' requires explicit human approval."
+    },
+    {
+      "event": "mode_transition",
+      "ok": true,
+      "mode": "act",
+      "approved_plan": "Scaffold CampfireConfigSO and CampfireFuelState from FEAT-01",
+      "visible_tool_count": 12
+    },
+    {
+      "tool": "unityMCP/create_script",
+      "args": {
+        "name": "CampfireState"
+      },
+      "isError": true,
+      "mode": "act",
+      "blocked_by": "act_human_approval_gate",
+      "message": "[APPROVAL_REQUIRED] Risky tool 'unityMCP/create_script' paused pending user confirmation."
+    },
+    {
+      "tool": "unityMCP/create_script",
+      "args": {
+        "name": "CampfireState"
+      },
+      "isError": false
+    },
+    {
+      "tool": "unityMCP/delete_script",
+      "args": {
+        "path": "Assets/Scripts/CampfireState.cs"
+      },
+      "isError": true,
+      "mode": "act",
+      "blocked_by": "permanent_deny_list",
+      "message": "[DENIED] 'unityMCP/delete_script' is permanently banned in this runtime."
+    }
+  ]
+}
