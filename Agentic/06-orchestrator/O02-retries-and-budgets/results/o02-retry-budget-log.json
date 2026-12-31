@@ -1,0 +1,131 @@
+{
+  "passed": 4,
+  "total": 4,
+  "logs": {
+    "transient_recovery": {
+      "ok": true,
+      "step_id": "step-gen-sprite",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "error",
+          "error_kind": "transient",
+          "error_code": "HTTP_503",
+          "message": "image-generator capacity temporarily unavailable"
+        },
+        {
+          "attempt": 2,
+          "status": "error",
+          "error_kind": "transient",
+          "error_code": "HTTP_503",
+          "message": "image-generator capacity temporarily unavailable"
+        },
+        {
+          "attempt": 3,
+          "status": "ok"
+        }
+      ],
+      "backoffs_seconds": [
+        0.2,
+        0.4
+      ],
+      "idempotency_key": "c75a7fe65e58ff7f",
+      "result": {
+        "sprite": "campfire_4states_64x16.png"
+      }
+    },
+    "permanent_no_retry": {
+      "ok": false,
+      "step_id": "step-bad-enum",
+      "stop_reason": "permanent_error_no_retry",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "error",
+          "error_kind": "permanent",
+          "error_code": "ENUM_VIOLATION",
+          "message": "Invalid feature_id 'campfire'"
+        }
+      ],
+      "backoffs_seconds": [],
+      "error": {
+        "kind": "permanent",
+        "code": "ENUM_VIOLATION",
+        "message": "Invalid feature_id 'campfire'"
+      }
+    },
+    "idempotent_retry": {
+      "ok": true,
+      "step_id": "step-save-decision",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "error",
+          "error_kind": "transient",
+          "error_code": "ACK_TIMEOUT",
+          "message": "Write succeeded but response ACK timed out"
+        },
+        {
+          "attempt": 2,
+          "status": "idempotent_short_circuit",
+          "idempotency_key": "612e42a7c162b8d6"
+        }
+      ],
+      "backoffs_seconds": [
+        0.2
+      ],
+      "idempotency_key": "612e42a7c162b8d6",
+      "result": {
+        "written_file": "FEAT-01-decisions.json"
+      }
+    },
+    "budget_exhausted_best_effort": {
+      "status": "partial_budget_exhausted",
+      "budget_usage": {
+        "tokens_used": 650,
+        "max_tokens_budget": 900,
+        "cost_used": 3.3,
+        "max_cost_units": 6.0
+      },
+      "completed_count": 2,
+      "total_steps": 4,
+      "best_so_far": [
+        {
+          "ok": true,
+          "step_id": "s1-feat01",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "ok"
+            }
+          ],
+          "backoffs_seconds": [],
+          "idempotency_key": "8590ce05897fa28b",
+          "result": {
+            "checked": "FEAT-01"
+          }
+        },
+        {
+          "ok": true,
+          "step_id": "s2-feat02",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "ok"
+            }
+          ],
+          "backoffs_seconds": [],
+          "idempotency_key": "3eefa33b7e31a380",
+          "result": {
+            "checked": "FEAT-02"
+          }
+        }
+      ],
+      "pending_steps": [
+        "s3-feat03",
+        "s4-feat04"
+      ],
+      "note": "Returned all verified partial outputs safely instead of crashing or losing work."
+    }
+  }
+}
