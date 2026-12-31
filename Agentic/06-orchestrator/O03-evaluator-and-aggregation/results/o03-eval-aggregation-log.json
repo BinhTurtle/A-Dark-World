@@ -1,0 +1,416 @@
+{
+  "passed": 4,
+  "total": 4,
+  "hard_max_revision_rounds": 2,
+  "before_and_after_run": {
+    "status": "passed",
+    "stop_reason": "evaluator_approved",
+    "rounds_executed": 2,
+    "max_revision_rounds": 2,
+    "final_report": {
+      "title": "FEAT-01 Readiness Brief (Revised v2 — Strictly Grounded)",
+      "statements": [
+        {
+          "statement_id": "ST-01",
+          "text": "Initial campfire starts at 10/100 fuel in Dying state and gains +25 fuel per Wood up to 100 (SPEC-AC01).",
+          "source_claim_ids": [
+            "SPEC-AC01"
+          ],
+          "asserted_numbers": [
+            "10",
+            "100",
+            "25"
+          ],
+          "asserted_terms": [
+            "Dying",
+            "Wood"
+          ]
+        },
+        {
+          "statement_id": "ST-02",
+          "text": "URP 2D Light2D radius per state stays OPEN in missing_context until design sign-off (SPEC-OPEN01).",
+          "source_claim_ids": [
+            "SPEC-OPEN01"
+          ],
+          "asserted_numbers": [],
+          "asserted_terms": [
+            "Light2D",
+            "OPEN",
+            "missing_context"
+          ]
+        },
+        {
+          "statement_id": "ST-03",
+          "text": "Build on Unity 6000.7.1f1 with URP 2D, uGUI, InputSystem, and PlayerPrefs/IndexedDB WebGL persistence (ARCH-CTX01, ARCH-CTX02).",
+          "source_claim_ids": [
+            "ARCH-CTX01",
+            "ARCH-CTX02"
+          ],
+          "asserted_numbers": [
+            "6000.7.1f1"
+          ],
+          "asserted_terms": [
+            "URP",
+            "uGUI",
+            "InputSystem",
+            "PlayerPrefs",
+            "IndexedDB",
+            "WebGL"
+          ]
+        },
+        {
+          "statement_id": "ST-04",
+          "text": "Attach verified 16x16 pixel sheet campfire_4states_64x16.png using Point filter via ScriptableObject (ART-SPR01).",
+          "source_claim_ids": [
+            "ART-SPR01"
+          ],
+          "asserted_numbers": [
+            "16x16",
+            "64x16"
+          ],
+          "asserted_terms": [
+            "campfire_4states_64x16.png",
+            "Point",
+            "ScriptableObject"
+          ]
+        }
+      ]
+    },
+    "final_evaluation": {
+      "round_num": 2,
+      "passed": true,
+      "grounded_ratio": 1.0,
+      "covered_workers": [
+        "worker-arch",
+        "worker-pixel",
+        "worker-spec"
+      ],
+      "missing_workers": [],
+      "violations": []
+    },
+    "history": [
+      {
+        "round": 1,
+        "report": {
+          "title": "FEAT-01 Readiness Brief (Draft v1 — Ungrounded)",
+          "statements": [
+            {
+              "statement_id": "ST-01",
+              "text": "Initial campfire starts at 10/100 fuel and sets Light2D radius to 4.5 Unity units.",
+              "source_claim_ids": [
+                "SPEC-AC01",
+                "SPEC-OPEN01"
+              ],
+              "asserted_numbers": [
+                "10",
+                "100",
+                "4.5"
+              ],
+              "asserted_terms": [
+                "Light2D"
+              ]
+            },
+            {
+              "statement_id": "ST-02",
+              "text": "Persist campfire save file using System.IO.File.WriteAllText on WebGL.",
+              "source_claim_ids": [
+                "ARCH-CTX02"
+              ],
+              "asserted_numbers": [],
+              "asserted_terms": [
+                "System.IO.File.WriteAllText",
+                "WebGL"
+              ]
+            }
+          ]
+        },
+        "evaluation": {
+          "round_num": 1,
+          "passed": false,
+          "grounded_ratio": 0.0,
+          "covered_workers": [
+            "worker-arch",
+            "worker-spec"
+          ],
+          "missing_workers": [
+            "worker-pixel"
+          ],
+          "violations": [
+            {
+              "rubric_id": "RUBRIC-01",
+              "code": "UNGROUNDED_NUMBER_OR_VALUE",
+              "statement_id": "ST-01",
+              "detail": "Statement 'ST-01' introduces numbers ['4.5'] not present in cited worker claims ['SPEC-AC01', 'SPEC-OPEN01'].",
+              "fix_hint": "Drop fabricated constants; keep unresolved specs marked OPEN."
+            },
+            {
+              "rubric_id": "RUBRIC-01",
+              "code": "UNGROUNDED_CONCEPT_OR_API",
+              "statement_id": "ST-02",
+              "detail": "Statement 'ST-02' introduces terms/APIs ['System.IO.File.WriteAllText'] absent from cited worker outputs ['ARCH-CTX02'].",
+              "fix_hint": "Remove ungrounded API/implementation suggestions outside worker outputs."
+            },
+            {
+              "rubric_id": "RUBRIC-02",
+              "code": "MISSING_WORKER_COVERAGE",
+              "statement_id": null,
+              "detail": "Worker 'worker-pixel' produced verified claims, but none appear in the synthesis.",
+              "fix_hint": "Include at least one grounded statement citing 'worker-pixel'."
+            }
+          ]
+        }
+      },
+      {
+        "round": 2,
+        "report": {
+          "title": "FEAT-01 Readiness Brief (Revised v2 — Strictly Grounded)",
+          "statements": [
+            {
+              "statement_id": "ST-01",
+              "text": "Initial campfire starts at 10/100 fuel in Dying state and gains +25 fuel per Wood up to 100 (SPEC-AC01).",
+              "source_claim_ids": [
+                "SPEC-AC01"
+              ],
+              "asserted_numbers": [
+                "10",
+                "100",
+                "25"
+              ],
+              "asserted_terms": [
+                "Dying",
+                "Wood"
+              ]
+            },
+            {
+              "statement_id": "ST-02",
+              "text": "URP 2D Light2D radius per state stays OPEN in missing_context until design sign-off (SPEC-OPEN01).",
+              "source_claim_ids": [
+                "SPEC-OPEN01"
+              ],
+              "asserted_numbers": [],
+              "asserted_terms": [
+                "Light2D",
+                "OPEN",
+                "missing_context"
+              ]
+            },
+            {
+              "statement_id": "ST-03",
+              "text": "Build on Unity 6000.7.1f1 with URP 2D, uGUI, InputSystem, and PlayerPrefs/IndexedDB WebGL persistence (ARCH-CTX01, ARCH-CTX02).",
+              "source_claim_ids": [
+                "ARCH-CTX01",
+                "ARCH-CTX02"
+              ],
+              "asserted_numbers": [
+                "6000.7.1f1"
+              ],
+              "asserted_terms": [
+                "URP",
+                "uGUI",
+                "InputSystem",
+                "PlayerPrefs",
+                "IndexedDB",
+                "WebGL"
+              ]
+            },
+            {
+              "statement_id": "ST-04",
+              "text": "Attach verified 16x16 pixel sheet campfire_4states_64x16.png using Point filter via ScriptableObject (ART-SPR01).",
+              "source_claim_ids": [
+                "ART-SPR01"
+              ],
+              "asserted_numbers": [
+                "16x16",
+                "64x16"
+              ],
+              "asserted_terms": [
+                "campfire_4states_64x16.png",
+                "Point",
+                "ScriptableObject"
+              ]
+            }
+          ]
+        },
+        "evaluation": {
+          "round_num": 2,
+          "passed": true,
+          "grounded_ratio": 1.0,
+          "covered_workers": [
+            "worker-arch",
+            "worker-pixel",
+            "worker-spec"
+          ],
+          "missing_workers": [],
+          "violations": []
+        }
+      }
+    ]
+  },
+  "bounded_cap_exhaustion_run": {
+    "status": "failed_max_revisions",
+    "stop_reason": "max_revision_rounds_exhausted",
+    "rounds_executed": 2,
+    "max_revision_rounds": 2,
+    "final_report": {
+      "title": "Incorrigible Draft v2",
+      "statements": [
+        {
+          "statement_id": "ST-BAD",
+          "text": "Draft round 2 claims undocumented cooldown 9.9s outside worker outputs.",
+          "source_claim_ids": [
+            "SPEC-AC01"
+          ],
+          "asserted_numbers": [
+            "9.9"
+          ],
+          "asserted_terms": []
+        }
+      ]
+    },
+    "final_evaluation": {
+      "round_num": 2,
+      "passed": false,
+      "grounded_ratio": 0.0,
+      "covered_workers": [
+        "worker-spec"
+      ],
+      "missing_workers": [
+        "worker-arch",
+        "worker-pixel"
+      ],
+      "violations": [
+        {
+          "rubric_id": "RUBRIC-01",
+          "code": "UNGROUNDED_NUMBER_OR_VALUE",
+          "statement_id": "ST-BAD",
+          "detail": "Statement 'ST-BAD' introduces numbers ['9.9'] not present in cited worker claims ['SPEC-AC01'].",
+          "fix_hint": "Drop fabricated constants; keep unresolved specs marked OPEN."
+        },
+        {
+          "rubric_id": "RUBRIC-02",
+          "code": "MISSING_WORKER_COVERAGE",
+          "statement_id": null,
+          "detail": "Worker 'worker-arch' produced verified claims, but none appear in the synthesis.",
+          "fix_hint": "Include at least one grounded statement citing 'worker-arch'."
+        },
+        {
+          "rubric_id": "RUBRIC-02",
+          "code": "MISSING_WORKER_COVERAGE",
+          "statement_id": null,
+          "detail": "Worker 'worker-pixel' produced verified claims, but none appear in the synthesis.",
+          "fix_hint": "Include at least one grounded statement citing 'worker-pixel'."
+        }
+      ]
+    },
+    "history": [
+      {
+        "round": 1,
+        "report": {
+          "title": "Incorrigible Draft v1",
+          "statements": [
+            {
+              "statement_id": "ST-BAD",
+              "text": "Draft round 1 claims undocumented cooldown 9.9s outside worker outputs.",
+              "source_claim_ids": [
+                "SPEC-AC01"
+              ],
+              "asserted_numbers": [
+                "9.9"
+              ],
+              "asserted_terms": []
+            }
+          ]
+        },
+        "evaluation": {
+          "round_num": 1,
+          "passed": false,
+          "grounded_ratio": 0.0,
+          "covered_workers": [
+            "worker-spec"
+          ],
+          "missing_workers": [
+            "worker-arch",
+            "worker-pixel"
+          ],
+          "violations": [
+            {
+              "rubric_id": "RUBRIC-01",
+              "code": "UNGROUNDED_NUMBER_OR_VALUE",
+              "statement_id": "ST-BAD",
+              "detail": "Statement 'ST-BAD' introduces numbers ['9.9'] not present in cited worker claims ['SPEC-AC01'].",
+              "fix_hint": "Drop fabricated constants; keep unresolved specs marked OPEN."
+            },
+            {
+              "rubric_id": "RUBRIC-02",
+              "code": "MISSING_WORKER_COVERAGE",
+              "statement_id": null,
+              "detail": "Worker 'worker-arch' produced verified claims, but none appear in the synthesis.",
+              "fix_hint": "Include at least one grounded statement citing 'worker-arch'."
+            },
+            {
+              "rubric_id": "RUBRIC-02",
+              "code": "MISSING_WORKER_COVERAGE",
+              "statement_id": null,
+              "detail": "Worker 'worker-pixel' produced verified claims, but none appear in the synthesis.",
+              "fix_hint": "Include at least one grounded statement citing 'worker-pixel'."
+            }
+          ]
+        }
+      },
+      {
+        "round": 2,
+        "report": {
+          "title": "Incorrigible Draft v2",
+          "statements": [
+            {
+              "statement_id": "ST-BAD",
+              "text": "Draft round 2 claims undocumented cooldown 9.9s outside worker outputs.",
+              "source_claim_ids": [
+                "SPEC-AC01"
+              ],
+              "asserted_numbers": [
+                "9.9"
+              ],
+              "asserted_terms": []
+            }
+          ]
+        },
+        "evaluation": {
+          "round_num": 2,
+          "passed": false,
+          "grounded_ratio": 0.0,
+          "covered_workers": [
+            "worker-spec"
+          ],
+          "missing_workers": [
+            "worker-arch",
+            "worker-pixel"
+          ],
+          "violations": [
+            {
+              "rubric_id": "RUBRIC-01",
+              "code": "UNGROUNDED_NUMBER_OR_VALUE",
+              "statement_id": "ST-BAD",
+              "detail": "Statement 'ST-BAD' introduces numbers ['9.9'] not present in cited worker claims ['SPEC-AC01'].",
+              "fix_hint": "Drop fabricated constants; keep unresolved specs marked OPEN."
+            },
+            {
+              "rubric_id": "RUBRIC-02",
+              "code": "MISSING_WORKER_COVERAGE",
+              "statement_id": null,
+              "detail": "Worker 'worker-arch' produced verified claims, but none appear in the synthesis.",
+              "fix_hint": "Include at least one grounded statement citing 'worker-arch'."
+            },
+            {
+              "rubric_id": "RUBRIC-02",
+              "code": "MISSING_WORKER_COVERAGE",
+              "statement_id": null,
+              "detail": "Worker 'worker-pixel' produced verified claims, but none appear in the synthesis.",
+              "fix_hint": "Include at least one grounded statement citing 'worker-pixel'."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

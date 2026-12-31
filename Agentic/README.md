@@ -43,5 +43,5 @@ Workspace thực hành lộ trình **L2c → L3a Roadmap (Knowledge Flow)** bắ
 | **5 · Multi-agent** | **M03 · Result Reconciliation** | `Done` | [M03-result-reconciliation](./05-multi-agent/M03-result-reconciliation/README.md) · [RECONCILIATION_DECISION.md](./05-multi-agent/M03-result-reconciliation/outputs/RECONCILIATION_DECISION.md) |
 | **6 · Orchestrator** | **O01 · Routing & Worker Orchestration** | `Done` | [O01-routing-worker-orchestration](./06-orchestrator/O01-routing-worker-orchestration/README.md) · [orchestrator.py](./06-orchestrator/O01-routing-worker-orchestration/src/orchestrator.py) |
 | **6 · Orchestrator** | **O02 · Retries & Budgets** | `Done` | [O02-retries-and-budgets](./06-orchestrator/O02-retries-and-budgets/README.md) · [retry_budget_executor.py](./06-orchestrator/O02-retries-and-budgets/src/retry_budget_executor.py) |
-| **6 · Orchestrator** | O03 · Evaluator & Aggregation | `Next` | — |
-| **7–9 · Workflow, Harness, RAG** | Workflow, Harness & RAG (song song hiện thực game) | `Planned` | — |
+| **6 · Orchestrator** | **O03 · Evaluator & Aggregation** | `Done` | [O03-evaluator-and-aggregation](./06-orchestrator/O03-evaluator-and-aggregation/README.md) · [evaluator_aggregator.py](./06-orchestrator/O03-evaluator-and-aggregation/src/evaluator_aggregator.py) |
+| **7–9 · Workflow, Harness, RAG** | Workflow, Harness & RAG (song song hiện thực game) | `Next` | — |
