@@ -1,0 +1,68 @@
+{
+  "simple_router_single_system_ok": true,
+  "simple_router_on_complex": {
+    "selected_worker": "unity_code_worker",
+    "subsystems_covered": [
+      "unity_csharp"
+    ],
+    "findings": [
+      "D:/Agentic Practice - A Dark World/A Dark World/Agentic/02-skill/S03-skill-testing-and-safety/fixtures/CombatInputBadSample.cs:15 [HIGH][INPUT-01] Legacy Input Manager detected; use com.unity.inputsystem (InputAction) instead.",
+      "D:/Agentic Practice - A Dark World/A Dark World/Agentic/02-skill/S03-skill-testing-and-safety/fixtures/CombatInputBadSample.cs:16 [HIGH][INPUT-01] Legacy Input Manager detected; use com.unity.inputsystem (InputAction) instead.",
+      "D:/Agentic Practice - A Dark World/A Dark World/Agentic/02-skill/S03-skill-testing-and-safety/fixtures/CombatInputBadSample.cs:25 [BLOCKER][WEBGL-02] Blocking thread or sync wait can freeze/crash single-threaded WebGL runtime."
+    ]
+  },
+  "orchestrator_run": {
+    "incident": "Multi-system blocker: CombatInputBadSample.cs uses Input.GetMouseButton, bad_30x30.png sprite lacks alpha & 16px grid, and FEAT-05 save needs CTX-02 IndexedDB compliance.",
+    "workers_dispatched": [
+      "unity_code_worker",
+      "pixel_asset_worker",
+      "spec_constraint_worker"
+    ],
+    "worker_count": 3,
+    "hard_cap": 3,
+    "subsystems_covered": [
+      "unity_csharp",
+      "pixel_assets",
+      "feature_spec"
+    ],
+    "worker_outputs": [
+      {
+        "worker_name": "unity_code_worker",
+        "subsystem": "unity_csharp",
+        "status": "issues_found",
+        "findings": [
+          "D:/Agentic Practice - A Dark World/A Dark World/Agentic/02-skill/S03-skill-testing-and-safety/fixtures/CombatInputBadSample.cs:15 [HIGH][INPUT-01] Legacy Input Manager detected; use com.unity.inputsystem (InputAction) instead.",
+          "D:/Agentic Practice - A Dark World/A Dark World/Agentic/02-skill/S03-skill-testing-and-safety/fixtures/CombatInputBadSample.cs:16 [HIGH][INPUT-01] Legacy Input Manager detected; use com.unity.inputsystem (InputAction) instead.",
+          "D:/Agentic Practice - A Dark World/A Dark World/Agentic/02-skill/S03-skill-testing-and-safety/fixtures/CombatInputBadSample.cs:25 [BLOCKER][WEBGL-02] Blocking thread or sync wait can freeze/crash single-threaded WebGL runtime."
+        ]
+      },
+      {
+        "worker_name": "pixel_asset_worker",
+        "subsystem": "pixel_assets",
+        "status": "issues_found",
+        "findings": [
+          "Dimensions 30x30 not divisible by cell_size=16.",
+          "Missing alpha transparency (color_type=2)."
+        ]
+      },
+      {
+        "worker_name": "spec_constraint_worker",
+        "subsystem": "feature_spec",
+        "status": "checked",
+        "findings": [
+          "CTX-01: Dự án sử dụng Unity 6 (6000.7.1f1), URP 2D, New Input System (com.unity.inputsystem) và uGUI.",
+          "CTX-02: Mục tiêu build là WebGL host trên GitHub Pages; logic cốt lõi ưu tiên chạy đơn luồng, không dùng System.IO ghi file trực tiếp ra ổ đĩa hay blocking Thread.Sleep.",
+          "CTX-04: Asset nghệ thuật (pixel sprite, tilemap, UI) và âm thanh (SFX, BGM) ở giai đoạn Proof of Concept được phép tạo tự động bằng AI Agent làm placeholder, nhưng phải tách khỏi logic qua ScriptableObject hoặc Asset reference cấu hình được."
+        ]
+      }
+    ],
+    "synthesized_summary": "Triaged across 3/3 subsystems: unity_csharp=issues_found(3); pixel_assets=issues_found(2); feature_spec=checked(3)"
+  },
+  "hard_cap_test": {
+    "max_workers": 3,
+    "blocked": true,
+    "error": "[DENIED] Requested 4 workers exceeds hard cap MAX_WORKERS=3: ['unity_code_worker', 'pixel_asset_worker', 'spec_constraint_worker', 'extra_worker_4']"
+  },
+  "passed": 4,
+  "total": 4
+}

@@ -41,4 +41,6 @@ Workspace thực hành lộ trình **L2c → L3a Roadmap (Knowledge Flow)** bắ
 | **5 · Multi-agent** | **M01 · Agent Multiplexing** | `Done` | [M01-agent-multiplexing](./05-multi-agent/M01-agent-multiplexing/README.md) · [m01-reconciliation.json](./05-multi-agent/M01-agent-multiplexing/results/m01-reconciliation.json) |
 | **5 · Multi-agent** | **M02 · Delegation Contracts** | `Done` | [M02-delegation-contracts](./05-multi-agent/M02-delegation-contracts/README.md) · [DELEGATE-M02-FEAT03.md](./05-multi-agent/M02-delegation-contracts/contracts/DELEGATE-M02-FEAT03.md) |
 | **5 · Multi-agent** | **M03 · Result Reconciliation** | `Done` | [M03-result-reconciliation](./05-multi-agent/M03-result-reconciliation/README.md) · [RECONCILIATION_DECISION.md](./05-multi-agent/M03-result-reconciliation/outputs/RECONCILIATION_DECISION.md) |
-| **6–9 · Orchestrator & RAG** | Orchestrator, Workflow, Harness, RAG | `Next` | — |
+| **6 · Orchestrator** | **O01 · Routing & Worker Orchestration** | `Done` | [O01-routing-worker-orchestration](./06-orchestrator/O01-routing-worker-orchestration/README.md) · [orchestrator.py](./06-orchestrator/O01-routing-worker-orchestration/src/orchestrator.py) |
+| **6 · Orchestrator** | O02–O03 · Retries, Budgets & Aggregation | `Next` | — |
+| **7–9 · Workflow, Harness, RAG** | Workflow, Harness & RAG (song song hiện thực game) | `Planned` | — |
