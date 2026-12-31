@@ -39,5 +39,6 @@ Workspace thực hành lộ trình **L2c → L3a Roadmap (Knowledge Flow)** bắ
 | **4 · Agent** | **A07 · Subagents** | `Done` | [A07-subagents](./04-agent/A07-subagents/README.md) · [subagents-catalog.json](./04-agent/A07-subagents/specs/subagents-catalog.json) |
 | **4 · Agent** | **A08 · Observability & Failure Modes** | `Done` | [A08-observability-failure-modes](./04-agent/A08-observability-failure-modes/README.md) · [failure-modes.json](./04-agent/A08-observability-failure-modes/taxonomy/failure-modes.json) |
 | **5 · Multi-agent** | **M01 · Agent Multiplexing** | `Done` | [M01-agent-multiplexing](./05-multi-agent/M01-agent-multiplexing/README.md) · [m01-reconciliation.json](./05-multi-agent/M01-agent-multiplexing/results/m01-reconciliation.json) |
-| **5 · Multi-agent** | M02–M03 · Delegation Contracts & Reconciliation | `Next` | — |
+| **5 · Multi-agent** | **M02 · Delegation Contracts** | `Done` | [M02-delegation-contracts](./05-multi-agent/M02-delegation-contracts/README.md) · [DELEGATE-M02-FEAT03.md](./05-multi-agent/M02-delegation-contracts/contracts/DELEGATE-M02-FEAT03.md) |
+| **5 · Multi-agent** | M03 · Result Reconciliation | `Next` | — |
 | **6–9 · Orchestrator & RAG** | Orchestrator, Workflow, Harness, RAG | `Planned` | — |

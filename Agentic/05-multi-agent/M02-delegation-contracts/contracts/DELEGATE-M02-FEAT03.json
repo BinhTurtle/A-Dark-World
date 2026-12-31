@@ -1,0 +1,22 @@
+{
+  "contract_id": "DELEGATE-M02-FEAT03",
+  "goal": "Audit FEAT-03 Active Gathering spec for test readiness and early Soul Knight pixel asset mapping with verbatim evidence.",
+  "scope": {
+    "allowed": ["Read specified inputs", "Extract metrics and verbatim quotes", "Return strict JSON"],
+    "forbidden": ["Read other FEAT files", "Edit/Write workspace files", "Execute shell/MCP commands"]
+  },
+  "inputs": [
+    "Agentic/01-prompting/P01-instruction-context-design/outputs/FEAT-03.json",
+    ".agents/skills/adarkworld-pixel-asset-gen/references/soul-knight-pixel-spec.md"
+  ],
+  "tools": ["read_file"],
+  "output": {
+    "format": "raw_json",
+    "required_keys": ["contract_id", "feature_id", "ac_summary", "missing_context_topics", "pixel_asset_mapping", "evidence", "stop_reason"],
+    "min_evidence_items": 3
+  },
+  "stop_conditions": [
+    "Stop with stop_reason='completed' once AC counts, missing_context_topics, asset mapping, and >=3 verbatim quotes are verified.",
+    "Stop immediately with stop_reason='blocked' if any input file is missing or invalid; never fabricate counts."
+  ]
+}

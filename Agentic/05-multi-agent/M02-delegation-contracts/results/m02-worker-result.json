@@ -1,0 +1,77 @@
+{
+  "contract_file": "Agentic/05-multi-agent/M02-delegation-contracts/contracts/DELEGATE-M02-FEAT03.md",
+  "worker_agent": "m02-contract-worker (model: flash)",
+  "conversation_id": "3da01c43-61cd-4cda-b221-f6ae1d2447e1",
+  "follow_up_questions_asked": 0,
+  "worker_output": {
+    "contract_id": "DELEGATE-M02-FEAT03",
+    "feature_id": "FEAT-03",
+    "ac_summary": {
+      "total": 11,
+      "by_method": {
+        "unity_editmode_test": 6,
+        "unity_playmode_test": 5,
+        "webgl_manual_check": 0
+      }
+    },
+    "missing_context_topics": [
+      "Sát thương mỗi lần vung công cụ và điều kiện loại công cụ",
+      "Tiêu hao stamina khi vung trượt",
+      "Bán kính hồi stamina quanh lửa trại",
+      "Ngưỡng hướng mặt về node (facing angle)",
+      "Cơ chế biến mất so với gốc cây chờ hồi sinh",
+      "Thông số lực nảy nhẹ, tốc độ bay nam châm và thời lượng cảnh báo Exhausted",
+      "Danh sách đầy đủ node bụi thảo mộc và xử lý khi kho đồ đầy"
+    ],
+    "pixel_asset_mapping": [
+      {
+        "asset_type": "pixel_sprite",
+        "recommended_cell_size": "16x16",
+        "keyframe_rule": "Dropped item/resource icons: 16x16 single frame or 2-frame glint (32x16), PPU = 16, Point (no filter); tool swing 3 poses on 24fps timeline (8-12 frames); hit recoil 1 pose + white-flash (3-4 frames on 24fps)."
+      },
+      {
+        "asset_type": "tilemap_art",
+        "recommended_cell_size": "24x24",
+        "keyframe_rule": "Props/resource nodes (24x24 or 32x32, PPU = 16, Multiple sprite mode): hold poses on 4s, 6s, or 8s stepped keyframes on 24fps timeline."
+      },
+      {
+        "asset_type": "ui_pixel",
+        "recommended_cell_size": "16x16",
+        "keyframe_rule": "Items / Resources / UI Icons: 16x16 single frame or 2-frame glint (32x16), PPU = 16, Point (no filter), Compression = None."
+      }
+    ],
+    "evidence": [
+      {
+        "claim": "Resource nodes have node_hp = 3 and map Dead Tree to Wood and Iron Vein to Stone/Ore.",
+        "source_file": "FEAT-03.json",
+        "source_quote": "Mỗi node tài nguyên (ví dụ: `Dead Tree` cho `Wood`, `Iron Vein` cho `Stone/Ore`) có độ bền (`node_hp = 3`)."
+      },
+      {
+        "claim": "Character max stamina is 50 and each tool swing/use consumes 2 stamina.",
+        "source_file": "FEAT-03.json",
+        "source_quote": "Nhân vật có thanh thể lực (`max_stamina = 50`). Mỗi lần vung công cụ trúng hoặc dùng công cụ tiêu hao `2` stamina."
+      },
+      {
+        "claim": "Resting near a burning campfire restores 5 stamina per second.",
+        "source_file": "FEAT-03.json",
+        "source_quote": "Nghỉ gần đống lửa ở trại (khi lửa đang cháy) hồi `5` stamina/giây."
+      },
+      {
+        "claim": "Items, resources, and UI icons use 16x16 base cell size with PPU = 16 and Point filtering.",
+        "source_file": "soul-knight-pixel-spec.md",
+        "source_quote": "| **Items / Resources / UI Icons** | `16 x 16` | Single frame (`16x16`) or 2-frame glint (`32x16`) | `PPU = 16`, `Point (no filter)`, `Compression = None` |"
+      },
+      {
+        "claim": "Props/camp props use 24x24 or 32x32 base cell size with PPU = 16.",
+        "source_file": "soul-knight-pixel-spec.md",
+        "source_quote": "| **Camp Props / Campfire** | `24 x 24` or `32 x 32` | 4 states in 1 row (`Dead`, `Flickering`, `Burning`, `Roaring`) | `PPU = 16`, `Multiple` sprite mode |"
+      },
+      {
+        "claim": "Tool swing animations use 3 poses spanning 8-12 frames on a 24fps timeline.",
+        "source_file": "soul-knight-pixel-spec.md",
+        "source_quote": "**Attack / Tool Swing:** `3` poses (`1` anticipation hold, `1` snappy swing smear frame, `1` brief recovery) spanning `8–12` timeline frames (`0.33s–0.5s`)."
+      }
+    ],
+    "stop_reason": "completed"
+  }
+}
