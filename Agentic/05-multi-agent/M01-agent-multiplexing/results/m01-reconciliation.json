@@ -1,0 +1,20 @@
+{
+  "base_commit": "26e3487",
+  "branch_files": {
+    "m01/combat-tests": [
+      "Agentic/05-multi-agent/M01-agent-multiplexing/work/tests/FEAT02EditModeTests.cs",
+      "Agentic/05-multi-agent/M01-agent-multiplexing/work/tests/FEAT02PlayModeTests.cs",
+      "Agentic/05-multi-agent/M01-agent-multiplexing/work/tests/FEAT02WebGLPlayTestChecklist.md"
+    ],
+    "m01/combat-docs": [
+      "Agentic/05-multi-agent/M01-agent-multiplexing/work/docs/combat-api-spec.md",
+      "Agentic/05-multi-agent/M01-agent-multiplexing/work/docs/soul-knight-combat-sprites.md"
+    ],
+    "m01/combat-review": [
+      "Agentic/05-multi-agent/M01-agent-multiplexing/work/review/combat-webgl-audit.md"
+    ]
+  },
+  "pairwise_overlap_count": 0,
+  "passed": 4,
+  "total": 4
+}
